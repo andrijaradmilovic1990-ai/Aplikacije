@@ -1,0 +1,292 @@
+<!doctype html>
+<html lang="sr-Latn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dosijei Svetilišta</title>
+<meta name="description" content="Detektivski slučajevi za jedno veče. Fascikla, koverte, glas sa druge strane i ubica koga tražite vi.">
+<meta property="og:title" content="Dosijei Svetilišta">
+<meta property="og:description" content="Ubistvo u fascikli. Istina u koverti. Detektivski slučajevi za jedno veče.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&family=Playfair+Display:ital,wght@0,600;0,800;1,600&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap&subset=latin-ext" rel="stylesheet">
+<style>
+:root{
+  --noc:#0f0e0d; --noc2:#171513; --linija:#2b2724;
+  --papir:#efe6d2; --papir2:#e3d6ba; --kraft:#b98d5a; --kraft2:#9c7344;
+  --tinta:#1d1a17; --siva:#a59d92; --krv:#a3261f; --krv2:#c9382e; --vosak:#8e1c16;
+  --mono:"IBM Plex Mono",ui-monospace,monospace;
+  --naslov:"Playfair Display",Georgia,serif;
+  --tekst:"Source Serif 4",Georgia,serif;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--noc);color:var(--papir);font:18px/1.6 var(--tekst);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{color:inherit}
+.omot{max-width:1060px;margin:0 auto;padding:0 20px}
+.oznaka{font:600 12px/1 var(--mono);letter-spacing:.22em;text-transform:uppercase;color:var(--siva)}
+
+/* ---------- vrh ---------- */
+.vrh{min-height:100svh;display:flex;flex-direction:column;justify-content:center;position:relative;padding:72px 0 56px;
+  background:radial-gradient(ellipse 70% 60% at 70% 40%,rgba(185,141,90,.10),transparent 70%),radial-gradient(ellipse 60% 50% at 15% 90%,rgba(163,38,31,.12),transparent 70%)}
+.vrh .omot{display:grid;grid-template-columns:1.05fr .95fr;gap:48px;align-items:center}
+.vrh h1{font:800 clamp(46px,8vw,92px)/.95 var(--naslov);margin:18px 0 22px;letter-spacing:-.01em}
+.vrh h1 em{display:block;font-style:italic;font-weight:600;color:var(--kraft);font-size:.55em;letter-spacing:0;margin-top:10px}
+.vrh p.uvod{font-size:20px;max-width:30ch;color:#d9cfbf;margin:0 0 30px}
+.dugme{display:inline-block;font:600 14px/1 var(--mono);letter-spacing:.14em;text-transform:uppercase;text-decoration:none;color:var(--papir);
+  background:var(--krv);padding:17px 24px;border:0;border-radius:2px;cursor:pointer;box-shadow:0 0 0 1px rgba(255,255,255,.06) inset}
+.dugme:hover{background:var(--krv2)}
+.sitno{font:13px/1.5 var(--mono);color:var(--siva);margin-top:14px}
+
+/* ---------- dosije (crtež od CSS-a) ---------- */
+.sto{position:relative;height:460px}
+.fascikla{position:absolute;inset:40px 30px 20px 10px;background:linear-gradient(160deg,var(--kraft),var(--kraft2));border-radius:4px 10px 6px 6px;
+  box-shadow:0 30px 60px rgba(0,0,0,.6),0 0 0 1px rgba(0,0,0,.25) inset;transform:rotate(-4deg)}
+.fascikla::before{content:"";position:absolute;top:-22px;left:24px;width:130px;height:28px;background:var(--kraft);border-radius:6px 6px 0 0}
+.fascikla .natpis{position:absolute;left:36px;top:-17px;font:600 11px/1 var(--mono);color:#3d2b17;letter-spacing:.14em;z-index:1}
+.list{position:absolute;background:var(--papir);color:var(--tinta);box-shadow:0 12px 30px rgba(0,0,0,.45);font:12px/1.55 var(--mono);padding:22px 22px 18px}
+.list.zapisnik{top:8px;left:60px;width:62%;height:300px;transform:rotate(3deg)}
+.list h4{margin:0 0 10px;font:600 11px/1.3 var(--mono);letter-spacing:.16em;text-align:center}
+.list .red{height:7px;background:repeating-linear-gradient(90deg,#3a342e 0 70%,transparent 70% 100%);opacity:.18;margin:9px 0;border-radius:2px}
+.list .red.k{width:62%}
+.list .crno{display:inline-block;background:var(--tinta);height:11px;width:84px;vertical-align:middle}
+.zig{position:absolute;right:16px;top:128px;border:3px solid var(--krv);color:var(--krv);font:700 17px/1 var(--mono);letter-spacing:.18em;padding:8px 10px;transform:rotate(-14deg);opacity:.82;mix-blend-mode:multiply}
+.foto{position:absolute;background:#f4f1ea;padding:8px 8px 26px;box-shadow:0 14px 28px rgba(0,0,0,.5);width:150px}
+.foto .slika{height:118px;background:
+  radial-gradient(ellipse 40% 30% at 62% 38%,rgba(255,236,200,.35),transparent 70%),
+  linear-gradient(180deg,#2c2a28 0 55%,#1e1c1a 55% 100%);position:relative;overflow:hidden}
+.foto .slika::after{content:"";position:absolute;left:18%;bottom:20%;width:34%;height:12%;background:#0b0a09;border-radius:40% 50% 20% 30%;filter:blur(1px)}
+.foto span{position:absolute;bottom:6px;left:10px;font:11px var(--mono);color:#555}
+.foto.f1{right:0;top:170px;transform:rotate(7deg)}
+.koverta{position:absolute;left:0;bottom:0;width:200px;height:118px;background:linear-gradient(170deg,#e9ddc4,#d8c8a6);box-shadow:0 14px 28px rgba(0,0,0,.5);transform:rotate(-9deg)}
+.koverta::before{content:"";position:absolute;inset:0;background:linear-gradient(160deg,transparent 49.5%,rgba(0,0,0,.12) 50%,transparent 51%),linear-gradient(20deg,transparent 49.5%,rgba(0,0,0,.12) 50%,transparent 51%);clip-path:polygon(0 0,100% 0,50% 58%)}
+.koverta .pecat{position:absolute;left:50%;top:50%;width:42px;height:42px;margin:-21px 0 0 -21px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#c03a2f,var(--vosak) 60%,#5e100c);
+  color:#f0c9b8;font:700 17px/42px var(--naslov);text-align:center;box-shadow:0 2px 4px rgba(0,0,0,.4)}
+.koverta .na{position:absolute;left:12px;top:8px;font:10px var(--mono);color:#5a4a36;letter-spacing:.1em}
+
+/* ---------- odeljci ---------- */
+section{padding:96px 0;border-top:1px solid var(--linija)}
+h2{font:800 clamp(32px,5vw,50px)/1.08 var(--naslov);margin:14px 0 18px}
+.vodi{font-size:20px;color:#d9cfbf;max-width:40ch;margin:0 0 48px}
+
+.koraci{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;counter-reset:k}
+.korak{background:var(--noc2);border:1px solid var(--linija);padding:26px 22px 24px;position:relative}
+.korak::before{counter-increment:k;content:"0" counter(k);font:600 12px var(--mono);color:var(--krv2);letter-spacing:.2em}
+.korak h3{font:600 22px/1.2 var(--naslov);margin:12px 0 8px}
+.korak p{margin:0;font-size:16px;color:#cfc5b5}
+.korak .ikona{height:64px;margin:18px 0 6px;display:flex;align-items:flex-end}
+
+/* glas */
+.glas{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center}
+.telefon{background:#000;border-radius:34px;padding:14px;max-width:300px;margin:0 auto;box-shadow:0 30px 60px rgba(0,0,0,.6),0 0 0 2px #2a2a2a inset}
+.ekran{background:linear-gradient(180deg,#141414,#0b0b0b);border-radius:24px;padding:26px 18px 22px;font-family:var(--mono);color:#ddd}
+.ekran .od{font-size:11px;color:#888;letter-spacing:.1em}
+.ekran .ko{font-size:15px;margin:4px 0 16px;color:#eee}
+.ekran .poruka{background:#1d1d1d;border-radius:14px;padding:14px 14px 12px}
+.talas{display:flex;align-items:center;gap:3px;height:44px;margin:4px 0 10px}
+.talas i{flex:1;background:var(--krv2);border-radius:2px;opacity:.9;animation:dise 1.6s ease-in-out infinite}
+@keyframes dise{50%{transform:scaleY(.45)}}
+.ekran .vreme{display:flex;justify-content:space-between;font-size:11px;color:#888}
+.ekran .sifra{margin-top:16px;font-size:12px;color:#999;border-top:1px dashed #333;padding-top:12px}
+.ekran .sifra b{color:#e6d3b0;letter-spacing:.3em}
+@media (prefers-reduced-motion:reduce){.talas i{animation:none}}
+
+/* odlomak */
+.odlomak{max-width:720px;margin:0 auto;text-align:center}
+.odlomak blockquote{margin:28px 0 18px;font:italic 600 clamp(24px,3.6vw,34px)/1.4 var(--naslov);color:var(--papir)}
+.odlomak cite{font:13px var(--mono);color:var(--siva);font-style:normal;letter-spacing:.12em}
+
+/* činjenice */
+.cinjenice{display:grid;grid-template-columns:repeat(4,1fr);gap:0;border:1px solid var(--linija)}
+.cinjenice div{padding:28px 20px;border-right:1px solid var(--linija);text-align:center}
+.cinjenice div:last-child{border-right:0}
+.cinjenice b{display:block;font:800 34px/1.1 var(--naslov);color:var(--kraft)}
+.cinjenice span{font:12px/1.5 var(--mono);color:var(--siva);letter-spacing:.1em;text-transform:uppercase}
+
+/* prijava */
+.prijava{background:var(--papir);color:var(--tinta);border-top:0;position:relative}
+.prijava .oznaka{color:#6d6152}
+.prijava .vodi{color:#3a332b}
+.formular{display:flex;gap:10px;max-width:560px;flex-wrap:wrap}
+.formular input{flex:1 1 260px;font:16px var(--mono);padding:16px 16px;border:2px solid var(--tinta);background:#fbf7ee;color:var(--tinta);border-radius:2px;min-width:0}
+.formular input:focus{outline:3px solid var(--krv2);outline-offset:1px}
+.formular .dugme{flex:0 0 auto}
+.zamka{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+.poruka-forme{font:14px/1.5 var(--mono);margin-top:16px;min-height:22px}
+.poruka-forme.ok{color:#245c2a}.poruka-forme.greska{color:var(--krv)}
+.prijava .sitno{color:#6d6152}
+
+footer{padding:56px 0 70px;border-top:1px solid var(--linija);text-align:center}
+footer p{margin:0 0 6px;font:italic 600 22px var(--naslov)}
+footer a{font:13px var(--mono);letter-spacing:.14em;color:var(--kraft);text-decoration:none;border-bottom:1px solid currentColor}
+footer .sitno{margin-top:26px}
+
+@media (max-width:860px){
+  .vrh .omot,.glas{grid-template-columns:1fr}
+  .vrh{padding-top:56px}
+  .sto{height:400px;max-width:420px;margin:0 auto;width:100%}
+  .koraci{grid-template-columns:1fr 1fr}
+  .cinjenice{grid-template-columns:1fr 1fr}
+  .cinjenice div:nth-child(2){border-right:0}
+  .cinjenice div:nth-child(-n+2){border-bottom:1px solid var(--linija)}
+  section{padding:72px 0}
+}
+@media (max-width:480px){
+  body{font-size:17px}
+  .omot{padding:0 16px}
+  .koraci{grid-template-columns:1fr}
+  .sto{height:360px}
+  .list.zapisnik{left:30px;width:72%;height:260px}
+  .foto{width:124px}.foto .slika{height:96px}
+  .koverta{width:170px;height:100px}
+  .formular .dugme{width:100%}
+}
+</style>
+</head>
+<body>
+
+<header class="vrh">
+  <div class="omot">
+    <div>
+      <div class="oznaka">Detektivski slučajevi za jedno veče</div>
+      <h1>Dosijei Svetilišta<em>Ubistvo u fascikli. Istina u koverti.</em></h1>
+      <p class="uvod">Dobijate dosije pravog slučaja: izjave, listinge, fotografije sa mesta. Neko laže. Vi tražite ko.</p>
+      <a class="dugme" href="#prijava">Javi mi kad izađe</a>
+      <div class="sitno">Prvi dosije je u pripremi.</div>
+    </div>
+    <div class="sto" aria-hidden="true">
+      <div class="fascikla"><div class="natpis">DOSIJE 01</div></div>
+      <div class="list zapisnik">
+        <h4>ZAPISNIK O SASLUŠANJU</h4>
+        <div class="red"></div><div class="red"></div><div class="red k"></div>
+        <div class="red"></div><div style="margin:6px 0">Svedok navodi da je <span class="crno"></span> otišao oko 23h.</div>
+        <div class="red"></div><div class="red k"></div><div class="red"></div><div class="red"></div><div class="red k"></div>
+      </div>
+      <div class="zig">POVERLJIVO</div>
+      <div class="foto f1"><div class="slika"></div><span>prilog 7</span></div>
+      <div class="koverta"><div class="na">OTVORITI TEK KAD…</div><div class="pecat">2</div></div>
+    </div>
+  </div>
+</header>
+
+<section id="kako">
+  <div class="omot">
+    <div class="oznaka">Kako se igra</div>
+    <h2>Istraga u četiri koraka</h2>
+    <p class="vodi">Nema table ni pravila od dvadeset strana. Samo papir, olovka i ljudi za stolom.</p>
+    <div class="koraci">
+      <div class="korak">
+        <div class="ikona"><svg width="70" height="54" viewBox="0 0 70 54"><path d="M2 10h22l5 6h39v36H2z" fill="#b98d5a"/><path d="M2 18h66v34H2z" fill="#9c7344"/></svg></div>
+        <h3>Fascikla</h3>
+        <p>Izjave svedoka, listinzi poziva, fotografije, nalazi. Prvi krug osumnjičenih.</p>
+      </div>
+      <div class="korak">
+        <div class="ikona"><svg width="70" height="48" viewBox="0 0 70 48"><rect x="1" y="4" width="68" height="42" fill="#e3d6ba"/><path d="M1 4l34 24 34-24" fill="none" stroke="#9a8a6e" stroke-width="1.5"/><circle cx="35" cy="28" r="8" fill="#8e1c16"/></svg></div>
+        <h3>Koverte</h3>
+        <p>Otvarate ih tek kad nešto zaključite. Svaka menja ono što ste mislili da znate.</p>
+      </div>
+      <div class="korak">
+        <div class="ikona"><svg width="70" height="40" viewBox="0 0 70 40"><g fill="#c9382e"><rect x="2" y="14" width="5" height="12" rx="2"/><rect x="11" y="6" width="5" height="28" rx="2"/><rect x="20" y="12" width="5" height="16" rx="2"/><rect x="29" y="2" width="5" height="36" rx="2"/><rect x="38" y="10" width="5" height="20" rx="2"/><rect x="47" y="15" width="5" height="10" rx="2"/><rect x="56" y="8" width="5" height="24" rx="2"/><rect x="65" y="16" width="4" height="8" rx="2"/></g></svg></div>
+        <h3>Glas</h3>
+        <p>Šifra skrivena u papirima otključava snimak. Pošaljete je i stiže vam poruka koju niko nije trebalo da čuje.</p>
+      </div>
+      <div class="korak">
+        <div class="ikona"><svg width="54" height="54" viewBox="0 0 54 54"><circle cx="27" cy="27" r="24" fill="none" stroke="#c9382e" stroke-width="3"/><circle cx="27" cy="27" r="14" fill="none" stroke="#c9382e" stroke-width="3"/><circle cx="27" cy="27" r="4" fill="#c9382e"/></svg></div>
+        <h3>Rešenje</h3>
+        <p>Imenujete ubicu, motiv i trenutak kad je pogrešio. Tek onda otvarate poslednju kovertu.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="omot glas">
+    <div>
+      <div class="oznaka">Ono što nema niko drugi</div>
+      <h2>Mrtvi ponekad ostave poruku</h2>
+      <p class="vodi" style="margin-bottom:0">Negde u papirima je šifra. Kad je nađete i pošaljete „laboratoriji“, stiže vam snimak: govorna pošta, presretnut poziv, glas koji menja sve. Ne treba aplikacija ni nalog, samo telefon.</p>
+    </div>
+    <div class="telefon" aria-hidden="true">
+      <div class="ekran">
+        <div class="od">LABORATORIJA ZA DIGITALNU FORENZIKU</div>
+        <div class="ko">Dokaz br. 14 — govorna pošta</div>
+        <div class="poruka">
+          <div class="talas"><i style="height:30%"></i><i style="height:70%;animation-delay:.1s"></i><i style="height:45%;animation-delay:.3s"></i><i style="height:90%;animation-delay:.2s"></i><i style="height:60%;animation-delay:.5s"></i><i style="height:35%;animation-delay:.4s"></i><i style="height:80%;animation-delay:.6s"></i><i style="height:50%;animation-delay:.15s"></i><i style="height:95%;animation-delay:.35s"></i><i style="height:40%;animation-delay:.55s"></i><i style="height:65%;animation-delay:.25s"></i><i style="height:30%;animation-delay:.45s"></i><i style="height:75%;animation-delay:.05s"></i><i style="height:55%;animation-delay:.65s"></i><i style="height:85%;animation-delay:.2s"></i><i style="height:35%;animation-delay:.5s"></i><i style="height:60%;animation-delay:.3s"></i><i style="height:25%;animation-delay:.1s"></i></div>
+          <div class="vreme"><span>▶ 0:00</span><span>0:47</span></div>
+        </div>
+        <div class="sifra">Šifra prihvaćena: <b>••••••</b></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="omot odlomak">
+    <div class="oznaka">Iz dosijea</div>
+    <blockquote>„Svako je nekome rekao da će biti kući do ponoći. Jedan je lagao. Jedan nije stigao.“</blockquote>
+    <cite>— DOSIJE BR. 01</cite>
+  </div>
+</section>
+
+<section>
+  <div class="omot">
+    <div class="cinjenice">
+      <div><b>1–4</b><span>igrača</span></div>
+      <div><b>2–3 h</b><span>jedno veče</span></div>
+      <div><b>16+</b><span>uzrast</span></div>
+      <div><b>0</b><span>aplikacija</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="prijava" id="prijava">
+  <div class="omot">
+    <div class="oznaka">Prvi dosije je u pripremi</div>
+    <h2>Javi mi kad izađe</h2>
+    <p class="vodi">Ostavi mejl ili Instagram. Javljamo se jednom, kad prvi slučaj bude spreman, i nikad više bez razloga.</p>
+    <form class="formular" id="forma" novalidate>
+      <label class="zamka" aria-hidden="true">Ne popunjavaj<input name="adresa2" tabindex="-1" autocomplete="off"></label>
+      <input id="kontakt" name="kontakt" type="text" inputmode="email" autocomplete="email" placeholder="mejl ili @instagram" maxlength="100" aria-label="Mejl ili Instagram">
+      <button class="dugme" type="submit" id="posalji">Prijavi me</button>
+    </form>
+    <div class="poruka-forme" id="poruka" role="status" aria-live="polite"></div>
+    <div class="sitno">Kontakt koristimo samo za to jedno obaveštenje. Ne delimo ga ni sa kim.</div>
+  </div>
+</section>
+
+<footer>
+  <div class="omot">
+    <p>Priče iz istog mraka</p>
+    <a href="https://andrijaradmilovic1990-ai.github.io/Svetiliste/">SVETILIŠTE →</a>
+    <div class="sitno">Dosijei Svetilišta · 2026</div>
+  </div>
+</footer>
+
+<script>
+if(/github\.io$/.test(location.hostname) && !/[?&]proba/.test(location.search)) location.replace('https://dosijei-app.andrija-radmilovic1990.workers.dev/');
+(function(){
+  var forma=document.getElementById('forma'), polje=document.getElementById('kontakt'),
+      poruka=document.getElementById('poruka'), dugme=document.getElementById('posalji');
+  var MEJL=/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/, INSTA=/^@?[A-Za-z0-9._]{2,30}$/;
+  function javi(t,v){poruka.textContent=t;poruka.className='poruka-forme '+v;}
+  try{ if(localStorage.getItem('dosijei_prijavljen')) javi('Već si na spisku. Javićemo se.','ok'); }catch(e){}
+  forma.addEventListener('submit',function(e){
+    e.preventDefault();
+    var k=polje.value.trim();
+    if(!MEJL.test(k) && !INSTA.test(k)){ javi('Upiši ispravan mejl ili Instagram (npr. @ime).','greska'); polje.focus(); return; }
+    dugme.disabled=true; javi('Šaljem…','');
+    fetch('../../prijava',{method:'POST',headers:{'content-type':'application/json'},
+      body:JSON.stringify({kontakt:k,adresa2:forma.adresa2.value})})
+    .then(function(r){return r.json().then(function(j){return {ok:r.ok,j:j};});})
+    .then(function(x){
+      if(x.ok){ javi(x.j.vec?'Već si na spisku. Javićemo se.':'Upisano. Javićemo se kad prvi dosije bude spreman.','ok'); polje.value='';
+        try{localStorage.setItem('dosijei_prijavljen','1');}catch(e){} }
+      else javi(x.j.greska||'Nešto nije u redu. Probaj ponovo.','greska');
+    })
+    .catch(function(){ javi('Nema veze sa serverom. Probaj ponovo za minut.','greska'); })
+    .then(function(){ dugme.disabled=false; });
+  });
+})();
+</script>
+</body>
+</html>
