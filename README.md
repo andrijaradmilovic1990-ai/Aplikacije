@@ -7,6 +7,7 @@ Male aplikacije za telefon. **Svaka aplikacija = svoj folder** sa svojim `UPUTST
 | `skola/` | Škola — samoobrazovanje (70 lekcija, ponavljanje) | https://skola-app.andrija-radmilovic1990.workers.dev | `skola/UPUTSTVO.md` |
 | `brzi/` | Brzi unos — trošak u Budžet jednim potezom | https://brzi-app.andrija-radmilovic1990.workers.dev | `brzi/UPUTSTVO.md` |
 | `pisanje/` | Pisalnica — pisanje priča | https://pisanje-app.andrija-radmilovic1990.workers.dev (tekstovi u telefonu; jednom preneti sa github.io) | `pisanje/UPUTSTVO.md` |
+| `dosijei/` | Dosijei Svetilišta — najava detektivskih slučajeva, spisak zainteresovanih | https://dosijei-app.andrija-radmilovic1990.workers.dev | `dosijei/UPUTSTVO.md` |
 | `farkle/` | Farkle — igra kockicama (protiv kompjutera ili na istom telefonu) | https://farkle-app.andrija-radmilovic1990.workers.dev | `farkle/UPUTSTVO.md` |
 
 Budžet nije ovde — ima svoj repo **Budzet**.
