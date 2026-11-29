@@ -4,113 +4,153 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Dosijei Svetilišta</title>
-<meta name="description" content="Detektivski slučajevi za jedno veče. Fascikla, koverte, glas sa druge strane i ubica koga tražite vi.">
-<meta property="og:title" content="Dosijei Svetilišta">
-<meta property="og:description" content="Ubistvo u fascikli. Istina u koverti. Detektivski slučajevi za jedno veče.">
+<meta name="description" content="Detektivski slučajevi za jedno veče. Dosije 01: Poslednja tura — kafana „Stara Lipa“, Zemun.">
+<meta property="og:title" content="Dosijei Svetilišta — Poslednja tura">
+<meta property="og:description" content="Vlasnik kafane pronađen mrtav na dnu podrumskih stepenica. Policija kaže nesreća. Inspektor ne veruje.">
+<meta property="og:image" content="slike/fasada.webp">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&family=Playfair+Display:ital,wght@0,600;0,800;1,600&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap&subset=latin-ext" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&family=Playfair+Display:ital,wght@0,600;0,800;0,900;1,600&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&family=Oswald:wght@500;700&display=swap&subset=latin-ext" rel="stylesheet">
 <style>
 :root{
-  --noc:#0f0e0d; --noc2:#171513; --linija:#2b2724;
-  --papir:#efe6d2; --papir2:#e3d6ba; --kraft:#b98d5a; --kraft2:#9c7344;
+  --noc:#0e0d0c; --noc2:#161412; --linija:#2b2724;
+  --papir:#efe6d2; --papir2:#e5d9bf; --kraft:#b98d5a; --kraft2:#9c7344;
   --tinta:#1d1a17; --siva:#a59d92; --krv:#a3261f; --krv2:#c9382e; --vosak:#8e1c16;
   --mono:"IBM Plex Mono",ui-monospace,monospace;
   --naslov:"Playfair Display",Georgia,serif;
   --tekst:"Source Serif 4",Georgia,serif;
+  --novine:"Oswald","Arial Narrow",sans-serif;
+  --zrno:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 .55 0'/></filter><rect width='100%25' height='100%25' filter='url(%23n)'/></svg>");
 }
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
 body{margin:0;background:var(--noc);color:var(--papir);font:18px/1.6 var(--tekst);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+body::after{content:"";position:fixed;inset:0;background-image:var(--zrno);opacity:.07;pointer-events:none;z-index:50}
 a{color:inherit}
-.omot{max-width:1060px;margin:0 auto;padding:0 20px}
-.oznaka{font:600 12px/1 var(--mono);letter-spacing:.22em;text-transform:uppercase;color:var(--siva)}
-
-/* ---------- vrh ---------- */
-.vrh{min-height:100svh;display:flex;flex-direction:column;justify-content:center;position:relative;padding:72px 0 56px;
-  background:radial-gradient(ellipse 70% 60% at 70% 40%,rgba(185,141,90,.10),transparent 70%),radial-gradient(ellipse 60% 50% at 15% 90%,rgba(163,38,31,.12),transparent 70%)}
-.vrh .omot{display:grid;grid-template-columns:1.05fr .95fr;gap:48px;align-items:center}
-.vrh h1{font:800 clamp(46px,8vw,92px)/.95 var(--naslov);margin:18px 0 22px;letter-spacing:-.01em}
-.vrh h1 em{display:block;font-style:italic;font-weight:600;color:var(--kraft);font-size:.55em;letter-spacing:0;margin-top:10px}
-.vrh p.uvod{font-size:20px;max-width:30ch;color:#d9cfbf;margin:0 0 30px}
+img{display:block;max-width:100%}
+.omot{max-width:1080px;margin:0 auto;padding:0 20px}
+.oznaka{font:600 12px/1.3 var(--mono);letter-spacing:.22em;text-transform:uppercase;color:var(--siva)}
+h2{font:800 clamp(32px,5vw,52px)/1.08 var(--naslov);margin:14px 0 18px}
+.vodi{font-size:20px;color:#d9cfbf;max-width:42ch;margin:0 0 44px}
+section{padding:100px 0;border-top:1px solid var(--linija);position:relative}
+.pojavi{opacity:0;transform:translateY(26px);transition:opacity .9s ease,transform .9s ease}
+.pojavi.vidi{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){.pojavi{opacity:1;transform:none;transition:none}}
 .dugme{display:inline-block;font:600 14px/1 var(--mono);letter-spacing:.14em;text-transform:uppercase;text-decoration:none;color:var(--papir);
-  background:var(--krv);padding:17px 24px;border:0;border-radius:2px;cursor:pointer;box-shadow:0 0 0 1px rgba(255,255,255,.06) inset}
+  background:var(--krv);padding:17px 24px;border:0;border-radius:2px;cursor:pointer}
 .dugme:hover{background:var(--krv2)}
 .sitno{font:13px/1.5 var(--mono);color:var(--siva);margin-top:14px}
+.papir{background:var(--papir);color:var(--tinta);position:relative;box-shadow:0 22px 50px rgba(0,0,0,.55)}
+.papir::before{content:"";position:absolute;inset:0;background-image:var(--zrno);opacity:.16;mix-blend-mode:multiply;pointer-events:none}
 
-/* ---------- dosije (crtež od CSS-a) ---------- */
-.sto{position:relative;height:460px}
-.fascikla{position:absolute;inset:40px 30px 20px 10px;background:linear-gradient(160deg,var(--kraft),var(--kraft2));border-radius:4px 10px 6px 6px;
-  box-shadow:0 30px 60px rgba(0,0,0,.6),0 0 0 1px rgba(0,0,0,.25) inset;transform:rotate(-4deg)}
-.fascikla::before{content:"";position:absolute;top:-22px;left:24px;width:130px;height:28px;background:var(--kraft);border-radius:6px 6px 0 0}
-.fascikla .natpis{position:absolute;left:36px;top:-17px;font:600 11px/1 var(--mono);color:#3d2b17;letter-spacing:.14em;z-index:1}
-.list{position:absolute;background:var(--papir);color:var(--tinta);box-shadow:0 12px 30px rgba(0,0,0,.45);font:12px/1.55 var(--mono);padding:22px 22px 18px}
-.list.zapisnik{top:8px;left:60px;width:62%;height:300px;transform:rotate(3deg)}
-.list h4{margin:0 0 10px;font:600 11px/1.3 var(--mono);letter-spacing:.16em;text-align:center}
-.list .red{height:7px;background:repeating-linear-gradient(90deg,#3a342e 0 70%,transparent 70% 100%);opacity:.18;margin:9px 0;border-radius:2px}
-.list .red.k{width:62%}
-.list .crno{display:inline-block;background:var(--tinta);height:11px;width:84px;vertical-align:middle}
-.zig{position:absolute;right:16px;top:128px;border:3px solid var(--krv);color:var(--krv);font:700 17px/1 var(--mono);letter-spacing:.18em;padding:8px 10px;transform:rotate(-14deg);opacity:.82;mix-blend-mode:multiply}
-.foto{position:absolute;background:#f4f1ea;padding:8px 8px 26px;box-shadow:0 14px 28px rgba(0,0,0,.5);width:150px}
-.foto .slika{height:118px;background:
-  radial-gradient(ellipse 40% 30% at 62% 38%,rgba(255,236,200,.35),transparent 70%),
-  linear-gradient(180deg,#2c2a28 0 55%,#1e1c1a 55% 100%);position:relative;overflow:hidden}
-.foto .slika::after{content:"";position:absolute;left:18%;bottom:20%;width:34%;height:12%;background:#0b0a09;border-radius:40% 50% 20% 30%;filter:blur(1px)}
-.foto span{position:absolute;bottom:6px;left:10px;font:11px var(--mono);color:#555}
-.foto.f1{right:0;top:170px;transform:rotate(7deg)}
-.koverta{position:absolute;left:0;bottom:0;width:200px;height:118px;background:linear-gradient(170deg,#e9ddc4,#d8c8a6);box-shadow:0 14px 28px rgba(0,0,0,.5);transform:rotate(-9deg)}
-.koverta::before{content:"";position:absolute;inset:0;background:linear-gradient(160deg,transparent 49.5%,rgba(0,0,0,.12) 50%,transparent 51%),linear-gradient(20deg,transparent 49.5%,rgba(0,0,0,.12) 50%,transparent 51%);clip-path:polygon(0 0,100% 0,50% 58%)}
-.koverta .pecat{position:absolute;left:50%;top:50%;width:42px;height:42px;margin:-21px 0 0 -21px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#c03a2f,var(--vosak) 60%,#5e100c);
-  color:#f0c9b8;font:700 17px/42px var(--naslov);text-align:center;box-shadow:0 2px 4px rgba(0,0,0,.4)}
-.koverta .na{position:absolute;left:12px;top:8px;font:10px var(--mono);color:#5a4a36;letter-spacing:.1em}
+/* ---------- traka ---------- */
+.traka{position:absolute;top:0;left:0;right:0;z-index:5;padding:20px 0}
+.traka .omot{display:flex;justify-content:space-between;align-items:center}
+.marka{font:800 18px/1 var(--naslov);letter-spacing:.02em}
+.marka span{color:var(--kraft);font-style:italic;font-weight:600}
+.traka a.mali{font:600 12px var(--mono);letter-spacing:.16em;text-transform:uppercase;text-decoration:none;color:var(--papir);border-bottom:1px solid var(--krv2);padding-bottom:3px}
 
-/* ---------- odeljci ---------- */
-section{padding:96px 0;border-top:1px solid var(--linija)}
-h2{font:800 clamp(32px,5vw,50px)/1.08 var(--naslov);margin:14px 0 18px}
-.vodi{font-size:20px;color:#d9cfbf;max-width:40ch;margin:0 0 48px}
+/* ---------- vrh: fotografija lica mesta ---------- */
+.vrh{min-height:100svh;position:relative;display:flex;align-items:flex-end;padding:120px 0 72px;overflow:hidden}
+.vrh .pozadina{position:absolute;inset:0;background:url(slike/fasada.webp) center 40%/cover no-repeat;filter:grayscale(.55) contrast(1.1) brightness(.55);transform:scale(1.06);animation:dah 22s ease-in-out infinite alternate}
+@keyframes dah{to{transform:scale(1.14) translateY(-1.5%)}}
+@media (prefers-reduced-motion:reduce){.vrh .pozadina{animation:none}}
+.vrh::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(180deg,rgba(14,13,12,.55) 0%,rgba(14,13,12,.15) 35%,rgba(14,13,12,.85) 75%,var(--noc) 100%),radial-gradient(ellipse 80% 60% at 50% 50%,transparent 40%,rgba(0,0,0,.6))}
+.vrh .omot{position:relative;width:100%;z-index:2}
+.dosije-br{font:600 13px/1.4 var(--mono);letter-spacing:.26em;color:var(--papir2)}
+.vrh h1{font:900 clamp(56px,11vw,132px)/.9 var(--naslov);margin:14px 0 14px;letter-spacing:-.015em;text-shadow:0 4px 30px rgba(0,0,0,.6)}
+.vrh .mesto{font:italic 400 clamp(18px,2.4vw,23px)/1.4 var(--tekst);color:#e6dcc9;margin:0 0 26px}
+.zig{display:inline-block;border:3px solid var(--krv2);color:var(--krv2);font:700 18px/1 var(--mono);letter-spacing:.22em;padding:9px 12px;transform:rotate(-6deg);margin:0 0 30px}
+.vrh .red{display:flex;gap:18px;align-items:center;flex-wrap:wrap}
+.vrh .red .sitno{margin:0;color:#cfc5b5}
 
+/* ---------- pismo inspektora ---------- */
+.dva{display:grid;grid-template-columns:.85fr 1.15fr;gap:56px;align-items:center}
+.pismo{padding:40px 40px 34px;font:15px/1.75 var(--mono);transform:rotate(1.2deg)}
+.pismo .zaglavlje{display:flex;justify-content:space-between;gap:12px;font-size:11px;letter-spacing:.08em;border-bottom:2px solid var(--tinta);padding-bottom:10px;margin-bottom:18px}
+.pismo .zaglavlje b{display:block;font-size:12px}
+.pismo .meta{font-size:12px;margin-bottom:18px;line-height:1.6}
+.pismo p{margin:0 0 14px}
+.pismo .potpis{font:italic 600 26px/1 var(--naslov);margin-top:18px;transform:rotate(-3deg);display:inline-block}
+.pismo .pecat-mali{position:absolute;right:26px;bottom:24px;width:96px;height:96px;border:3px double rgba(30,60,130,.55);border-radius:50%;color:rgba(30,60,130,.6);font:600 9px/1.3 var(--mono);display:flex;align-items:center;justify-content:center;text-align:center;letter-spacing:.08em;transform:rotate(-18deg)}
+.pismo::after{content:"";position:absolute;width:150px;height:150px;left:-30px;top:-40px;border-radius:50%;border:10px solid rgba(110,70,30,.12);box-shadow:inset 0 0 0 2px rgba(110,70,30,.08)}
+.istaknuto{background:linear-gradient(transparent 55%,rgba(201,56,46,.28) 55%)}
+
+/* ---------- fotodokumentacija ---------- */
+.fotke{display:grid;grid-template-columns:1.25fr 1fr 1fr;gap:26px;align-items:start}
+.dokaz{background:#f2eee5;padding:10px 10px 0;margin:0;box-shadow:0 18px 40px rgba(0,0,0,.55);position:relative}
+.dokaz img{width:100%;aspect-ratio:4/3;object-fit:cover;filter:contrast(1.05) saturate(.85)}
+.dokaz .opis{font:12px/1.4 var(--mono);color:#3a332b;padding:10px 4px 12px}
+.dokaz .opis b{color:var(--tinta)}
+.dokaz .marker{position:absolute;top:18px;left:18px;background:#f2c230;color:#111;font:700 13px/1 var(--mono);padding:6px 8px;box-shadow:0 2px 4px rgba(0,0,0,.4);z-index:1}
+.dokaz:nth-child(1).vidi{transform:rotate(-2deg)}
+.dokaz:nth-child(2){margin-top:40px}.dokaz:nth-child(2).vidi{transform:rotate(1.8deg)}
+.dokaz:nth-child(3){margin-top:10px}.dokaz:nth-child(3).vidi{transform:rotate(-1.2deg)}
+
+/* ---------- lica ---------- */
+.lica{display:grid;grid-template-columns:repeat(6,1fr);gap:16px}
+.karton{padding:10px 10px 14px;text-align:left}
+.karton img{width:100%;aspect-ratio:3/4;object-fit:cover;filter:grayscale(.35) sepia(.15) contrast(1.05)}
+.karton .ime{font:700 13px/1.25 var(--mono);margin:10px 0 4px;letter-spacing:.04em}
+.karton .uloga{font:12px/1.4 var(--mono);color:#5a5044}
+.laze{text-align:center;font:italic 600 clamp(22px,3vw,30px)/1.3 var(--naslov);margin:46px 0 0;color:var(--papir)}
+.laze span{color:var(--krv2)}
+
+/* ---------- isečak ---------- */
+.isecak{max-width:760px;margin:0 auto;padding:34px 38px 30px;background:#ece4d1;
+  clip-path:polygon(0 1%,4% 0,9% 1.2%,15% .2%,22% 1%,30% 0,38% .8%,47% .1%,55% 1%,63% 0,71% .9%,80% .2%,88% 1%,95% 0,100% .8%,99.4% 50%,100% 99%,94% 100%,86% 99.1%,77% 100%,69% 99.2%,60% 100%,51% 99%,43% 100%,34% 99.2%,26% 100%,17% 99%,9% 100%,0 99.2%,.6% 50%)}
+.isecak .rubrika{font:700 13px/1 var(--novine);letter-spacing:.3em;text-transform:uppercase;color:var(--krv);border-bottom:3px solid var(--tinta);padding-bottom:8px;margin-bottom:12px}
+.isecak h3{font:700 clamp(26px,4vw,40px)/1.05 var(--novine);text-transform:uppercase;margin:0 0 10px;letter-spacing:.01em}
+.isecak .nadnaslov{font:600 italic 17px/1.4 var(--tekst);margin:0 0 18px;color:#3a332b}
+.isecak .stubci{columns:2;column-gap:28px;font:15px/1.6 var(--tekst);text-align:justify;hyphens:auto}
+.isecak .stubci p{margin:0 0 10px}
+.isecak figure{margin:0 0 14px;break-inside:avoid}
+.isecak figure img{width:100%;filter:grayscale(1) contrast(1.15) brightness(.95)}
+.isecak figcaption{font:italic 12px/1.4 var(--tekst);color:#4a4238;margin-top:5px}
+
+/* ---------- koraci ---------- */
 .koraci{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;counter-reset:k}
-.korak{background:var(--noc2);border:1px solid var(--linija);padding:26px 22px 24px;position:relative}
+.korak{background:var(--noc2);border:1px solid var(--linija);padding:26px 22px 24px}
 .korak::before{counter-increment:k;content:"0" counter(k);font:600 12px var(--mono);color:var(--krv2);letter-spacing:.2em}
 .korak h3{font:600 22px/1.2 var(--naslov);margin:12px 0 8px}
 .korak p{margin:0;font-size:16px;color:#cfc5b5}
-.korak .ikona{height:64px;margin:18px 0 6px;display:flex;align-items:flex-end}
 
-/* glas */
+/* ---------- glas ---------- */
 .glas{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center}
-.telefon{background:#000;border-radius:34px;padding:14px;max-width:300px;margin:0 auto;box-shadow:0 30px 60px rgba(0,0,0,.6),0 0 0 2px #2a2a2a inset}
-.ekran{background:linear-gradient(180deg,#141414,#0b0b0b);border-radius:24px;padding:26px 18px 22px;font-family:var(--mono);color:#ddd}
-.ekran .od{font-size:11px;color:#888;letter-spacing:.1em}
-.ekran .ko{font-size:15px;margin:4px 0 16px;color:#eee}
-.ekran .poruka{background:#1d1d1d;border-radius:14px;padding:14px 14px 12px}
-.talas{display:flex;align-items:center;gap:3px;height:44px;margin:4px 0 10px}
-.talas i{flex:1;background:var(--krv2);border-radius:2px;opacity:.9;animation:dise 1.6s ease-in-out infinite}
-@keyframes dise{50%{transform:scaleY(.45)}}
-.ekran .vreme{display:flex;justify-content:space-between;font-size:11px;color:#888}
+.telefon{background:#050505;border-radius:38px;padding:14px;max-width:320px;margin:0 auto;box-shadow:0 30px 70px rgba(0,0,0,.7),0 0 0 2px #262626 inset,0 0 80px rgba(201,56,46,.12)}
+.ekran{background:linear-gradient(180deg,#151515,#0a0a0a);border-radius:28px;padding:30px 20px 24px;font-family:var(--mono);color:#ddd}
+.ekran .od{font-size:10px;color:#888;letter-spacing:.14em}
+.ekran .ko{font-size:15px;margin:6px 0 4px;color:#eee}
+.ekran .kad{font-size:11px;color:#777;margin-bottom:18px}
+.plejer{background:#1c1c1c;border-radius:16px;padding:16px 14px 12px}
+.plejer .gore{display:flex;align-items:center;gap:12px}
+.pusti{flex:none;width:48px;height:48px;border-radius:50%;border:0;background:var(--krv);color:#fff;cursor:pointer;display:grid;place-items:center}
+.pusti:hover{background:var(--krv2)}
+.pusti svg{width:18px;height:18px}
+.talas{flex:1;display:flex;align-items:center;gap:2px;height:46px;cursor:pointer}
+.talas i{flex:1;background:#4a4a4a;border-radius:2px;transition:background .15s}
+.talas i.pusteno{background:var(--krv2)}
+.plejer .vreme{display:flex;justify-content:space-between;font-size:11px;color:#888;margin-top:8px}
 .ekran .sifra{margin-top:16px;font-size:12px;color:#999;border-top:1px dashed #333;padding-top:12px}
 .ekran .sifra b{color:#e6d3b0;letter-spacing:.3em}
-@media (prefers-reduced-motion:reduce){.talas i{animation:none}}
+.napomena-glas{font:12px/1.5 var(--mono);color:var(--siva);margin-top:16px;text-align:center}
 
-/* odlomak */
-.odlomak{max-width:720px;margin:0 auto;text-align:center}
-.odlomak blockquote{margin:28px 0 18px;font:italic 600 clamp(24px,3.6vw,34px)/1.4 var(--naslov);color:var(--papir)}
-.odlomak cite{font:13px var(--mono);color:var(--siva);font-style:normal;letter-spacing:.12em}
-
-/* činjenice */
-.cinjenice{display:grid;grid-template-columns:repeat(4,1fr);gap:0;border:1px solid var(--linija)}
+/* ---------- činjenice ---------- */
+.cinjenice{display:grid;grid-template-columns:repeat(4,1fr);border:1px solid var(--linija)}
 .cinjenice div{padding:28px 20px;border-right:1px solid var(--linija);text-align:center}
 .cinjenice div:last-child{border-right:0}
 .cinjenice b{display:block;font:800 34px/1.1 var(--naslov);color:var(--kraft)}
 .cinjenice span{font:12px/1.5 var(--mono);color:var(--siva);letter-spacing:.1em;text-transform:uppercase}
 
-/* prijava */
-.prijava{background:var(--papir);color:var(--tinta);border-top:0;position:relative}
+/* ---------- prijava ---------- */
+.prijava{background:var(--papir);color:var(--tinta);border-top:0}
+.prijava::before{content:"";position:absolute;inset:0;background-image:var(--zrno);opacity:.15;mix-blend-mode:multiply;pointer-events:none}
+.prijava .omot{position:relative}
 .prijava .oznaka{color:#6d6152}
 .prijava .vodi{color:#3a332b}
 .formular{display:flex;gap:10px;max-width:560px;flex-wrap:wrap}
-.formular input{flex:1 1 260px;font:16px var(--mono);padding:16px 16px;border:2px solid var(--tinta);background:#fbf7ee;color:var(--tinta);border-radius:2px;min-width:0}
+.formular input{flex:1 1 260px;font:16px var(--mono);padding:16px;border:2px solid var(--tinta);background:#fbf7ee;color:var(--tinta);border-radius:2px;min-width:0}
 .formular input:focus{outline:3px solid var(--krv2);outline-offset:1px}
-.formular .dugme{flex:0 0 auto}
 .zamka{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
 .poruka-forme{font:14px/1.5 var(--mono);margin-top:16px;min-height:22px}
 .poruka-forme.ok{color:#245c2a}.poruka-forme.greska{color:var(--krv)}
@@ -119,129 +159,184 @@ h2{font:800 clamp(32px,5vw,50px)/1.08 var(--naslov);margin:14px 0 18px}
 footer{padding:56px 0 70px;border-top:1px solid var(--linija);text-align:center}
 footer p{margin:0 0 6px;font:italic 600 22px var(--naslov)}
 footer a{font:13px var(--mono);letter-spacing:.14em;color:var(--kraft);text-decoration:none;border-bottom:1px solid currentColor}
-footer .sitno{margin-top:26px}
 
-@media (max-width:860px){
-  .vrh .omot,.glas{grid-template-columns:1fr}
-  .vrh{padding-top:56px}
-  .sto{height:400px;max-width:420px;margin:0 auto;width:100%}
+@media (max-width:900px){
+  .dva,.glas{grid-template-columns:1fr;gap:40px}
+  .fotke{grid-template-columns:1fr 1fr}
+  .dokaz:nth-child(1){grid-column:1/-1}
+  .dokaz:nth-child(2){margin-top:0}
+  .lica{grid-template-columns:repeat(3,1fr)}
   .koraci{grid-template-columns:1fr 1fr}
   .cinjenice{grid-template-columns:1fr 1fr}
   .cinjenice div:nth-child(2){border-right:0}
   .cinjenice div:nth-child(-n+2){border-bottom:1px solid var(--linija)}
-  section{padding:72px 0}
+  section{padding:76px 0}
 }
-@media (max-width:480px){
+@media (max-width:520px){
   body{font-size:17px}
   .omot{padding:0 16px}
+  .pismo{padding:28px 20px 30px;font-size:14px}
+  .pismo .pecat-mali{width:76px;height:76px;font-size:7px;right:14px;bottom:14px}
+  .fotke{grid-template-columns:1fr;gap:22px}
+  .lica{grid-template-columns:1fr 1fr;gap:14px}
   .koraci{grid-template-columns:1fr}
-  .sto{height:360px}
-  .list.zapisnik{left:30px;width:72%;height:260px}
-  .foto{width:124px}.foto .slika{height:96px}
-  .koverta{width:170px;height:100px}
+  .isecak{padding:26px 20px 22px}
+  .isecak .stubci{columns:1}
   .formular .dugme{width:100%}
+  .traka a.mali{display:none}
 }
 </style>
 </head>
 <body>
 
+<div class="traka"><div class="omot">
+  <div class="marka">Dosijei <span>Svetilišta</span></div>
+  <a class="mali" href="#prijava">Javi mi kad izađe</a>
+</div></div>
+
 <header class="vrh">
+  <div class="pozadina" role="img" aria-label="Fasada kafane Stara Lipa, sivo novembarsko jutro"></div>
   <div class="omot">
-    <div>
-      <div class="oznaka">Detektivski slučajevi za jedno veče</div>
-      <h1>Dosijei Svetilišta<em>Ubistvo u fascikli. Istina u koverti.</em></h1>
-      <p class="uvod">Dobijate dosije pravog slučaja: izjave, listinge, fotografije sa mesta. Neko laže. Vi tražite ko.</p>
+    <div class="dosije-br">DOSIJE 01 · KRIVIČNI PREDMET Ktr-1147/25</div>
+    <h1>Poslednja tura</h1>
+    <p class="mesto">Kafana „Stara Lipa“, Lipska 7, Zemun · noć 8/9. novembra</p>
+    <div class="zig">NEREŠENO</div>
+    <div class="red">
       <a class="dugme" href="#prijava">Javi mi kad izađe</a>
-      <div class="sitno">Prvi dosije je u pripremi.</div>
-    </div>
-    <div class="sto" aria-hidden="true">
-      <div class="fascikla"><div class="natpis">DOSIJE 01</div></div>
-      <div class="list zapisnik">
-        <h4>ZAPISNIK O SASLUŠANJU</h4>
-        <div class="red"></div><div class="red"></div><div class="red k"></div>
-        <div class="red"></div><div style="margin:6px 0">Svedok navodi da je <span class="crno"></span> otišao oko 23h.</div>
-        <div class="red"></div><div class="red k"></div><div class="red"></div><div class="red"></div><div class="red k"></div>
-      </div>
-      <div class="zig">POVERLJIVO</div>
-      <div class="foto f1"><div class="slika"></div><span>prilog 7</span></div>
-      <div class="koverta"><div class="na">OTVORITI TEK KAD…</div><div class="pecat">2</div></div>
+      <span class="sitno">Detektivski slučaj za jedno veče. Na papiru.</span>
     </div>
   </div>
 </header>
 
-<section id="kako">
-  <div class="omot">
-    <div class="oznaka">Kako se igra</div>
-    <h2>Istraga u četiri koraka</h2>
-    <p class="vodi">Nema table ni pravila od dvadeset strana. Samo papir, olovka i ljudi za stolom.</p>
-    <div class="koraci">
-      <div class="korak">
-        <div class="ikona"><svg width="70" height="54" viewBox="0 0 70 54"><path d="M2 10h22l5 6h39v36H2z" fill="#b98d5a"/><path d="M2 18h66v34H2z" fill="#9c7344"/></svg></div>
-        <h3>Fascikla</h3>
-        <p>Izjave svedoka, listinzi poziva, fotografije, nalazi. Prvi krug osumnjičenih.</p>
-      </div>
-      <div class="korak">
-        <div class="ikona"><svg width="70" height="48" viewBox="0 0 70 48"><rect x="1" y="4" width="68" height="42" fill="#e3d6ba"/><path d="M1 4l34 24 34-24" fill="none" stroke="#9a8a6e" stroke-width="1.5"/><circle cx="35" cy="28" r="8" fill="#8e1c16"/></svg></div>
-        <h3>Koverte</h3>
-        <p>Otvarate ih tek kad nešto zaključite. Svaka menja ono što ste mislili da znate.</p>
-      </div>
-      <div class="korak">
-        <div class="ikona"><svg width="70" height="40" viewBox="0 0 70 40"><g fill="#c9382e"><rect x="2" y="14" width="5" height="12" rx="2"/><rect x="11" y="6" width="5" height="28" rx="2"/><rect x="20" y="12" width="5" height="16" rx="2"/><rect x="29" y="2" width="5" height="36" rx="2"/><rect x="38" y="10" width="5" height="20" rx="2"/><rect x="47" y="15" width="5" height="10" rx="2"/><rect x="56" y="8" width="5" height="24" rx="2"/><rect x="65" y="16" width="4" height="8" rx="2"/></g></svg></div>
-        <h3>Glas</h3>
-        <p>Šifra skrivena u papirima otključava snimak. Pošaljete je i stiže vam poruka koju niko nije trebalo da čuje.</p>
-      </div>
-      <div class="korak">
-        <div class="ikona"><svg width="54" height="54" viewBox="0 0 54 54"><circle cx="27" cy="27" r="24" fill="none" stroke="#c9382e" stroke-width="3"/><circle cx="27" cy="27" r="14" fill="none" stroke="#c9382e" stroke-width="3"/><circle cx="27" cy="27" r="4" fill="#c9382e"/></svg></div>
-        <h3>Rešenje</h3>
-        <p>Imenujete ubicu, motiv i trenutak kad je pogrešio. Tek onda otvarate poslednju kovertu.</p>
-      </div>
+<section>
+  <div class="omot dva">
+    <div class="pojavi">
+      <div class="oznaka">Prvi papir u fascikli</div>
+      <h2>Policija kaže nesreća. Inspektor ne veruje.</h2>
+      <p class="vodi" style="margin-bottom:0">Ovo pismo dobijate na samom početku. Posle njega sledi sve ostalo: zapisnik o uviđaju, skica, fotografije, obdukcija, izjave i kartoni ljudi koji su te noći bili u kafani.</p>
     </div>
+    <div class="papir pismo pojavi">
+      <div class="zaglavlje"><div><b>MUP · PU ZA GRAD BEOGRAD</b>Odeljenje za krvne delikte</div><div style="text-align:right"><b>Ktr-1147/25</b>10.11.2025.</div></div>
+      <div class="meta">ZA: Istražni tim (vanredno angažovanje)<br>OD: Milan Kostić, viši inspektor<br>PREDMET: Smrt Ranka Vasića (61), Lipska 7, Zemun</div>
+      <p>Kolege,</p>
+      <p>u nedelju 9. novembra u 07:40 čistačica je našla vlasnika kafane „Stara Lipa“, Ranka Vasića, mrtvog na dnu podrumskih stepenica. Dežurna ekipa je na licu mesta zapisala „verovatno pad pod dejstvom alkohola“. Novine su to već objavile kao nesreću.</p>
+      <p><span class="istaknuto">Meni nešto ne miriše.</span> Fioka kase je prazna, a vrata od dvorišta nisu bila zaključana. Načelnik hoće da se predmet zatvori do kraja nedelje.</p>
+      <p>Ne žurite. Ali nemojte ni da spavate nad tim.</p>
+      <div class="potpis">— M. K.</div>
+      <div class="pecat-mali">MUP SRBIJE<br>★<br>PU BEOGRAD</div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="omot">
+    <div class="pojavi">
+      <div class="oznaka">Fotodokumentacija · lice mesta</div>
+      <h2>Sve što je ostalo posle zatvaranja</h2>
+      <p class="vodi">U dosijeu je devetnaest fotografija. Svaka nešto pokazuje, a neke i nešto kriju.</p>
+    </div>
+    <div class="fotke">
+      <figure class="dokaz pojavi"><span class="marker">1</span><img src="slike/fasada.webp" alt="Fasada kafane Stara Lipa sa spuštenom roletnom" loading="lazy"><figcaption class="opis"><b>Foto 1.</b> Ulaz, 08:30. Roletna spuštena i zaključana.</figcaption></figure>
+      <figure class="dokaz pojavi"><span class="marker">7</span><img src="slike/bina.webp" alt="Mala bina u uglu kafane, prazan stalak za harmoniku" loading="lazy"><figcaption class="opis"><b>Foto 7.</b> Bina. Stalak za harmoniku je prazan.</figcaption></figure>
+      <figure class="dokaz pojavi"><span class="marker">8</span><img src="slike/dvoriste.webp" alt="Dvorište iza kafane, otvorena kapija ka ulici" loading="lazy"><figcaption class="opis"><b>Foto 8.</b> Dvorište. Kapija ka ulici je otvorena.</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="omot">
+    <div class="pojavi">
+      <div class="oznaka">Kartoni lica</div>
+      <h2>Te noći u kafani</h2>
+      <p class="vodi">Šestoro ljudi je bilo u kafani ili oko nje. Svako ima razlog da je bio tamo, a nekoliko njih i razlog da Ranko više ne bude.</p>
+    </div>
+    <div class="lica">
+      <div class="karton papir pojavi"><img src="slike/vesna.webp" alt="Vesna Vasić" loading="lazy"><div class="ime">VESNA VASIĆ</div><div class="uloga">supruga, pokrenula razvod</div></div>
+      <div class="karton papir pojavi"><img src="slike/nenad.webp" alt="Nenad Vasić" loading="lazy"><div class="ime">NENAD VASIĆ</div><div class="uloga">sin, dostavljač</div></div>
+      <div class="karton papir pojavi"><img src="slike/ivana.webp" alt="Ivana Đurić" loading="lazy"><div class="ime">IVANA ĐURIĆ</div><div class="uloga">konobarica, zatvorila kafanu</div></div>
+      <div class="karton papir pojavi"><img src="slike/bojan.webp" alt="Bojan Simić" loading="lazy"><div class="ime">BOJAN SIMIĆ</div><div class="uloga">bivši kuvar, otpušten</div></div>
+      <div class="karton papir pojavi"><img src="slike/dejan.webp" alt="Dejan Lazić" loading="lazy"><div class="ime">DEJAN LAZIĆ</div><div class="uloga">investitor, hteo plac</div></div>
+      <div class="karton papir pojavi"><img src="slike/zoran.webp" alt="Zoran Petrović Žuća" loading="lazy"><div class="ime">ZORAN „ŽUĆA“</div><div class="uloga">harmonikaš od 1991.</div></div>
+    </div>
+    <p class="laze pojavi">Svi su rekli istinu. <span>Skoro svi.</span></p>
+  </div>
+</section>
+
+<section>
+  <div class="omot">
+    <article class="papir isecak pojavi">
+      <div class="rubrika">Hronika</div>
+      <h3>Tragedija u Lipskoj: vlasnik kultne kafane nastradao u padu niz stepenice</h3>
+      <p class="nadnaslov">Ranko V. (61) pronađen mrtav u podrumu „Stare Lipe“. Policija: „Za sada ništa ne ukazuje na učešće drugih lica“</p>
+      <div class="stubci">
+        <figure><img src="slike/isecak.webp" alt="Sveće i cveće ispred kafane" loading="lazy"><figcaption>Ispred „Stare Lipe“ juče: sveće i cveće na pragu.</figcaption></figure>
+        <p>Zemun je juče ostao bez jednog od poslednjih kafedžija stare škole. Ranko V. (61), vlasnik kafane „Stara Lipa“ u Lipskoj ulici, pronađen je u nedelju ujutru na dnu podrumskih stepenica svog lokala.</p>
+        <p>„Stara Lipa“ radi od 1991. i važila je za jednu od poslednjih kafana u Zemunu u kojoj se još svira uživo. Stalni gosti pamte subote uz harmoniku i Rankov sto pored šanka, za kojim se, kako kažu, „sedelo i do jutra“.</p>
+        <p>Kafana je poslednjih meseci bila tema u komšiluku. Plac na kome se nalazi trebalo je da bude prodat investitoru. Investitor nije želeo da komentariše za naš list.</p>
+      </div>
+    </article>
   </div>
 </section>
 
 <section>
   <div class="omot glas">
-    <div>
+    <div class="pojavi">
       <div class="oznaka">Ono što nema niko drugi</div>
       <h2>Mrtvi ponekad ostave poruku</h2>
       <p class="vodi" style="margin-bottom:0">Negde u papirima je šifra. Kad je nađete i pošaljete „laboratoriji“, stiže vam snimak: govorna pošta, presretnut poziv, glas koji menja sve. Ne treba aplikacija ni nalog, samo telefon.</p>
     </div>
-    <div class="telefon" aria-hidden="true">
-      <div class="ekran">
-        <div class="od">LABORATORIJA ZA DIGITALNU FORENZIKU</div>
-        <div class="ko">Dokaz br. 14 — govorna pošta</div>
-        <div class="poruka">
-          <div class="talas"><i style="height:30%"></i><i style="height:70%;animation-delay:.1s"></i><i style="height:45%;animation-delay:.3s"></i><i style="height:90%;animation-delay:.2s"></i><i style="height:60%;animation-delay:.5s"></i><i style="height:35%;animation-delay:.4s"></i><i style="height:80%;animation-delay:.6s"></i><i style="height:50%;animation-delay:.15s"></i><i style="height:95%;animation-delay:.35s"></i><i style="height:40%;animation-delay:.55s"></i><i style="height:65%;animation-delay:.25s"></i><i style="height:30%;animation-delay:.45s"></i><i style="height:75%;animation-delay:.05s"></i><i style="height:55%;animation-delay:.65s"></i><i style="height:85%;animation-delay:.2s"></i><i style="height:35%;animation-delay:.5s"></i><i style="height:60%;animation-delay:.3s"></i><i style="height:25%;animation-delay:.1s"></i></div>
-          <div class="vreme"><span>▶ 0:00</span><span>0:47</span></div>
+    <div class="pojavi">
+      <div class="telefon">
+        <div class="ekran">
+          <div class="od">LABORATORIJA ZA DIGITALNU FORENZIKU</div>
+          <div class="ko">Dokaz br. 14 — govorna pošta</div>
+          <div class="kad">primljeno 23:47 · nepoznat broj</div>
+          <div class="plejer">
+            <div class="gore">
+              <button class="pusti" id="pusti" aria-label="Pusti snimak"><svg viewBox="0 0 24 24" fill="currentColor" id="ikona"><path d="M7 4l14 8-14 8z"/></svg></button>
+              <div class="talas" id="talas" aria-hidden="true"></div>
+            </div>
+            <div class="vreme"><span id="tren">0:00</span><span id="duz">0:21</span></div>
+          </div>
+          <div class="sifra">Šifra prihvaćena: <b>••••••</b></div>
         </div>
-        <div class="sifra">Šifra prihvaćena: <b>••••••</b></div>
       </div>
+      <div class="napomena-glas">Probni snimak. U slučaju je glas na srpskom.</div>
+      <audio id="snimak" src="slike/glas-proba.mp3" preload="metadata"></audio>
     </div>
   </div>
 </section>
 
-<section>
-  <div class="omot odlomak">
-    <div class="oznaka">Iz dosijea</div>
-    <blockquote>„Svako je nekome rekao da će biti kući do ponoći. Jedan je lagao. Jedan nije stigao.“</blockquote>
-    <cite>— DOSIJE BR. 01</cite>
+<section id="kako">
+  <div class="omot">
+    <div class="pojavi">
+      <div class="oznaka">Kako se igra</div>
+      <h2>Istraga u četiri koraka</h2>
+      <p class="vodi">Nema table ni pravila od dvadeset strana. Samo papir, olovka i ljudi za stolom.</p>
+    </div>
+    <div class="koraci">
+      <div class="korak pojavi"><h3>Fascikla</h3><p>Izjave, listinzi poziva, fotografije, nalazi. Prvi zadatak od inspektora.</p></div>
+      <div class="korak pojavi"><h3>Koverte</h3><p>Otvarate ih tek kad nešto zaključite. Svaka menja ono što ste mislili da znate.</p></div>
+      <div class="korak pojavi"><h3>Glas</h3><p>Šifra iz papira otključava snimak koji niko nije trebalo da čuje.</p></div>
+      <div class="korak pojavi"><h3>Rešenje</h3><p>Imenujete ubicu, motiv i trenutak kad je pogrešio. Tek onda poslednja koverta.</p></div>
+    </div>
   </div>
 </section>
 
 <section>
   <div class="omot">
-    <div class="cinjenice">
+    <div class="cinjenice pojavi">
       <div><b>1–4</b><span>igrača</span></div>
       <div><b>2–3 h</b><span>jedno veče</span></div>
       <div><b>16+</b><span>uzrast</span></div>
-      <div><b>0</b><span>aplikacija</span></div>
+      <div><b>44</b><span>strane dosijea</span></div>
     </div>
   </div>
 </section>
 
 <section class="prijava" id="prijava">
   <div class="omot">
-    <div class="oznaka">Prvi dosije je u pripremi</div>
+    <div class="oznaka">Dosije 01 je u pripremi</div>
     <h2>Javi mi kad izađe</h2>
     <p class="vodi">Ostavi mejl ili Instagram. Javljamo se jednom, kad prvi slučaj bude spreman, i nikad više bez razloga.</p>
     <form class="formular" id="forma" novalidate>
@@ -258,12 +353,42 @@ footer .sitno{margin-top:26px}
   <div class="omot">
     <p>Priče iz istog mraka</p>
     <a href="https://andrijaradmilovic1990-ai.github.io/Svetiliste/">SVETILIŠTE →</a>
-    <div class="sitno">Dosijei Svetilišta · 2026</div>
+    <div class="sitno">Dosijei Svetilišta · 2026 · Sva lica i događaji su izmišljeni.</div>
   </div>
 </footer>
 
 <script>
 if(/github\.io$/.test(location.hostname) && !/[?&]proba/.test(location.search)) location.replace('https://dosijei-app.andrija-radmilovic1990.workers.dev/');
+
+/* pojavljivanje pri skrolu */
+(function(){
+  var el=document.querySelectorAll('.pojavi');
+  if(!('IntersectionObserver' in window)){el.forEach(function(e){e.classList.add('vidi')});return;}
+  var io=new IntersectionObserver(function(ul){ul.forEach(function(u){if(u.isIntersecting){u.target.classList.add('vidi');io.unobserve(u.target);}})},{rootMargin:'0px 0px -8% 0px'});
+  el.forEach(function(e){io.observe(e)});
+})();
+
+/* plejer */
+(function(){
+  var a=document.getElementById('snimak'), b=document.getElementById('pusti'), t=document.getElementById('talas'),
+      tren=document.getElementById('tren'), duz=document.getElementById('duz'), ik=document.getElementById('ikona');
+  var N=40, s=7;
+  for(var i=0;i<N;i++){ s=(s*9301+49297)%233280; var r=s/233280; var x=document.createElement('i');
+    x.style.height=(18+Math.round(78*Math.abs(Math.sin(i*0.55)*0.6+r*0.4)))+'%'; t.appendChild(x); }
+  var stubci=t.children;
+  function mm(x){x=Math.max(0,Math.floor(x||0));return Math.floor(x/60)+':'+('0'+x%60).slice(-2);}
+  a.addEventListener('loadedmetadata',function(){ if(isFinite(a.duration)) duz.textContent=mm(a.duration); });
+  a.addEventListener('timeupdate',function(){
+    var p=a.duration?a.currentTime/a.duration:0; tren.textContent=mm(a.currentTime);
+    for(var i=0;i<N;i++) stubci[i].classList.toggle('pusteno', i/N < p);
+  });
+  function ikona(play){ ik.innerHTML = play ? '<path d="M7 4l14 8-14 8z"/>' : '<path d="M6 4h4v16H6zM14 4h4v16h-4z"/>'; b.setAttribute('aria-label', play?'Pusti snimak':'Pauziraj'); }
+  a.addEventListener('play',function(){ikona(false)}); a.addEventListener('pause',function(){ikona(true)}); a.addEventListener('ended',function(){ikona(true)});
+  b.addEventListener('click',function(){ a.paused ? a.play() : a.pause(); });
+  t.addEventListener('click',function(e){ if(!a.duration) return; var r=t.getBoundingClientRect(); a.currentTime=a.duration*Math.min(1,Math.max(0,(e.clientX-r.left)/r.width)); });
+})();
+
+/* prijava */
 (function(){
   var forma=document.getElementById('forma'), polje=document.getElementById('kontakt'),
       poruka=document.getElementById('poruka'), dugme=document.getElementById('posalji');
