@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Dosijei Svetilišta</title>
-<meta name="description" content="Detektivski slučajevi za jedno veče. Dosije 01: Poslednja tura — kafana „Stara Lipa“, Zemun.">
-<meta property="og:title" content="Dosijei Svetilišta — Poslednja tura">
-<meta property="og:description" content="Vlasnik kafane pronađen mrtav na dnu podrumskih stepenica. Policija kaže nesreća. Inspektor ne veruje.">
-<meta property="og:image" content="slike/fasada.webp">
+<meta name="description" content="Detektivski slučajevi za jedno veče, na pravom papiru. Novo: Dosije 02 „Rukopis“ — pisac mrtav tri nedelje pre izlaska romana. 2.500 din, pouzećem.">
+<meta property="og:title" content="Dosijei Svetilišta — Rukopis">
+<meta property="og:description" content="Pisac pronađen mrtav za pisaćom mašinom, tri nedelje pre izlaska romana. Poslednja poglavlja su nestala. Policija kaže samoubistvo. Tužilac traži drugo mišljenje.">
+<meta property="og:image" content="slike/r-masina.webp">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&family=Playfair+Display:ital,wght@0,600;0,800;0,900;1,600&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&family=Oswald:wght@500;700&display=swap&subset=latin-ext" rel="stylesheet">
@@ -156,6 +156,34 @@ section{padding:100px 0;border-top:1px solid var(--linija);position:relative}
 .poruka-forme.ok{color:#245c2a}.poruka-forme.greska{color:var(--krv)}
 .prijava .sitno{color:#6d6152}
 
+/* ---------- Rukopis ---------- */
+.vrh.r .pozadina{background-image:url(slike/r-masina.webp);background-position:center 55%;filter:grayscale(.35) contrast(1.1) brightness(.5)}
+.cena-zig{display:inline-flex;align-items:baseline;gap:10px;margin:0 0 30px 18px;font:800 34px/1 var(--naslov);color:var(--papir);vertical-align:top}
+.cena-zig small{font:600 12px var(--mono);letter-spacing:.14em;color:var(--papir2);text-transform:uppercase}
+.soba{display:grid;grid-template-columns:1.2fr .8fr;gap:40px;align-items:center;margin-bottom:56px}
+.soba .dokaz.vidi{transform:rotate(-1.4deg)}
+.zasto{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.zasto div{background:var(--noc2);border:1px solid var(--linija);padding:26px 22px 24px;border-top:3px solid var(--krv)}
+.zasto h3{font:600 21px/1.2 var(--naslov);margin:0 0 8px}
+.zasto p{margin:0;font-size:16px;color:#cfc5b5}
+.zasto .vs{display:block;margin-top:12px;font:12px/1.4 var(--mono);color:var(--kraft)}
+.narudzba{display:grid;grid-template-columns:.8fr 1.2fr;gap:56px;align-items:start}
+.racun{border:2px solid var(--tinta);padding:24px 24px 18px;background:#fbf7ee}
+.racun .stavka{display:flex;justify-content:space-between;gap:12px;font:15px/1.5 var(--mono);padding:6px 0;border-bottom:1px dashed #b5a98f}
+.racun .stavka:last-of-type{border-bottom:0}
+.racun .ukupno{display:flex;justify-content:space-between;font:800 30px/1 var(--naslov);margin-top:14px;padding-top:14px;border-top:2px solid var(--tinta)}
+.racun ul{margin:16px 0 0;padding:0 0 0 18px;font:14px/1.6 var(--mono);color:#3a332b}
+.pforma{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.pforma label{display:flex;flex-direction:column;gap:5px;font:600 12px/1.2 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:#4a4238}
+.pforma .ceo{grid-column:1/-1}
+.pforma input,.pforma select,.pforma textarea{font:16px var(--mono);padding:14px;border:2px solid var(--tinta);background:#fbf7ee;color:var(--tinta);border-radius:2px;min-width:0;width:100%;text-transform:none;letter-spacing:0}
+.pforma textarea{min-height:76px;resize:vertical}
+.pforma input:focus,.pforma select:focus,.pforma textarea:focus{outline:3px solid var(--krv2);outline-offset:1px}
+.pforma .dugme{justify-self:start}
+.razdelnik{padding:70px 0 34px;border-top:1px solid var(--linija);text-align:center}
+.razdelnik h2{margin-bottom:8px}
+.razdelnik .vodi{margin:0 auto}
+.vrh.mali-vrh{min-height:78svh}
 footer{padding:56px 0 70px;border-top:1px solid var(--linija);text-align:center}
 footer p{margin:0 0 6px;font:italic 600 22px var(--naslov)}
 footer a{font:13px var(--mono);letter-spacing:.14em;color:var(--kraft);text-decoration:none;border-bottom:1px solid currentColor}
@@ -172,7 +200,14 @@ footer a{font:13px var(--mono);letter-spacing:.14em;color:var(--kraft);text-deco
   .cinjenice div:nth-child(-n+2){border-bottom:1px solid var(--linija)}
   section{padding:76px 0}
 }
+@media (max-width:900px){
+  .soba,.narudzba{grid-template-columns:1fr;gap:36px}
+  .zasto{grid-template-columns:1fr 1fr}
+}
 @media (max-width:520px){
+  .zasto,.pforma{grid-template-columns:1fr}
+  .pforma .dugme{width:100%}
+  .cena-zig{margin-left:0;display:flex}
   body{font-size:17px}
   .omot{padding:0 16px}
   .pismo{padding:28px 20px 30px;font-size:14px}
@@ -191,20 +226,145 @@ footer a{font:13px var(--mono);letter-spacing:.14em;color:var(--kraft);text-deco
 
 <div class="traka"><div class="omot">
   <div class="marka">Dosijei <span>Svetilišta</span></div>
-  <a class="mali" href="#prijava">Javi mi kad izađe</a>
+  <a class="mali" href="#naruci">Naruči „Rukopis“</a>
 </div></div>
 
-<header class="vrh">
+<header class="vrh r">
+  <div class="pozadina" role="img" aria-label="Pisaća mašina na stolu, list papira u valjku, opušci i žuti marker za dokaze"></div>
+  <div class="omot">
+    <div class="dosije-br">NOVO · DOSIJE 02 · VIŠE JAVNO TUŽILAŠTVO U BEOGRADU</div>
+    <h1>Rukopis</h1>
+    <p class="mesto">Pisac pronađen mrtav za pisaćom mašinom, tri nedelje pre izlaska romana.<br>Poslednja poglavlja su nestala.</p>
+    <div class="zig">SAMOUBISTVO?</div><div class="cena-zig">2.500 <small>dinara · pouzećem</small></div>
+    <div class="red">
+      <a class="dugme" href="#naruci">Naruči dosije</a>
+      <span class="sitno">Ceo slučaj na pravom papiru. Stiže na vrata.</span>
+    </div>
+  </div>
+</header>
+
+<section>
+  <div class="omot dva">
+    <div class="pojavi">
+      <div class="oznaka">Prvi papir u fascikli</div>
+      <h2>Policija kaže samoubistvo. Tužilac neće da potpiše.</h2>
+      <p class="vodi" style="margin-bottom:0">Ovaj dopis dobijate na samom početku. Uz njega ide sve što je policija skupila: zapisnik o uviđaju, skica, fotografije, obdukcija i toksikologija, list iz mašine, službene beleške, materijal izdavača i ono što je nađeno u piščevom stolu.</p>
+    </div>
+    <div class="papir pismo pojavi">
+      <div class="zaglavlje"><div><b>REPUBLIKA SRBIJA</b>Više javno tužilaštvo u Beogradu</div><div style="text-align:right"><b>Savska 17a</b>06.03.2026.</div></div>
+      <div class="meta">ZA: Tim za dodatnu proveru<br>PREDMET: Smrt Damjana Vesića (52), pisca, Pavla Lugonje 14/17</div>
+      <p>Damjan Vesić pronađen je mrtav u svom stanu u sredu, u 08,40 časova. U pisaćoj mašini na njegovom stolu nađen je list sa dve otkucane rečenice. Obdukcijom je utvrđeno trovanje lekom za srce koji je pokojni redovno uzimao, uz alkohol.</p>
+      <p>Policija je predložila da se predmet vodi kao samoubistvo. Novinari su već saznali da je pisac umro tri nedelje pre izlaska novog romana i da su <span class="istaknuto">poslednja poglavlja rukopisa nestala.</span></p>
+      <p>Pre nego što bilo šta potpišem, hoću drugo mišljenje.</p>
+      <div class="potpis">— N. Đorđević</div>
+      <div class="pecat-mali">VJT<br>★<br>BEOGRAD</div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="omot">
+    <div class="soba">
+      <figure class="dokaz pojavi"><span class="marker">1</span><img src="slike/r-soba.webp" alt="Radna soba pisca: muškarac u sivom džemperu pognut nad stolom, pored pisaće mašine, čaše i flaše" loading="lazy"><figcaption class="opis"><b>Foto 1.</b> Radna soba, opšti snimak. Zatečeno stanje.</figcaption></figure>
+      <div class="pojavi">
+        <div class="oznaka">Fotodokumentacija · Pavla Lugonje 14/17</div>
+        <h2>Sve je izgledalo kao kraj jedne knjige</h2>
+        <p class="vodi" style="margin-bottom:0">Pisaća mašina, viski, pepeljara, gomile otkucanih strana. U fascikli su i odlomci romana koji niko još nije pročitao. Čitate knjigu i istragu u isto vreme.</p>
+      </div>
+    </div>
+    <div class="pojavi">
+      <div class="oznaka">Kartoni lica</div>
+      <h2>Šestoro ljudi oko njega</h2>
+      <p class="vodi">Urednica, bivša žena, sin, prijatelj iz mladosti, žena koja mu je prekucavala rukopise i komšija iz zgrade. Svako ima svoju verziju poslednjih dana Damjana Vesića.</p>
+    </div>
+    <div class="lica">
+      <div class="karton papir pojavi"><img src="slike/r-mirjana.webp" alt="Mirjana Kos" loading="lazy"><div class="ime">MIRJANA KOS</div><div class="uloga">urednica, IK „Kordon“</div></div>
+      <div class="karton papir pojavi"><img src="slike/r-tanja.webp" alt="Tanja Vesić" loading="lazy"><div class="ime">TANJA VESIĆ</div><div class="uloga">bivša supruga, farmaceut</div></div>
+      <div class="karton papir pojavi"><img src="slike/r-luka.webp" alt="Luka Vesić" loading="lazy"><div class="ime">LUKA VESIĆ</div><div class="uloga">sin, apsolvent prava</div></div>
+      <div class="karton papir pojavi"><img src="slike/r-goran.webp" alt="Goran Babić" loading="lazy"><div class="ime">GORAN BABIĆ</div><div class="uloga">prijatelj iz mladosti, direktor</div></div>
+      <div class="karton papir pojavi"><img src="slike/r-ivana.webp" alt="Ivana Perić" loading="lazy"><div class="ime">IVANA PERIĆ</div><div class="uloga">daktilograf i lektor</div></div>
+      <div class="karton papir pojavi"><img src="slike/r-stevan.webp" alt="Stevan Lukić" loading="lazy"><div class="ime">STEVAN LUKIĆ</div><div class="uloga">komšija, penzionisani policajac</div></div>
+    </div>
+    <p class="laze pojavi">Rukopis je nestao. <span>Neko ga je pročitao.</span></p>
+  </div>
+</section>
+
+<section>
+  <div class="omot">
+    <div class="pojavi">
+      <div class="oznaka">Zašto baš ovaj</div>
+      <h2>Ono što drugi nemaju</h2>
+      <p class="vodi">Napravljen za ljude koji hoće veče za stolom, a ne još jedan ekran.</p>
+    </div>
+    <div class="zasto">
+      <div class="pojavi"><h3>Sve na pravom papiru</h3><p>Bez aplikacije, bez sajta, bez mejla, bez QR kodova. Otvorite fasciklu, telefoni ostaju u drugoj sobi.</p><span class="vs">Drugi vas šalju na internet usred igre.</span></div>
+      <div class="pojavi"><h3>Napisao ga je pisac</h3><p>Ovo je priča, a ne zbirka zagonetki. Ljudi u njoj lažu iz ljudskih razloga i greše kao pravi ljudi.</p><span class="vs">Autor priča sa Svetilišta.</span></div>
+      <div class="pojavi"><h3>Roman je dokaz</h3><p>U fascikli su odlomci rukopisa koji niko nije trebalo da vidi. Ono što je pisac znao, napisao je. Samo ne direktno.</p><span class="vs">Dve priče u jednoj kutiji.</span></div>
+      <div class="pojavi"><h3>Papiri kao pravi</h3><p>Zapisnik o uviđaju, skica, obdukcija sa crtežom tela, otisci prstiju, izvodi iz evidencija. Svaka vrsta papira ima svoju boju, kao u pravom predmetu.</p><span class="vs">52 strane, bez praznog hoda.</span></div>
+      <div class="pojavi"><h3>Ne može da se vara</h3><p>Fascikla, pa dve zapečaćene koverte. Svaka se otvara tek kad zapišete odgovor. Rešenje je u posebnoj koverti, za kraj.</p><span class="vs">Igra vas ne pušta da preskočite.</span></div>
+      <div class="pojavi"><h3>Pošteno do kraja</h3><p>Sve što vam treba za rešenje je na papiru. Nema „to niste mogli da znate“. Ako pogrešite, videćete tačno gde.</p><span class="vs">Jedno veče, od prve strane do rešenja.</span></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="omot">
+    <div class="cinjenice pojavi">
+      <div><b>1–4</b><span>igrača</span></div>
+      <div><b>2,5–3 h</b><span>jedno veče</span></div>
+      <div><b>16+</b><span>uzrast</span></div>
+      <div><b>52</b><span>strane dosijea</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="prijava" id="naruci">
+  <div class="omot narudzba">
+    <div>
+      <div class="oznaka">Dosije 02 · Rukopis</div>
+      <h2>Naruči</h2>
+      <div class="racun">
+        <div class="stavka"><span>Fascikla</span><span>1</span></div>
+        <div class="stavka"><span>Koverta 1 i Koverta 2</span><span>2</span></div>
+        <div class="stavka"><span>Koverta sa rešenjem</span><span>1</span></div>
+        <div class="ukupno"><span>Cena</span><span>2.500 din</span></div>
+        <ul><li>Plaćanje pouzećem, kad stigne.</li><li>Poštarina po cenovniku kurira.</li><li>Pre slanja vas zovemo da potvrdimo.</li></ul>
+      </div>
+    </div>
+    <div>
+      <p class="vodi" style="margin-bottom:24px">Popunite i pošaljite. Ništa ne plaćate unapred.</p>
+      <form class="pforma" id="pforma" novalidate>
+        <label class="zamka" aria-hidden="true">Ne popunjavaj<input name="adresa2" tabindex="-1" autocomplete="off"></label>
+        <label class="ceo">Ime i prezime<input name="ime" autocomplete="name" maxlength="80" required></label>
+        <label>Telefon<input name="telefon" type="tel" inputmode="tel" autocomplete="tel" maxlength="30" placeholder="06x xxx xxxx" required></label>
+        <label>Broj primeraka<select name="kom"><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option></select></label>
+        <label class="ceo">Ulica i broj<input name="ulica" autocomplete="street-address" maxlength="120" required></label>
+        <label>Mesto i poštanski broj<input name="mesto" autocomplete="address-level2" maxlength="80" placeholder="11000 Beograd" required></label>
+        <label>Mejl (nije obavezno)<input name="mejl" type="email" inputmode="email" autocomplete="email" maxlength="100"></label>
+        <label class="ceo">Napomena (nije obavezno)<textarea name="napomena" maxlength="400" placeholder="npr. poklon, ili kad ste kod kuće"></textarea></label>
+        <button class="dugme" type="submit" id="pposalji">Pošalji porudžbinu</button>
+      </form>
+      <div class="poruka-forme" id="pporuka" role="status" aria-live="polite"></div>
+      <div class="sitno">Podatke koristimo samo za slanje ovog paketa. Ne delimo ih ni sa kim.</div>
+    </div>
+  </div>
+</section>
+
+<div class="razdelnik">
+  <div class="omot pojavi">
+    <div class="oznaka">Iz arhive</div>
+    <h2>Dosije 01 · Poslednja tura</h2>
+    <p class="vodi">Prvi slučaj, da vidite kako izgleda jedan dosije iznutra.</p>
+  </div>
+</div>
+
+<header class="vrh mali-vrh">
   <div class="pozadina" role="img" aria-label="Fasada kafane Stara Lipa, sivo novembarsko jutro"></div>
   <div class="omot">
     <div class="dosije-br">DOSIJE 01 · KRIVIČNI PREDMET Ktr-1147/25</div>
     <h1>Poslednja tura</h1>
     <p class="mesto">Kafana „Stara Lipa“, Lipska 7, Zemun · noć 8/9. novembra</p>
     <div class="zig">NEREŠENO</div>
-    <div class="red">
-      <a class="dugme" href="#prijava">Javi mi kad izađe</a>
-      <span class="sitno">Detektivski slučaj za jedno veče. Na papiru.</span>
-    </div>
   </div>
 </header>
 
@@ -281,7 +441,7 @@ footer a{font:13px var(--mono);letter-spacing:.14em;color:var(--kraft);text-deco
 <section>
   <div class="omot glas">
     <div class="pojavi">
-      <div class="oznaka">Ono što nema niko drugi</div>
+      <div class="oznaka">Dosije 01 · glas</div>
       <h2>Mrtvi ponekad ostave poruku</h2>
       <p class="vodi" style="margin-bottom:0">Negde u papirima je šifra. Kad je nađete i pošaljete „laboratoriji“, stiže vam snimak: govorna pošta, presretnut poziv, glas koji menja sve. Ne treba aplikacija ni nalog, samo telefon.</p>
     </div>
@@ -307,22 +467,6 @@ footer a{font:13px var(--mono);letter-spacing:.14em;color:var(--kraft);text-deco
   </div>
 </section>
 
-<section id="kako">
-  <div class="omot">
-    <div class="pojavi">
-      <div class="oznaka">Kako se igra</div>
-      <h2>Istraga u četiri koraka</h2>
-      <p class="vodi">Nema table ni pravila od dvadeset strana. Samo papir, olovka i ljudi za stolom.</p>
-    </div>
-    <div class="koraci">
-      <div class="korak pojavi"><h3>Fascikla</h3><p>Izjave, listinzi poziva, fotografije, nalazi. Prvi zadatak od inspektora.</p></div>
-      <div class="korak pojavi"><h3>Koverte</h3><p>Otvarate ih tek kad nešto zaključite. Svaka menja ono što ste mislili da znate.</p></div>
-      <div class="korak pojavi"><h3>Glas</h3><p>Šifra iz papira otključava snimak koji niko nije trebalo da čuje.</p></div>
-      <div class="korak pojavi"><h3>Rešenje</h3><p>Imenujete ubicu, motiv i trenutak kad je pogrešio. Tek onda poslednja koverta.</p></div>
-    </div>
-  </div>
-</section>
-
 <section>
   <div class="omot">
     <div class="cinjenice pojavi">
@@ -334,11 +478,11 @@ footer a{font:13px var(--mono);letter-spacing:.14em;color:var(--kraft);text-deco
   </div>
 </section>
 
-<section class="prijava" id="prijava">
+<section class="prijava" id="prijava" style="border-top:1px solid var(--linija)">
   <div class="omot">
-    <div class="oznaka">Dosije 01 je u pripremi</div>
-    <h2>Javi mi kad izađe</h2>
-    <p class="vodi">Ostavi mejl ili Instagram. Javljamo se jednom, kad prvi slučaj bude spreman, i nikad više bez razloga.</p>
+    <div class="oznaka">Dosije 03 je u pripremi</div>
+    <h2>Javi mi kad izađe sledeći</h2>
+    <p class="vodi">Ostavi mejl ili Instagram. Javljamo se jednom, kad sledeći slučaj bude spreman, i nikad više bez razloga.</p>
     <form class="formular" id="forma" novalidate>
       <label class="zamka" aria-hidden="true">Ne popunjavaj<input name="adresa2" tabindex="-1" autocomplete="off"></label>
       <input id="kontakt" name="kontakt" type="text" inputmode="email" autocomplete="email" placeholder="mejl ili @instagram" maxlength="100" aria-label="Mejl ili Instagram">
@@ -404,12 +548,37 @@ if(/github\.io$/.test(location.hostname) && !/[?&]proba/.test(location.search)) 
       body:JSON.stringify({kontakt:k,adresa2:forma.adresa2.value})})
     .then(function(r){return r.json().then(function(j){return {ok:r.ok,j:j};});})
     .then(function(x){
-      if(x.ok){ javi(x.j.vec?'Već si na spisku. Javićemo se.':'Upisano. Javićemo se kad prvi dosije bude spreman.','ok'); polje.value='';
+      if(x.ok){ javi(x.j.vec?'Već si na spisku. Javićemo se.':'Upisano. Javićemo se kad sledeći dosije bude spreman.','ok'); polje.value='';
         try{localStorage.setItem('dosijei_prijavljen','1');}catch(e){} }
       else javi(x.j.greska||'Nešto nije u redu. Probaj ponovo.','greska');
     })
     .catch(function(){ javi('Nema veze sa serverom. Probaj ponovo za minut.','greska'); })
     .then(function(){ dugme.disabled=false; });
+  });
+})();
+
+/* porudžbina */
+(function(){
+  var f=document.getElementById('pforma'), por=document.getElementById('pporuka'), d=document.getElementById('pposalji');
+  function javi(t,v){por.textContent=t;por.className='poruka-forme '+v;}
+  try{ var b=localStorage.getItem('dosijei_porudzbina'); if(b) javi('Vaša porudžbina br. '+b+' je primljena. Javićemo se telefonom pre slanja.','ok'); }catch(e){}
+  f.addEventListener('submit',function(e){
+    e.preventDefault();
+    var p={ime:f.ime.value,telefon:f.telefon.value,ulica:f.ulica.value,mesto:f.mesto.value,kom:f.kom.value,mejl:f.mejl.value,napomena:f.napomena.value,adresa2:f.adresa2.value};
+    if(p.ime.trim().length<3){javi('Upiši ime i prezime.','greska');f.ime.focus();return;}
+    if(p.telefon.replace(/\D/g,'').length<8){javi('Upiši ispravan broj telefona (kurir zove pre dostave).','greska');f.telefon.focus();return;}
+    if(p.ulica.trim().length<4){javi('Upiši ulicu i broj.','greska');f.ulica.focus();return;}
+    if(p.mesto.trim().length<2){javi('Upiši mesto i poštanski broj.','greska');f.mesto.focus();return;}
+    d.disabled=true; javi('Šaljem…','');
+    fetch('../../porudzbina',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(p)})
+    .then(function(r){return r.json().then(function(j){return {ok:r.ok,j:j};});})
+    .then(function(x){
+      if(x.ok){ javi('Hvala! Porudžbina br. '+x.j.br+' je primljena. Javićemo se telefonom pre slanja.','ok'); f.reset();
+        try{localStorage.setItem('dosijei_porudzbina',String(x.j.br));}catch(e){} }
+      else javi(x.j.greska||'Nešto nije u redu. Probaj ponovo.','greska');
+    })
+    .catch(function(){ javi('Nema veze sa serverom. Probaj ponovo za minut.','greska'); })
+    .then(function(){ d.disabled=false; });
   });
 })();
 </script>
