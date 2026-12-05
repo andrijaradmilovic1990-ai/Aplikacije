@@ -2,6 +2,13 @@
 
 **Šta je:** stranica detektivskih slučajeva „Dosijei Svetilišta“. Od 04.12.2026 na vrhu prodaje slučaj 2 „Rukopis“ (2.500 din, pouzećem, formular za porudžbinu), ispod je slučaj 1 „Poslednja tura“ kao izlog („Iz arhive“), a na dnu „Javi mi kad izađe sledeći“.
 
+**Struktura (od 05.12.2026):** sajt ima pet strana sa zajedničkim `stil.css` i `app.js`; meni (marka, Rukopis · Kako se igra · Arhiva · O nama, dugme „Naruči“) i podnožje su ponovljeni u svakoj strani, pa se menjaju u svih pet.
+- `index.html` — početna: naslovna sa cenom, „Kako se igra“ u 3 koraka, činjenice, porudžbina (`#naruci`), tri kartice ka ostalim stranama. Na telefonu ~5 ekrana (pre 18).
+- `rukopis.html` — prvi papir, foto sobe, šest lica, „Zašto baš ovaj“ (3 stavke).
+- `kako-se-igra.html` — koraci, činjenice, česta pitanja (`#pitanja`; poštarina 300–500 din).
+- `arhiva.html` — ceo slučaj 1 sa glasom i prijavom „Javi mi kad izađe“.
+- `o-nama.html` — kratko o autoru i mesto za audio intervju (USKORO).
+
 **Adresa:** https://dosijei-app.andrija-radmilovic1990.workers.dev — worker `dosijei-app` prenosi `/Aplikacije/dosijei/` sa Pages. Na github.io stranica preusmerava na tu adresu (osim sa `?proba`).
 
 **Prijave:** formular šalje `POST /prijava` `{kontakt}` (mejl ili Instagram; skriveno polje `adresa2` je zamka za botove). Worker proveri unos i upiše ga u Durable Object `Lista` (binding `LISTA`). Isti kontakt se ne upisuje dvaput, a jedna IP adresa može najviše 5 prijava na sat. Spisak: `GET /lista` sa zaglavljem `x-kljuc` (secret `KLJUC` na workeru). **Kontakti nikad ne idu u ovaj repo.** Kod workera je u privatnom repou helena-sistem (`primena/workeri/dosijei-app.js`).
