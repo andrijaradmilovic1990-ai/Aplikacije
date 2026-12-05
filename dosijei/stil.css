@@ -246,3 +246,4 @@ section.zbijeno{padding:64px 0}
 }
 .koraci.tri{grid-template-columns:repeat(3,1fr)}
 @media (max-width:760px){.koraci.tri{grid-template-columns:1fr;gap:12px}.koraci.tri .korak{padding:18px 18px 16px}.koraci.tri .korak h3{margin:6px 0 4px}}
+.dokaz.komplet{max-width:820px;margin-left:auto!important;margin-right:auto!important}
