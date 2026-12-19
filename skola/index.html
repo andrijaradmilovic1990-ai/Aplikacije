@@ -396,10 +396,13 @@ poslednja,dublje:dub,primedbe:prim});
 function helenaTekst(l){return `Škola: završio sam lekciju „${l.naslov}" (${l.id}). Pogledaj šta sam napisao i hajde da pričamo.`}
 async function kaHeleni(l){
 const t=helenaTekst(l);
-// Helena zivi u Claude Duetu (jedan razgovor bez adrese): dugme ne otvara nov cet, samo kopira tekst
-let kop=false;try{await navigator.clipboard.writeText(t);kop=true}catch(e){}
+// Helena zivi u Claude Duetu (aplikacija bez adrese): dugme otvara „Podeli“ (izabere se Claude Duet);
+// gde toga nema, kopira tekst. Podeli mora prvo, dok traje dodir.
 const nap=document.getElementById('helena-nap');
-if(nap)nap.textContent=kop?'✓ Kopirano — otvori Duet i nalepi Heleni (ili joj samo reci „završio sam lekciju“).':'Otvori Duet i reci Heleni: „završio sam lekciju“ — ona sama čita šta si napisao.';
+let podeljeno=false;
+if(navigator.share){try{await navigator.share({text:t});podeljeno=true}catch(e){if(e&&e.name==='AbortError')podeljeno=true}}
+let kop=false;if(!podeljeno){try{await navigator.clipboard.writeText(t);kop=true}catch(e){}}
+if(nap)nap.textContent=podeljeno?'U „Podeli“ izaberi Claude Duet — tekst ide Heleni.':kop?'✓ Kopirano — otvori Duet i nalepi Heleni (ili joj samo reci „završio sam lekciju“).':'Otvori Duet i reci Heleni: „završio sam lekciju“ — ona sama čita šta si napisao.';
 await baza.pisi('helena/poziv',{lekcija:l.id,datum:sad()});
 await zaHelenu(l.id);
 }
@@ -410,7 +413,7 @@ const tacnih=Object.values(pr).filter(x=>x&&x.tacno).length;
 const imao=Object.values(z.imao||{}).filter(Boolean).length;
 let h=`<button class="nazad" id="nazad">← ${esc(l.oblast.naziv)}</button><div class="top" style="margin-top:.6rem"><h1>${esc(l.naslov)}</h1></div>`;
 if(ekran.novo&&!SA_HELENOM)h+=`<div class="card istaknuto"><div class="nas">Lekcija pređena ✓</div><div class="sub">${l.kartice.length} kartica ide u ponavljanje, prvo sutra. Pitanja za razmišljanje su sačuvana — vredi o njima pričati sa nekim.</div></div>`;
-if(ekran.novo&&SA_HELENOM)h+=`<div class="card istaknuto"><div class="nas">Lekcija pređena ✓</div><div class="sub">Sad razgovor sa Helenom — tu se proverava da li si stvarno razumeo. ${l.kartice.length} kartica ide u ponavljanje, prvo sutra.</div><button class="btn" id="btn-helena">💬 Razgovaraj sa Helenom</button><div class="sub" id="helena-nap" style="margin:.5rem 0 0">Tekst se kopira — nalepi ga Heleni u Duet.</div></div>`;
+if(ekran.novo&&SA_HELENOM)h+=`<div class="card istaknuto"><div class="nas">Lekcija pređena ✓</div><div class="sub">Sad razgovor sa Helenom — tu se proverava da li si stvarno razumeo. ${l.kartice.length} kartica ide u ponavljanje, prvo sutra.</div><button class="btn" id="btn-helena">💬 Razgovaraj sa Helenom</button><div class="sub" id="helena-nap" style="margin:.5rem 0 0">Otvara „Podeli“ — izaberi Claude Duet.</div></div>`;
 if(k)h+=`<div class="card helena"><div class="lbl">💬 Helena · ${esc(k.datum||'')}</div><div class="tekst">${esc(k.tekst||k)}</div></div>`;
 h+=`<div class="card"><div class="lbl">Kako je prošlo</div>
 <p class="sub" style="margin-bottom:.4rem">Pogodak na početku: ${z.pogodak===l.kuka.t?'✅ tačno':'❌ „'+esc(l.kuka.o[z.pogodak]||'—')+'"'} — tačno je „${esc(l.kuka.o[l.kuka.t])}".</p>
