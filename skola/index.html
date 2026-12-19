@@ -396,9 +396,10 @@ poslednja,dublje:dub,primedbe:prim});
 function helenaTekst(l){return `Škola: završio sam lekciju „${l.naslov}" (${l.id}). Pogledaj šta sam napisao i hajde da pričamo.`}
 async function kaHeleni(l){
 const t=helenaTekst(l);
-// prozor se otvara odmah (na telefonu bi posle čekanja bio blokiran), upisi idu posle
-window.open('https://claude.ai/new?q='+encodeURIComponent(t),'_blank');
-try{await navigator.clipboard.writeText(t)}catch(e){}
+// Helena zivi u Claude Duetu (jedan razgovor bez adrese): dugme ne otvara nov cet, samo kopira tekst
+let kop=false;try{await navigator.clipboard.writeText(t);kop=true}catch(e){}
+const nap=document.getElementById('helena-nap');
+if(nap)nap.textContent=kop?'✓ Kopirano — otvori Duet i nalepi Heleni (ili joj samo reci „završio sam lekciju“).':'Otvori Duet i reci Heleni: „završio sam lekciju“ — ona sama čita šta si napisao.';
 await baza.pisi('helena/poziv',{lekcija:l.id,datum:sad()});
 await zaHelenu(l.id);
 }
@@ -409,7 +410,7 @@ const tacnih=Object.values(pr).filter(x=>x&&x.tacno).length;
 const imao=Object.values(z.imao||{}).filter(Boolean).length;
 let h=`<button class="nazad" id="nazad">← ${esc(l.oblast.naziv)}</button><div class="top" style="margin-top:.6rem"><h1>${esc(l.naslov)}</h1></div>`;
 if(ekran.novo&&!SA_HELENOM)h+=`<div class="card istaknuto"><div class="nas">Lekcija pređena ✓</div><div class="sub">${l.kartice.length} kartica ide u ponavljanje, prvo sutra. Pitanja za razmišljanje su sačuvana — vredi o njima pričati sa nekim.</div></div>`;
-if(ekran.novo&&SA_HELENOM)h+=`<div class="card istaknuto"><div class="nas">Lekcija pređena ✓</div><div class="sub">Sad razgovor sa Helenom — tu se proverava da li si stvarno razumeo. ${l.kartice.length} kartica ide u ponavljanje, prvo sutra.</div><button class="btn" id="btn-helena">💬 Razgovaraj sa Helenom</button><div class="sub" style="margin:.5rem 0 0">Tekst se kopira — ako se Claude ne otvori sam, nalepi ga Heleni.</div></div>`;
+if(ekran.novo&&SA_HELENOM)h+=`<div class="card istaknuto"><div class="nas">Lekcija pređena ✓</div><div class="sub">Sad razgovor sa Helenom — tu se proverava da li si stvarno razumeo. ${l.kartice.length} kartica ide u ponavljanje, prvo sutra.</div><button class="btn" id="btn-helena">💬 Razgovaraj sa Helenom</button><div class="sub" id="helena-nap" style="margin:.5rem 0 0">Tekst se kopira — nalepi ga Heleni u Duet.</div></div>`;
 if(k)h+=`<div class="card helena"><div class="lbl">💬 Helena · ${esc(k.datum||'')}</div><div class="tekst">${esc(k.tekst||k)}</div></div>`;
 h+=`<div class="card"><div class="lbl">Kako je prošlo</div>
 <p class="sub" style="margin-bottom:.4rem">Pogodak na početku: ${z.pogodak===l.kuka.t?'✅ tačno':'❌ „'+esc(l.kuka.o[z.pogodak]||'—')+'"'} — tačno je „${esc(l.kuka.o[l.kuka.t])}".</p>
@@ -418,7 +419,7 @@ h+=`<div class="card"><div class="lbl">Kako je prošlo</div>
 h+=`<div class="card"><div class="lbl">Tvoje sećanje</div><div class="odg">${esc(z.secanje||'—')}</div>`;
 l.razgovor.forEach((p,i)=>{h+=`<p class="sub" style="margin-bottom:.3rem">${i+1}. ${esc(p)}</p><div class="odg">${esc((z.odgovori||{})[i]||'—')}</div>`});
 h+=`</div><div class="dugmad"><button class="btn sec" id="ponovo">Pročitaj ponovo</button><button class="btn" id="dom">Mapa</button></div>`;
-if(!ekran.novo&&SA_HELENOM)h+=`<button class="link" id="btn-helena">💬 Razgovaraj sa Helenom o ovoj lekciji</button>`;
+if(!ekran.novo&&SA_HELENOM)h+=`<button class="link" id="btn-helena">💬 Razgovaraj sa Helenom o ovoj lekciji</button><div class="sub" id="helena-nap"></div>`;
 $app.innerHTML=h;window.scrollTo(0,0);
 document.getElementById('nazad').onclick=()=>idi({tip:'oblast',oblast:l.oblast.id});
 document.getElementById('ponovo').onclick=()=>idi({tip:'lekcija',id:l.id,korak:1});

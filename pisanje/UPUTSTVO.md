@@ -1,6 +1,6 @@
 # Pisalnica — uputstvo
 
-**Šta je:** aplikacija za pisanje: priče po poglavljima, brojač reči, niz dana pisanja, izvoz u .md, Word i PDF, dugme „Razradi sa Helenom" (otvara claude.ai).
+**Šta je:** aplikacija za pisanje: priče po poglavljima, brojač reči, niz dana pisanja, izvoz u .md, Word i PDF, dugme „Razradi sa Helenom" (kopira tekst za Helenu u Duetu — ne otvara nov čet, od 19.12.2026).
 
 **Adresa za telefon:** https://pisanje-app.andrija-radmilovic1990.workers.dev (worker `pisanje-app` prenosi `/Aplikacije/pisanje/` sa Pages). Na github.io stranica preusmerava na tu adresu (osim sa `?proba`); stara `/Pisanje/` takođe.
 
