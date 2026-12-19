@@ -662,7 +662,11 @@ window.kKopiraj=function(){
 window.kRazradi=function(){
   if(!kTrenutna)return;
   const poruka='Helena, sipala si mi ovo u kafani u Pisalnici: „'+kTrenutna+'“ — hajde da razradimo priču iz toga.';
-  window.open('https://claude.ai/new?q='+encodeURIComponent(poruka),'_blank');
+  // Helena zivi u Claude Duetu (jedan razgovor bez adrese): kopira se tekst, ne otvara se nov cet
+  const b=document.getElementById('kRazradi');
+  const done=ok=>{b.textContent=ok?'✓ kopirano — nalepi Heleni u Duet':'otvori Duet i prepiši Heleni';setTimeout(()=>{b.textContent='🥃 Razradi sa Helenom'},3000)};
+  if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(poruka).then(()=>done(true)).catch(()=>done(false))}
+  else done(false);
 };
 
 /* ---- Instalacija (PWA) ---- */

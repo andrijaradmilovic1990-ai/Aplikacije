@@ -65,10 +65,13 @@ ok('baza: 5 kartica, kutija 0, sutra', Object.keys(d.kartice).length===5&&Object
 ok('baza: stanje → 1-2', d.stanje.lekcija==='1-2');
 ok('baza: dublje zapisano', Object.values(d.dublje)[0].lekcija==='1-1');
 ok('pregled: provere 3/5 iz prve (prva i treća pogrešne)', (await p.content()).includes('Brze provere: 3/5'));await p.screenshot({path:'/tmp/skola-snimak.png',fullPage:true});
-// dugme Helena: klipbord + novi tab
-const [pop]=await Promise.all([p.waitForEvent('popup').catch(()=>null),p.click('#btn-helena')]);
-ok('Helena: otvara claude.ai/new?q=… sa lekcijom', pop&&decodeURIComponent(pop.url()).includes('1-1'));
-if(pop)await pop.close();
+// dugme Helena: samo klipbord + napomena za Duet (ne otvara nov cet)
+let pop=null;p.once('popup',x=>{pop=x});
+await p.context().grantPermissions(['clipboard-read','clipboard-write']).catch(()=>{});
+await p.click('#btn-helena');await p.waitForTimeout(400);
+ok('Helena: ne otvara nov čet (Duet)', !pop);
+ok('Helena: napomena kaže Duet', (await p.textContent('#helena-nap')).includes('Duet'));
+{const kl=await p.evaluate(()=>navigator.clipboard.readText()).catch(()=>'');ok('Helena: tekst sa lekcijom u klipbordu', kl.includes('1-1'));}
 ok('baza: helena/poziv upisan', (await db()).helena.poziv.lekcija==='1-1');
 {const zh=(await db()).za_helenu;
 ok('za_helenu: uputstvo + poslednja 1-1', zh&&zh.uputstvo.includes('UPUTSTVO ZA HELENU')&&zh.poslednja.id==='1-1');
