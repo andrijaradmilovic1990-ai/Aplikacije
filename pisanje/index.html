@@ -662,8 +662,14 @@ window.kKopiraj=function(){
 window.kRazradi=function(){
   if(!kTrenutna)return;
   const poruka='Helena, sipala si mi ovo u kafani u Pisalnici: „'+kTrenutna+'“ — hajde da razradimo priču iz toga.';
-  // Helena zivi u Claude Duetu (aplikacija bez adrese): „Podeli“ (izabere se Claude Duet), inace kopira
+  // Helena zivi u Claude Duetu. Android: tekst u klipbord + otvori Duet (paket com.anthropic.aibo);
+  // drugde: „Podeli“ (izabere se Claude Duet), inace kopira
   const b=document.getElementById('kRazradi');
+  if(/Android/i.test(navigator.userAgent)){
+    try{navigator.clipboard.writeText(poruka).catch(()=>{})}catch(e){}
+    (window.__otvori||(u=>{location.href=u}))('intent://#Intent;package=com.anthropic.aibo;S.browser_fallback_url=https%3A%2F%2Fplay.google.com%2Fstore%2Fapps%2Fdetails%3Fid%3Dcom.anthropic.aibo;end');
+    b.textContent='✓ kopirano — nalepi Heleni';setTimeout(()=>{b.textContent='🥃 Razradi sa Helenom'},3000);
+    return;}
   if(navigator.share){navigator.share({text:poruka}).catch(()=>{});return;}
   const done=ok=>{b.textContent=ok?'✓ kopirano — nalepi Heleni u Duet':'otvori Duet i prepiši Heleni';setTimeout(()=>{b.textContent='🥃 Razradi sa Helenom'},3000)};
   if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(poruka).then(()=>done(true)).catch(()=>done(false))}
