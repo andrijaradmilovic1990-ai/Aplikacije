@@ -78,6 +78,14 @@ await p.click('#btn-helena');await p.waitForTimeout(300);
 {const sd=await p.evaluate(()=>window.__podeljeno);ok('Helena: „Podeli“ dobija tekst sa lekcijom', sd&&String(sd.text).includes('1-1'));
 ok('Helena: napomena kaže Claude Duet', (await p.textContent('#helena-nap')).includes('Claude Duet'));
 ok('Helena: i dalje bez novog četa', !pop);}
+// Android: otvara Claude Duet (com.anthropic.aibo) i kopira tekst, bez „Podeli“
+await p.evaluate(()=>{window.__podeljeno=null;window.__otvoreno=null;window.__otvori=u=>{window.__otvoreno=u};
+ Object.defineProperty(navigator,'userAgent',{get:()=>'Mozilla/5.0 (Linux; Android 14; SM-A556B) Chrome/120 Mobile',configurable:true});navigator.clipboard.writeText('')});
+await p.click('#btn-helena');await p.waitForTimeout(300);
+{const o=await p.evaluate(()=>window.__otvoreno);ok('Android: otvara Claude Duet (intent, com.anthropic.aibo)', o&&o.startsWith('intent://')&&o.includes('package=com.anthropic.aibo;'));
+ok('Android: bez „Podeli“', !(await p.evaluate(()=>window.__podeljeno)));
+const kl=await p.evaluate(()=>navigator.clipboard.readText()).catch(()=>'');ok('Android: tekst sa lekcijom u klipbordu', kl.includes('1-1'));
+ok('Android: napomena „završio sam lekciju“', (await p.textContent('#helena-nap')).includes('završio sam lekciju'));}
 ok('baza: helena/poziv upisan', (await db()).helena.poziv.lekcija==='1-1');
 {const zh=(await db()).za_helenu;
 ok('za_helenu: uputstvo + poslednja 1-1', zh&&zh.uputstvo.includes('UPUTSTVO ZA HELENU')&&zh.poslednja.id==='1-1');
