@@ -71,7 +71,13 @@ await p.context().grantPermissions(['clipboard-read','clipboard-write']).catch((
 await p.click('#btn-helena');await p.waitForTimeout(400);
 ok('Helena: ne otvara nov čet (Duet)', !pop);
 ok('Helena: napomena kaže Duet', (await p.textContent('#helena-nap')).includes('Duet'));
-{const kl=await p.evaluate(()=>navigator.clipboard.readText()).catch(()=>'');ok('Helena: tekst sa lekcijom u klipbordu', kl.includes('1-1'));}
+{const kl=await p.evaluate(()=>navigator.clipboard.readText()).catch(()=>'');ok('Helena: bez „Podeli“ → tekst sa lekcijom u klipbordu', kl.includes('1-1'));}
+// sa „Podeli“ (telefon): tekst ide u share, klipbord se ne dira
+await p.evaluate(()=>{window.__podeljeno=null;navigator.share=async d=>{window.__podeljeno=d};navigator.clipboard.writeText('')});
+await p.click('#btn-helena');await p.waitForTimeout(300);
+{const sd=await p.evaluate(()=>window.__podeljeno);ok('Helena: „Podeli“ dobija tekst sa lekcijom', sd&&String(sd.text).includes('1-1'));
+ok('Helena: napomena kaže Claude Duet', (await p.textContent('#helena-nap')).includes('Claude Duet'));
+ok('Helena: i dalje bez novog četa', !pop);}
 ok('baza: helena/poziv upisan', (await db()).helena.poziv.lekcija==='1-1');
 {const zh=(await db()).za_helenu;
 ok('za_helenu: uputstvo + poslednja 1-1', zh&&zh.uputstvo.includes('UPUTSTVO ZA HELENU')&&zh.poslednja.id==='1-1');
