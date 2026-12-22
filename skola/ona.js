@@ -1,4 +1,5 @@
-// Škola — dodatak za drugi nalog (gost): ženski rod, neutralna pitanja i šale posle provera.
+// Škola — dodatak za svaki nalog osim vlasnikovog (gost): rod, neutralna pitanja i šale posle provera.
+// Rod bira gost pri prvom ulasku ('z' ili 'm'); postaviRod('m') → ROD_M umesto ROD i muške šale (SALE_M, DOSETKE_M).
 // Učitava se SAMO kad prijavljeni nije vlasnik; lekcije ostaju jedne, u lekcije.js.
 // ROD: po lekciji [staro, novo] — menja se svako pojavljivanje u toj lekciji. Kad se u lekcije.js promeni
 // rečenica odavde, test-ona.mjs prijavi da zamena više ne pogađa ništa.
@@ -24,7 +25,7 @@ export const ROD = {
 '15-5':[['što si nasledio','što si nasledila'],['da si PRIHVATIO','da si PRIHVATILA'],['Nasledio si stvari','Nasledila si stvari'],['kome bi dao i ključeve','kome bi dala i ključeve']],
 '15-6':[['AKO SI POMEŠAO','AKO SI POMEŠALA']],
 '5-1':[['nisi video nešto očigledno jer si bio usredsređen','nisi videla nešto očigledno jer si bila usredsređena']],
-'5-2':[['Kao pisac: imaš li sećanje za koje si siguran','Imaš li sećanje za koje si sigurna']],
+'5-2':[['umor posle smene','umor posle posla'],['Kao pisac: imaš li sećanje za koje si siguran','Imaš li sećanje za koje si sigurna']],
 '5-3':[['zbog čega si ga voleo','zbog čega si ga volela'],
  ['Šta te pokreće da pišeš — unutrašnja','Šta te pokreće u onome što voliš da radiš — unutrašnja'],
  ['kad bi pisanje postalo samo posao','kad bi ti to postalo samo posao'],['Na šta si se navikao','Na šta si se navikla']],
@@ -77,6 +78,32 @@ export const ROD = {
 '12-4':[['bi mogao da proveriš','bi mogla da proveriš'],['za koju si mislio','za koju si mislila']],
 '12-5':[['dobio si nešto','dobila si nešto'],['koju si čuo','koju si čula'],['da misliš sam.','da misliš sama.'],
  ['si kupio ili poverovao','si kupila ili poverovala'],['Kad bi pisao','Kad bi pisala'],['bi mu dao','bi mu dala']]
+};
+
+// Muška verzija: lekcije su već u muškom rodu, pa se menja samo ono što je pisano lično za vlasnika.
+export const ROD_M = {
+'3-1':[['(posao, kuća, smena)','(posao, kuća, grad)']],
+'4-1':[['smena, vrućina, umor','posao, vrućina, umor']],
+'4-2':[['Kako smene utiču na to kada i šta jedeš?','Šta najviše utiče na to kada i šta jedeš — posao, raspoloženje, društvo?']],
+'4-4':[['Kako ti smene utiču na san i raspoloženje','Šta najviše utiče na tvoj san i raspoloženje']],
+'5-2':[['umor posle smene','umor posle posla'],['Kao pisac: imaš li','Imaš li']],
+'5-3':[['Šta te pokreće da pišeš — unutrašnja','Šta te pokreće u onome što voliš da radiš — unutrašnja'],['kad bi pisanje postalo samo posao','kad bi ti to postalo samo posao']],
+'5-5':[['Kao pisac: da li ti','Da li ti']],
+'7-1':[['ono što te tera da pišeš','ono što te gura napred']],
+'7-3':[['Svaki put kad kao pisac odlučiš da kraj mora da boli','Svaki put kad kažeš da je neka pesma, boja ili kraj filma baš pogođen'],
+ ['Uzmi jedan kraj koji si napisao. Koje estetsko pitanje si tu rešavao?','Seti se filma, knjige ili pesme čiji te je kraj pogodio. Šta ga čini dobrim — i da li je to samo tvoj ukus?']],
+'7-4':[['Šta u tvom pisanju dolazi','Šta od onoga što znaš o ljudima dolazi']],
+'8-1':[['Slobodno veče posle smene: ako ga provedeš pišući','Slobodno veče posle posla: ako ga provedeš sa društvom'],['ili društvo, ili serija','ili utakmica, ili serija'],
+ ['Smeni ili poslu: koji podsticaj tamo pravi suprotno od onoga što je šef hteo?','Na poslu ili u kući: koji podsticaj pravi suprotno od onoga što se htelo?']],
+'10-1':[['Kad pišeš — koji od tri odgovora je tvoj','Kad bi stvarao — slikao, svirao, pisao — koji od tri odgovora bi bio tvoj'],
+ ['Šta ti daje Bukovski što ti vesela knjiga ne da?','Šta ti daje tužna pesma ili film što ti vesela stvar ne da?']],
+'10-2':[['Tvoje priče imaju gorko-slatke krajeve — šta je, po tebi, razlika između tragedije i obične nesreće u priči?','Šta je, po tebi, razlika između tragedije i obične nesreće u priči ili filmu?']],
+'10-3':[['Američka linija koju dobro znaš:','Američka linija:'],
+ ['Gde bi u ovoj liniji smestio sebe kao pisca — kojoj epohi pripada tvoj glas?','Kojoj epohi iz ove linije bi ti pripadao — po tome kakve priče voliš?'],
+ ['Bukovski i Karver dolaze iz realizma, a ne iz modernizma. Šta misliš, zašto im je baš ogoljena svakodnevica bila dovoljna?','Hemingvej, Bukovski i Karver pišu o ogoljenoj svakodnevici. Šta misliš, zašto je običan život nekome dovoljan za priču?']],
+'10-5':[['Da li i tvoje pisanje radi isto?','Koja pesma to radi za tebe?']],
+'11-1':[['tvojoj pažnji i pisanju','tvojoj pažnji i pamćenju']],
+'11-2':[['Koju mašinu na svom poslu bi voleo','Koju mašinu ili uređaj iz svog dana bi voleo']]
 };
 
 // Šale: po lekciji {indeks dela: tekst}, vide se posle odgovora na brzu proveru tog dela.
@@ -226,6 +253,24 @@ export const SALE = {
  4:'Proveriš ko priča pre nego što poveruješ. Isto ono „pogledala sam mu profil", samo za vesti.'}
 };
 
+// Muške varijante šala koje su pisane u ženskom rodu; ostale su iste za sve.
+export const SALE_M = {
+'1-2':{2:'Znači, zlatan prsten je ostatak sudara mrtvih zvezda. Probaj posle toga da ga izgubiš.'},
+'2-3':{4:'„Kakvo zagrevanje kad je meni hladno" je isto što i „kakva glad u svetu kad sam ja upravo ručao".'},
+'2-4':{2:'„Klima se uvek menjala" je kao „i ranije sam silazio niz stepenice", dok letiš niz njih.'},
+'3-3':{3:'Ti, slepi miš i kit imate isti raspored kostiju. Samo ti moraš da platiš parking.'},
+'4-4':{1:'Loša vest: više ne važi izgovor „nisam uključio ostalih 90%".'},
+'5-2':{0:'Oko četiri stvari. Zato se iz prodavnice vratiš sa svime osim onoga zbog čega si pošao.'},
+'5-4':{2:'Nisi uštedeo 2.001 dinar, nego potrošio 2.999. Izvini, neko je morao da ti kaže.'},
+'7-4':{2:'Kiša ne pada zato što si oprao auto. Hjum bi rekao navika uma. Auto bi rekao drugo.'},
+'8-2':{0:'Novac vredi jer svi verujemo da vredi. Isti princip drži i rečenicu „evo, krenuo sam".'},
+'8-5':{0:'Čak i ako si bolji i u kuvanju i u pranju sudova, isplati se da sudove pere neko drugi. Ekonomija tako kaže. Kod kuće proveri dvaput.'},
+'9-4':{1:'Pola sveta brine o jednom ostrvu zbog čipova. A ti si mislio da je tvoj telefon osetljiv.'},
+'10-5':{4:'Zato znaš svaku reč pesme iz osnovne, a ne znaš šta si prekjuče ručao.'},
+'11-3':{2:'Telefon zna gde si, kad spavaš i koliko puta si gledao one patike koje nećeš kupiti. „Hoćeš", kaže telefon.'},
+'12-5':{4:'Proveriš ko priča pre nego što poveruješ. Isto ono „pogledao sam mu profil", samo za vesti.'}
+};
+
 // Ozbiljni delovi: ovde nema ni šale ni dosetke. '*' = cela lekcija.
 export const TIHO = {'13-1':'*','13-2':'*','13-4':'*','7-2':'*','6-6':[0,1,3],'15-1':[0,2,3],'15-2':[0,1,2,3],'15-5':[0,1,2,3],'15-6':[1,3,4],'13-5':[1,2,3,4],'6-5':[1],'9-5':[1,4],'5-1':[2],'5-3':[2],'3-2':[2],'14-3':[1],'9-3':[3],'12-3':[3],'8-2':[4],'13-3':[0,1,2],'7-5':[2,3]};
 
@@ -238,14 +283,20 @@ export const KRAJ = ['Još jedna u džepu. Zvanično si opasnija za kviz nego pr
 'Eto, a mogla si da skroluješ.','Završeno. Večeras možeš da ubaciš ovo u razgovor kao slučajno.','Bravo. Mozak je tražio još jednu, ali ti si pametnija od njega.'];
 export const PONOVLJENO = ['Kartice su završile. Ti si pobedila.','Gotovo. Kriva zaboravljanja je upravo dobila šamar.','To je to za danas. Kratko, a boli zaborav.'];
 
+// Iste dosetke u muškom rodu: [žensko, muško].
+export const DOSETKE_M = [['si ti pisala','si ti pisao'],['praviš važna','praviš važan'],['Pogrešila si','Pogrešio si'],['si opasnija','si opasniji'],['mogla si','mogao si'],['si pametnija','si pametniji'],['si pobedila','si pobedio']];
+let MUSKI = false;
+export function postaviRod(rod) { MUSKI = rod === 'm' }
+const urodu = s => MUSKI ? DOSETKE_M.reduce((t, [z, m]) => t.split(z).join(m), s) : s;
+
 const hes = s => { let h = 2166136261; for (const c of s) { h ^= c.charCodeAt(0); h = Math.imul(h, 16777619) >>> 0 } h ^= h >>> 15; return Math.imul(h, 2246822507) >>> 0 };
-const izaberi = (niz, k) => niz[hes(k) % niz.length];
+const izaberi = (niz, k) => urodu(niz[hes(k) % niz.length]);
 const tiho = (id, i) => { const t = TIHO[id]; return t === '*' || (Array.isArray(t) && t.includes(+i)) };
 
 // Tekst posle provere: šala ako je ima, inače ponekad dosetka, inače ništa.
 export function posleProvere(id, i, tacno) {
   if (tiho(id, i)) return '';
-  const s = SALE[id] && SALE[id][i];
+  const s = (MUSKI && SALE_M[id] && SALE_M[id][i]) || (SALE[id] && SALE[id][i]);
   if (s) return s;
   const k = id + '_' + i;
   return hes(k + '?') % 3 === 0 ? izaberi(tacno ? TACNO : NETACNO, k) : '';
@@ -253,10 +304,10 @@ export function posleProvere(id, i, tacno) {
 export const naKraju = id => TIHO[id] === '*' ? '' : izaberi(KRAJ, id);
 export const posleKartica = dan => izaberi(PONOVLJENO, dan);
 
-// Primeni ROD na lekcije (u mestu). Vraća zamene koje nisu pogodile ništa.
+// Primeni ROD (ili ROD_M) na lekcije (u mestu). Vraća zamene koje nisu pogodile ništa.
 export function primeni(lekcije) {
   const promasene = [];
-  for (const l of lekcije) for (const [od, u] of ROD[l.id] || []) {
+  for (const l of lekcije) for (const [od, u] of (MUSKI ? ROD_M : ROD)[l.id] || []) {
     let n = 0;
     const prodji = o => { for (const k of Object.keys(o)) { const v = o[k];
       if (k === 'id' || k === 'oblast') continue;

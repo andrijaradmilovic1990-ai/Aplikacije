@@ -4,7 +4,7 @@
 
 **Adresa za telefon:** https://skola-app.andrija-radmilovic1990.workers.dev (worker `skola-app` prenosi `/Aplikacije/skola/` sa Pages). Proba bez prijave i sa lokalnom bazom: dodati `?proba`.
 
-**Fajlovi:** `index.html` (aplikacija), `lekcije.js` (sav sadržaj + `RED`, redosled učenja), `manifest.json` (id/scope/start_url `/Aplikacije/skola/`), `sw.js`, `KURIKULUM.md` (spisak oblasti i lekcija), `ona.js` (samo drugi nalog: ženski rod, neutralna pitanja, šale posle provera; `TIHO` = delovi bez šale), `testovi/`.
+**Fajlovi:** `index.html` (aplikacija), `lekcije.js` (sav sadržaj + `RED`, redosled učenja), `manifest.json` (id/scope/start_url `/Aplikacije/skola/`), `sw.js`, `KURIKULUM.md` (spisak oblasti i lekcija), `ona.js` (svaki nalog osim vlasnikovog: ženski ili muški rod po izboru pri prvom ulasku, neutralna pitanja, šale posle provera; `ROD`/`ROD_M`, `SALE`/`SALE_M`, `TIHO` = delovi bez šale), `testovi/`.
 
 ## Kako uči (ne menjati bez razloga)
 
@@ -24,7 +24,18 @@
 | `skola/primedbe/<ts>` | aplikacija | „Imam primedbu" `{lekcija, deo, tekst, datum}` |
 | `skola/za_helenu` | aplikacija | sažetak za asistenta (~2.400 znakova), osvežava se sam |
 | `skola/komentari/<id>` | asistent | `{datum, tekst}` — vidi se u aplikaciji |
-| `skola_gost/<uid>/…` | aplikacija | svaki drugi nalog: svoj napredak, bez asistenta |
+| `skola_gost/<uid>/…` | aplikacija | svaki drugi nalog: svoj napredak, bez asistenta; `rod` = 'z' ili 'm' |
+
+**Nov član (npr. drug, rođak):** isti link, ali pravila baze ga prvo moraju pustiti. Mejl se NE dodaje u korenski spisak pravila, jer taj spisak daje pristup celoj bazi (i Budžetu). Umesto toga, u Firebase konzoli (Realtime Database → Rules), pored postojećih `.read` i `.write`, ide poseban čvor koji mu otvara samo njegov napredak:
+
+```
+"skola_gost": { "$uid": {
+  ".read": "auth != null && auth.uid === $uid && auth.token.email_verified == true && auth.token.email == 'NJEGOV_MEJL'",
+  ".write": "auth != null && auth.uid === $uid && auth.token.email_verified == true && auth.token.email == 'NJEGOV_MEJL'"
+} }
+```
+
+Još jedan član: `(auth.token.email == 'PRVI' || auth.token.email == 'DRUGI')`. Pravi mejlovi stoje samo u konzoli, nikad ovde.
 
 ## Primedba ili nova lekcija
 
