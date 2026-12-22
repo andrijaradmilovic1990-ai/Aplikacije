@@ -2,7 +2,7 @@
 // Oblast '13' (20. vek, dodata 09.10.) stoji posle oblasti 6; id 13 da se ne pomere id-jevi i napredak.
 // Oblast '14' (Geografija sveta, dodata 09.10.) stoji pre oblasti 9, iz istog razloga.
 // Oblast '15' (Život u praksi, dodata 22.12.2026) stoji posle oblasti 4. Zakoni i brojevi u njoj: stanje decembar 2026, izvori u KURIKULUM.md.
-// Lekcija '6-6' (Srbija u 19. veku, dodata 22.12.2026) je šesta u oblasti 6; ostale oblasti imaju po pet.
+// Lekcija '6-6' (Srbija u 19. veku, dodata 22.12.2026) je šesta u oblasti 6, a '15-6' (Hemija u kući, isti dan) šesta u oblasti 15; ostale oblasti imaju po pet.
 // Napredak, odgovori i kartice su u bazi (skola/...), ne ovde.
 //
 // Lekcija: kuka (pogodi pre čitanja) → delovi (svaki sa proverom odmah) →
@@ -1607,9 +1607,9 @@ Lozinke idu u program za lozinke, a jedna osoba od poverenja zna kako da dođe d
 
 I najteži deo: RAZGOVOR. „Da ne pričamo o tome" uglavnom znači da će neko drugi pričati, na hodniku, u najgorem trenutku. Lakše ide preko prostog pitanja: „Gde stoje papiri, ako zatreba?"
 
-Kostur oblasti „Život u praksi": znaš šta da uradiš prva dva minuta → znaš kad je hitno → znaš šta potpisuješ banci → znaš svoja prava na poslu i u radnji → i papiri su ti na jednom mestu. Ovo je snalaženje, ne pravni ni lekarski savet: zakoni se menjaju (ovo je stanje iz decembra 2026), a za velike odluke pitaj stručnog.
+Kostur lekcije: ko nasleđuje → zaveštanje → dugovi i odricanje → punomoćje dok je vreme → jedna fascikla. Ovo je snalaženje, ne pravni ni lekarski savet: zakoni se menjaju (ovo je stanje iz decembra 2026), a za velike odluke pitaj stručnog.
 
-Sledeće: vraćamo se velikoj priči, sa jednim alatom u ruci — brojevima koji varaju.`,
+Sledeće: ormarić ispod sudopere — šta u njemu čisti, a šta truje.`,
 pr:{p:'Šta NE ide u porodičnu fasciklu zajedno sa spiskom računa?', o:['Ugovor o kreditu','PIN-ovi i lozinke','Broj polise osiguranja'], t:1, z:'Ko nađe spisak računa i lozinke na istom mestu, našao je i novac. Lozinke se čuvaju odvojeno.'}}
 ],
 kljucno:['Bez zaveštanja: deca i bračni drug na jednake delove; bez dece, bračnom drugu polovina.','Vanbračni partner nasleđuje samo zaveštanjem; svojeručno zaveštanje je celo rukom i potpisano.','Dugovi se nasleđuju do vrednosti nasleđenog; odricanje je sve ili ništa i ne povlači se.','Punomoćje se pravi dok čovek razume šta potpisuje, a prestaje njegovom smrću.','Jedna fascikla sa papirima, lozinke odvojeno, i jedan razgovor na vreme.'],
@@ -1620,7 +1620,85 @@ kartice:[
 {p:'Šta je nužni deo za decu i bračnog druga?', o:'Polovina onoga što bi im pripalo po zakonu.'},
 {p:'Kada prestaje punomoćje?', o:'Kad ga opozoveš ili smrću onoga ko ga je dao. Zato se račun posle smrti ne dira.'}
 ],
-razgovor:['Koji papir bi tvojoj porodici najviše nedostajao kad bi zatrebao sutra? Gde je sada?','Zašto se o nasledstvu ćuti dok ne postane svađa? Kako bi počeo taj razgovor kod vas, a da niko ne ustane od stola?']}
+razgovor:['Koji papir bi tvojoj porodici najviše nedostajao kad bi zatrebao sutra? Gde je sada?','Zašto se o nasledstvu ćuti dok ne postane svađa? Kako bi počeo taj razgovor kod vas, a da niko ne ustane od stola?']},
+
+{id:'15-6', naslov:'Hemija u kući — šta čisti, šta truje, šta gori',
+kuka:{p:'Kupatilo je baš prljavo, pa neko pomeša varikinu i sirće „da bude jače". Šta dobije?', o:['Dvostruko jače sredstvo','Otrovan gas hlor','Ništa, ponište se bez posledica'], t:1},
+delovi:[
+{n:'Kiselo i bazno — cela tajna čišćenja', t:`Skoro sve ispod sudopere deli se na dve strane. Meri ih pH, skala koja u kući ide otprilike od 0 do 14: 7 je NEUTRALNO (čista voda), ispod je KISELO, iznad je BAZNO. Svaki korak je deset puta jače, pa pH 3 nije „malo kiselije" od pH 5, nego sto puta.
+
+• KISELINE (sirće, limunska, sredstva protiv kamenca) rastvaraju KAMENAC i rđu. Kamenac je uglavnom krečnjak, i kiselina ga pretvori u nešto što voda odnese. Zato sirće čisti čajnik — i zato uništi mermer, jer je i mermer krečnjak.
+• BAZE (soda bikarbona, sredstva za rernu, za odčepljivanje) napadaju MASNOĆU i zagorelo.
+• NEUTRALNO (deterdžent za sudove) je za svakodnevno i osetljivo.
+
+Zato prvo pitanje nije „koje je najjače", nego ŠTA JE PRLJAVŠTINA: kamenac traži kiselinu, mast traži bazu.
+
+SODA I SIRĆE zajedno lepo pene, ali se uglavnom PONIŠTE: ostanu voda, malo bezopasne soli i ugljen-dioksid. Pena može da pomeri nešto labavo, ali svako za sebe čisti bolje.`,
+pr:{p:'Beli tvrdi sloj na slavini je kamenac. Šta ga skida?', o:['Nešto kiselo, kao sirće ili limunska kiselina','Nešto bazno, kao soda bikarbona','Ulje'], t:0, z:'Kamenac je uglavnom krečnjak, a njega rastvara kiselina. Baze su za masnoću.'}},
+{n:'Šta se NIKAD ne meša', t:`Najvažniji deo lekcije. VARIKINA (izbeljivač na bazi hlora) ne meša se NI SA ČIM osim sa hladnom vodom:
+
+• varikina + KISELINA (sirće, limunska, sona, sredstvo za kamenac, neka sredstva za WC) → HLOR, otrovan gas;
+• varikina + AMONIJAK (neka sredstva za stakla, a ima ga i u mokraći, pa i u pesku za mačke) → HLORAMINI, takođe otrovni;
+• varikina + ALKOHOL → otrovna jedinjenja, među njima hloroform.
+
+I još dva:
+• HIDROGEN (vodonik-peroksid) + SIRĆE u istoj posudi → persirćetna kiselina, nagriza oči, kožu i pluća;
+• DVA SREDSTVA ZA ODČEPLJIVANJE, jedno za drugim → mogu burno da reaguju i prsnu. Ako jedno nije pomoglo, majstoru reci šta je već u cevi.
+
+Najčešće se to ne desi u kofi, nego SLUČAJNO: jedno sredstvo u WC šolji, pa preko njega drugo. Između dva sredstva dobro isperi vodom.
+
+AKO SI POMEŠAO i peče u očima ili grlu: ne prosipaj i ne „popravljaj". IZAĐI, zatvori vrata kupatila, otvori prozore ako možeš usput, diši svež vazduh. Kašalj, gušenje ili bol u grudima: 194.`,
+pr:{p:'U WC šolji je sredstvo protiv kamenca. Smeš li da dolješ varikinu?', o:['Da, biće čistije','Da, ako otvoriš prozor','Ne — kiselina i varikina prave hlor'], t:2, z:'Sredstva protiv kamenca su kisela, a kiselina iz varikine oslobađa hlor. Otvoren prozor to ne čini bezbednim.'}},
+{n:'Sapun, varikina i alkohol — ko koga ubija', t:`ČIŠĆENJE i DEZINFEKCIJA nisu isto. Čišćenje sklanja prljavštinu i većinu klica sa njom. Dezinfekcija ubija ono što ostane. Red je uvek isti: PRVO OPERI, PA DEZINFIKUJ — prljavština štiti klice.
+
+SAPUN radi genijalno prosto: jedan kraj molekula voli vodu, drugi voli mast. Uhvate mast sa svih strana i voda je odnese. Isto pocepa i masni omotač mnogih virusa. Zato je pranje ruku 20 sekundi jače nego što izgleda, i zato antibakterijski sapun kod kuće uglavnom nije potreban.
+
+VARIKINA ubija skoro sve, ali traži vreme: površina treba da ostane mokra koliko piše na etiketi, a ako ne piše, bar minut. Razblaži je HLADNOM vodom po uputstvu, svaki dan novu.
+
+ALKOHOL je najbolji oko 70%, ne 96%: malo vode mu pomaže da prodre u klicu i ne ispari prebrzo.
+
+Za običan dan kod kuće dovoljni su sapun, voda i krpa koja se menja. Dezinfekcija je za sirovo meso, bolesnika u kući i WC.`,
+pr:{p:'Kojim redom se radi kad treba i oprati i dezinfikovati?', o:['Prvo dezinfekcija, pa pranje','Prvo pranje, pa dezinfekcija','Sve odjednom, u istoj kofi'], t:1, z:'Prljavština štiti klice od dezinfekcije. A „sve u istu kofu" je baš način da nastane otrovan gas.'}},
+{n:'Nevidljivi gas i vatra u tiganju', t:`UGLJEN-MONOKSID (CO) nastaje kad nešto gori bez dovoljno vazduha: peć, kamin, gasni bojler, roštilj ili agregat u zatvorenom. NEMA BOJU I NEMA MIRIS.
+
+Znaci: glavobolja, vrtoglavica, mučnina, umor, zbunjenost. Liči na grip, ali BEZ TEMPERATURE. Najvažniji trag: loše je više ukućana, a napolju bude bolje.
+Šta radiš: SVI NAPOLJE, usput otvori prozore i ugasi peć ako možeš odmah. Zovi 194 i 193. Ne vraćaj se dok neko ne proveri.
+Sprečavanje: čist dimnjak, servis, i DETEKTOR CO — košta manje od jedne večere. Roštilj nikad u zatvorenom.
+
+GAS ZA ŠPORET se oseti, jer mu se miris namerno dodaje. Osetiš li ga: ne pali svetlo ni šibicu, zatvori ventil, otvori prozore, izađi, pa zovi.
+
+ZAPALJENO ULJE: NIKAD VODA. Voda potone ispod ulja, u trenu postane para i izbaci goruće ulje uvis. Ugasi ringlu, prevuci METALNI POKLOPAC ako možeš bezbedno, i ne pomeraj tiganj dok se ne ohladi. Ne ide? Zatvori vrata kuhinje, izađi, 193.`,
+pr:{p:'Zapalilo se ulje u tiganju. Šta je tačno?', o:['Brzo pod česmu','Izneti tiganj na terasu','Ugasiti ringlu i poklopiti ako je bezbedno'], t:2, z:'Voda izbaci goruće ulje kao baklju, a nošenje ga prospe po tebi. Poklopac oduzme vatri vazduh.'}},
+{n:'Etiketa, ormarić i kad pođe naopako', t:`ZNACI NA ETIKETI (crveni romb):
+• tečnost koja kaplje na ruku — NAGRIZA kožu i oči;
+• plamen — ZAPALJIVO;
+• lobanja — OTROVNO i u maloj količini;
+• uzvičnik — iritira.
+
+PRAVILA ORMARIĆA: visoko ili zaključano; UVEK u originalnoj ambalaži, NIKAD u flaši od soka ili vode; varikina i kiseline odvojeno; rukavice i prozor kad radiš.
+
+AKO SE NEŠTO DESI:
+• PROGUTANO — NE IZAZIVAJ POVRAĆANJE, jer nagriza i drugi put. Ispljunuti, isprati usta, uzeti ambalažu i zvati. Centar za kontrolu trovanja VMA: 011/3608-440, radi 24 sata. Ako je bez svesti, teško diše ili ima jake bolove: 194.
+• U OKO — odmah tekuća voda, bar 20 minuta, izvaditi sočivo, pa lekar.
+• NA KOŽU — skinuti natopljenu odeću, ispirati bar 20 minuta.
+• DUGMASTA BATERIJA — odmah u bolnicu, i kad nema znakova, bez hrane i pića usput. Može da progori jednjak za nekoliko sati.
+
+Kostur lekcije: kamenac kiselinom, mast bazom → varikina ni sa čim → prvo operi → CO nema miris → ulje se ne gasi vodom → 194 i VMA.
+
+Kostur oblasti „Život u praksi": prva dva minuta → kad je hitno → šta potpisuješ banci → prava na poslu i u radnji → porodični papiri → i ormarić ispod sudopere.
+
+Sledeće: vraćamo se velikoj priči, sa jednim alatom u ruci — brojevima koji varaju.`,
+pr:{p:'Neko je popio gutljaj sredstva za odčepljivanje. Šta NE treba raditi?', o:['Izazivati povraćanje','Zvati pomoć','Poneti ambalažu sa sobom'], t:0, z:'Što je nagrizalo na putu dole, nagriza i na putu gore. Zato: isprati usta, uzeti ambalažu i odmah zvati.'}}
+],
+kljucno:['Kamenac skida kiselina, masnoću baza; soda i sirće zajedno se uglavnom ponište.','Varikina se ne meša ni sa čim osim sa hladnom vodom: sa kiselinom daje hlor, sa amonijakom hloramine.','Prvo operi, pa dezinfikuj; dezinfekciji treba vreme na mokroj površini.','Ugljen-monoksid nema miris: glavobolja i mučnina bez temperature kod više ukućana — svi napolje, 194. Ulje se ne gasi vodom.','Progutano: ne izazivaj povraćanje; VMA 011/3608-440 ili 194. Oko i koža: tekuća voda bar 20 minuta.'],
+kartice:[
+{p:'Šta nastaje kad se varikina pomeša sa sirćetom ili sredstvom za kamenac?', o:'Hlor, otrovan gas. Varikina se meša samo sa hladnom vodom.'},
+{p:'Čime se skida kamenac, a čime masnoća?', o:'Kamenac kiselinom (sirće, limunska), masnoća bazom (soda, sredstvo za rernu).'},
+{p:'Po čemu posumnjaš na ugljen-monoksid?', o:'Glavobolja, vrtoglavica i mučnina bez temperature, kod više ukućana, a napolju bude bolje.'},
+{p:'Kako se gasi zapaljeno ulje u tiganju?', o:'Isključi ringlu, poklopi ako je bezbedno, ne pomeraj. Nikad voda. Ne ide: izađi i zovi 193.'},
+{p:'Neko je progutao sredstvo za čišćenje. Šta radiš?', o:'Ne izazivaš povraćanje. Isprati usta, uzeti ambalažu, zvati VMA 011/3608-440 ili 194.'}
+],
+razgovor:['Prođi u glavi kroz svoj ormarić ispod sudopere: šta stoji jedno pored drugog, a ne bi smelo?','Zašto ljudi veruju da je „jače" uvek i „čistije"? Gde još u životu mešamo dve dobre stvari u jednu lošu?']}
 
 ]},
 {id:'5', naziv:'Um', ikona:'🧠', era:'ti, iznutra', lekcije:[
