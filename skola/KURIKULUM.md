@@ -2,11 +2,11 @@
 
 **Cilj:** osnove svega bitnog u svetu i oko njega, nivo obrazovanog odraslog čoveka; kostur, ne detalji. Dublje samo gde se traži („Hoću više o ovome").
 
-**Struktura:** jedna priča od nastanka sveta do danas (po uzoru na Big History, D. Christian — https://www.oerproject.com/topics/thresholds-of-increasing-complexity) + posebna linija „Alati mišljenja". 14 oblasti × 5 lekcija = 70, sve napisane (10.10.2026). Sadržaj je u `lekcije.js`.
+**Struktura:** jedna priča od nastanka sveta do danas (po uzoru na Big History, D. Christian — https://www.oerproject.com/topics/thresholds-of-increasing-complexity) + posebna linija „Alati mišljenja". 15 oblasti × 5 lekcija = 75, sve napisane (poslednja oblast 22.12.2026). Sadržaj je u `lekcije.js`.
 
 **Živ:** primedbe stižu preko dugmeta „Imam primedbu" u aplikaciji (`skola/primedbe` u bazi); izmena se upiše ovde i u `lekcije.js` (postupak u `UPUTSTVO.md`).
 
-**Redosled učenja:** oblasti 1→11 kao priča (13 posle 6, 14 pre 9); lekcije iz 12 (alati) se ubacuju posle svake druge oblasti (preplitanje).
+**Redosled učenja:** oblasti 1→11 kao priča (15 posle 4, 13 posle 6, 14 pre 9); lekcije iz 12 (alati) se ubacuju posle svake druge oblasti (preplitanje).
 
 ## 1. Kosmos i materija
 1. Veliki prasak — koliko je svemir star i velik, i kako to znamo
@@ -110,5 +110,16 @@ Filozofija → 7 i 12 · ekonomija → 8 · evolutivna biologija → 3 · lingvi
 3. Ljudi na planeti — koliko nas je i gde živimo
 4. Svet po regionima — države i šta treba znati
 5. Srbija i Balkan na karti
+
+## 15. Život u praksi (dodato 22.12.2026; u redu priče posle oblasti 4)
+1. Prva pomoć — šta radiš dok hitna ne stigne
+2. Kad je hitno — moždani udar, infarkt i drugi znaci
+3. Kredit i dug — šta gledaš pre potpisa
+4. Ugovori, posao i kupovina — tvoja prava na papiru
+5. Porodični papiri — nasledstvo, zaveštanje i red u fascikli
+
+Izvori (provereno 22.12.2026; pri izmeni zakona proveriti ponovo): smernice ERC/RCUK 2025 (masaža srca, gušenje, krvarenje, aspirin, šećer), NHS (opekotine, napad, krv iz nosa); Zakon o radu čl. 32, 36, 37, 69, 158, 177, 178, 185, 195 (nov zakon u pripremi!); Zakon o zaštiti korisnika finansijskih usluga 19/2025 čl. 13 i 48; Zakon o zaštiti potrošača 35/2026; Zakon o obligacionim odnosima čl. 80 i 1004; Zakon o nasleđivanju čl. 9, 12, 40, 84, 213, 214, 219, 222.
+
+Predloženo, nije odlučeno: osnovna matematika, Srbija u 19. veku, hemija u kući.
 
 Poznata rupa: matematika i hemija same po sebi (nije odlučeno da li ulaze).

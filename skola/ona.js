@@ -17,6 +17,10 @@ export const ROD = {
 '4-4':[['pospan, gladan, budan','pospana, gladna, budna'],
  ['Kako ti smene utiču na san i raspoloženje — šta si već primetio','Šta najviše utiče na tvoj san i raspoloženje — šta si već primetila']],
 '4-5':[['šta si uzeo','šta si uzela'],['zdravlju koji si čuo','zdravlju koji si čula'],['ga sada proverio','ga sada proverila']],
+'15-2':[['Kad nisi siguran koliko','Kad nisi sigurna koliko']],
+'15-3':[['hoću SAM da','hoću SAMA da'],['Potpisao si se','Potpisala si se'],['nisi morao da uzmeš','nisi morala da uzmeš'],['bih ovo potpisao','bih ovo potpisala'],['bi mu odgovorio','bi mu odgovorila']],
+'15-4':[['da si i ti pristao','da si i ti pristala'],['a nisi dobio ugovor','a nisi dobila ugovor'],['Koji si ugovor potpisao, a da ga nikad nisi stvarno pročitao? Šta bi danas prvo proverio?','Koji si ugovor potpisala, a da ga nikad nisi stvarno pročitala? Šta bi danas prvo proverila?']],
+'15-5':[['što si nasledio','što si nasledila'],['da si PRIHVATIO','da si PRIHVATILA'],['Nasledio si stvari','Nasledila si stvari'],['kome bi dao i ključeve','kome bi dala i ključeve']],
 '5-1':[['nisi video nešto očigledno jer si bio usredsređen','nisi videla nešto očigledno jer si bila usredsređena']],
 '5-2':[['Kao pisac: imaš li sećanje za koje si siguran','Imaš li sećanje za koje si sigurna']],
 '5-3':[['zbog čega si ga voleo','zbog čega si ga volela'],
@@ -115,6 +119,14 @@ export const SALE = {
  3:'Odsad umesto „idem da spavam" možeš da kažeš „imam generalno spremanje".'},
 '4-5':{0:'Uz komšijin čaj prehlada prođe za sedam dana. Bez čaja traje čitavu nedelju.',
  3:'„Upola manji rizik" može da znači i sa dva na jedan u milion. Naslov je tačan, samo je zaboravio najvažnije.'},
+'15-1':{1:'Da, ljude stvarno uče uz „Stayin\' Alive". Ako ti pesma ostane u glavi do večeri, lekcija je uspela.',
+ 4:'Pasta za zube ide na zube, puter na hleb. Na opekotinu ide voda.'},
+'15-2':{4:'Frižider konačno drži nešto važnije od magneta sa letovanja.'},
+'15-3':{1:'„Kolika rata vam odgovara?" je najljubaznije pitanje koje može da te košta 70.000 dinara.',
+ 4:'„Ponuda važi još samo sat vremena." Isto je rekla i juče.'},
+'15-4':{3:'Možeš konačno da baciš onu gomilu kutija sa terase. Račune ne diraj.',
+ 4:'Prava banka ne šapuće i ne traži kod. Prava banka te drži na liniji uz muziku.'},
+'15-5':{4:'Fascikla „RAZNO" se ne računa. Svi znamo šta je u njoj: sve.'},
 '5-1':{3:'Ljudi nisu videli gorilu nasred snimka. Zato se nemoj čuditi kad neko ne vidi sudove u sudoperi.',
  4:'Pouzdan model ličnosti ima pet crta. Test „koja si kifla" nema nijednu, a rezultat je uvek tačan.'},
 '5-2':{0:'Oko četiri stvari. Zato se iz prodavnice vratiš sa svime osim onoga zbog čega si pošla.',
@@ -209,7 +221,7 @@ export const SALE = {
 };
 
 // Ozbiljni delovi: ovde nema ni šale ni dosetke. '*' = cela lekcija.
-export const TIHO = {'13-1':'*','13-2':'*','13-4':'*','7-2':'*','13-5':[1,2,3,4],'6-5':[1],'9-5':[1,4],'5-1':[2],'5-3':[2],'3-2':[2],'14-3':[1],'9-3':[3],'12-3':[3],'8-2':[4],'13-3':[0,1,2],'7-5':[2,3]};
+export const TIHO = {'13-1':'*','13-2':'*','13-4':'*','7-2':'*','15-1':[0,2,3],'15-2':[0,1,2,3],'15-5':[0,1,2,3],'13-5':[1,2,3,4],'6-5':[1],'9-5':[1,4],'5-1':[2],'5-3':[2],'3-2':[2],'14-3':[1],'9-3':[3],'12-3':[3],'8-2':[4],'13-3':[0,1,2],'7-5':[2,3]};
 
 // Kratke dosetke: pojave se ponekad (oko trećine provera bez šale), da ne postanu tapet.
 export const TACNO = ['Eto je. Ko kaže da se ne sluša.','Glatko. Kao da si ti pisala lekciju.','Tačno, i to bez „pola-pola". Poštovanje.','Sova klima glavom.','Ovo pamti za sledeći kviz u kafani.',
