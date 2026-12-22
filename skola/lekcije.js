@@ -2235,7 +2235,7 @@ pr:{p:'Koja je promena iz tridesetih godina 19. veka najviše obeležila srpsko 
 
 Nasleđuje ga rođak MILAN, dečak od trinaest godina. Posle dva rata sa Osmanlijama, BERLINSKI KONGRES 1878. priznaje NEZAVISNOST i daje Niš, Pirot, Vranje i Toplicu.
 
-I tu istorija ima dve strane. Iz tih krajeva je u ratu i posle njega proterano ili izbeglo 30.000 do 70.000 muslimana, većinom Albanaca, mnogi na Kosovo. Tamo su onda na udaru bili Srbi, pa su i oni bežali. Za jedne je to oslobođenje, za druge izgon — i oba sećanja su živa.
+Oko jednog dela te priče istoričari se i danas spore. U ratu i posle njega iz novih krajeva odlaze muslimani, većinom Albanci, mnogi na Kosovo: deo beži pred vojskom, deo je proteran. U tim godinama i decenijama posle njih, zbog napada i nesigurnosti, sa Kosova odlaze i Srbi. Koliko ih je bilo, i jednih i drugih, ne slažu se: procene idu od desetina do stotina hiljada, zavisno od toga ko broji. Sigurnije je reći ovo: krivicu nose vlasti i naoružani ljudi koji su to činili, a ne ceo jedan narod.
 
 Milanov sin ALEKSANDAR ženi se DRAGOM MAŠIN, udovicom starijom od sebe. Menja ustave kako mu treba. U noći 11. juna 1903. oficiri upadaju u dvor i ubijaju oboje. To je MAJSKI PREVRAT (po starom kalendaru maj). Obrenovića više nema. Na presto dolazi PETAR, Karađorđev unuk.`,
 pr:{p:'Šta je Srbija dobila na Berlinskom kongresu 1878?', o:['Autonomiju pod sultanom','Titulu kraljevine','Priznatu nezavisnost i nove krajeve na jugu'], t:2, z:'Autonomija je od 1830, a kraljevina od 1882. U Berlinu su priznati nezavisnost i proširenje na Niš, Pirot, Vranje i Toplicu.'}},
@@ -2257,7 +2257,7 @@ A kostur oblasti: lovci-sakupljači → njiva, gradovi, pismo → antika → sre
 Sledeće: 20. vek — dva svetska rata, Hladni rat i naša zemlja od 1918. do danas.`,
 pr:{p:'Koliko je ljudi u Srbiji 1900. umelo da čita i piše?', o:['Otprilike svaki šesti','Otprilike polovina','Skoro svi, škola je bila obavezna'], t:0, z:'Oko 17 odsto, a kod žena oko 6. Osnovna škola je već bila obavezna, ali škole i navike stižu sporije od zakona.'}}
 ],
-kljucno:['Prvi ustanak 1804–1813: seča knezova, Orašac na Sretenje, Karađorđe, slom kad Rusija ode.','Drugi ustanak 1815: Miloš pregovara; 1817. ubistvo Karađorđa; autonomija 1830. i 1833.','Sretenjski ustav 1835. traje nekoliko nedelja, ali feudalizam je ukinut: seljak na svojoj zemlji. Vukov pravopis zvaničan 1868.','Ključevi gradova 1867, nezavisnost 1878 (i proterivanje muslimana sa juga), kraljevina 1882.','Dve dinastije se smenjuju prevratima do 1903, kad Obrenovići nestaju, a dolazi Petar Karađorđević.'],
+kljucno:['Prvi ustanak 1804–1813: seča knezova, Orašac na Sretenje, Karađorđe, slom kad Rusija ode.','Drugi ustanak 1815: Miloš pregovara; 1817. ubistvo Karađorđa; autonomija 1830. i 1833.','Sretenjski ustav 1835. traje nekoliko nedelja, ali feudalizam je ukinut: seljak na svojoj zemlji. Vukov pravopis zvaničan 1868.','Ključevi gradova 1867, nezavisnost 1878 (uz seobe i progone o čijim razmerama se istoričari spore), kraljevina 1882.','Dve dinastije se smenjuju prevratima do 1903, kad Obrenovići nestaju, a dolazi Petar Karađorđević.'],
 kartice:[
 {p:'Šta je bila seča knezova i šta je izazvala?', o:'Dahije su početkom 1804. pobile desetine narodnih starešina; to je pokrenulo Prvi srpski ustanak.'},
 {p:'Ko je naredio ubistvo Karađorđa 1817. i ko ga je izdao?', o:'Miloš Obrenović; izdao ga je kum Vujica Vulićević, u Radovanjskom lugu.'},
