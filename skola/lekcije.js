@@ -1,6 +1,7 @@
 // Škola — sadržaj (kurikulum v2, 09.10.2026). Lekcije se pišu jednom, ovde.
 // Oblast '13' (20. vek, dodata 09.10.) stoji posle oblasti 6; id 13 da se ne pomere id-jevi i napredak.
 // Oblast '14' (Geografija sveta, dodata 09.10.) stoji pre oblasti 9, iz istog razloga.
+// Oblast '15' (Život u praksi, dodata 22.12.2026) stoji posle oblasti 4. Zakoni i brojevi u njoj: stanje decembar 2026, izvori u KURIKULUM.md.
 // Napredak, odgovori i kartice su u bazi (skola/...), ne ovde.
 //
 // Lekcija: kuka (pogodi pre čitanja) → delovi (svaki sa proverom odmah) →
@@ -1201,7 +1202,7 @@ Traje 10 do 15 godina, i velika većina kandidata padne usput.
 
 GENERIČKI LEK ima istu aktivnu supstancu kao originalni i mora da dokaže da se u telu ponaša isto — samo je jeftiniji jer je patent istekao.
 
-Kraj oblasti „Telo i zdravlje". Kostur: telo kao sistem u ravnoteži → hrana i energija → odbrana od mikroba → mozak i san → i kako znamo šta zaista leči. Sledeće: ono što taj mozak proizvodi — um.`,
+Kraj oblasti „Telo i zdravlje". Kostur: telo kao sistem u ravnoteži → hrana i energija → odbrana od mikroba → mozak i san → i kako znamo šta zaista leči. Sledeće: isto to telo, ali kad zagusti — život u praksi. Pa tek onda um.`,
 pr:{p:'Šta je generički lek?', o:['Slabija kopija originalnog leka','Lek sa istom aktivnom supstancom kao originalni, samo jeftiniji','Lek bez dozvole'], t:1, z:'Ista supstanca i dokazano isto ponašanje u telu; jeftiniji je jer je patent istekao.'}}
 ],
 kljucno:['Priča „meni je pomoglo" nije dokaz: bolesti prolaze same, povratak ka sredini, placebo.','Placebo menja doživljaj (bol, mučnina), ne leči uzrok; nocebo — očekivanje štete izaziva simptome.','Randomizovana dvostruko slepa studija je zlatni standard (Lind i skorbut, 1747).','Kod naslova pitaj: korelacija ili uzrok, relativni ili apsolutni rizik, jedna ili mnogo studija.','Lek ide kroz faze 1–4 za 10–15 godina; generički lek ima istu supstancu.'],
@@ -1213,6 +1214,413 @@ kartice:[
 {p:'Koliko traje razvoj novog leka?', o:'Oko 10–15 godina, kroz faze; većina kandidata padne.'}
 ],
 razgovor:['Seti se jednog naslova ili saveta o zdravlju koji si čuo. Kako bi ga sada proverio?','Zašto ljudi više veruju priči komšije nego studiji na hiljadu ljudi? Da li i ti?']}
+]},
+{id:'15', naziv:'Život u praksi', ikona:'🧰', era:'kad zatreba', lekcije:[
+
+{id:'15-1', naslov:'Prva pomoć — šta radiš dok hitna ne stigne',
+kuka:{p:'Neko se srušio, ne reaguje i ne diše normalno. Šta je najgore što možeš da uradiš?', o:['Da pritiskaš grudi iako nisi lekar','Da ne uradiš ništa, iz straha da ne pogrešiš','Da pozoveš 194 pre nego što proveriš disanje'], t:1},
+delovi:[
+{n:'Prva tri koraka', t:`Prva pomoć nije medicina. To je nekoliko prostih stvari koje kupuju vreme dok ne stignu ljudi koji znaju više.
+
+1. BEZBEDNOST. Pogledaj oko sebe: struja, saobraćaj, vatra, gas. Ako i ti nastradaš, hitna ima dvoje.
+2. ODGOVOR. Prodrmaj rame i glasno pitaj: „Da li me čuješ?"
+3. POZIV. Ne reaguje? Odmah zovi 194 i uključi SPIKERFON, da ti ruke budu slobodne. Disanje proveri dok čekaš da se jave.
+
+Dispečeru reci: GDE (tačna adresa, sprat, interfon), ŠTA se desilo, KOLIKO ljudi i u kakvom su stanju. Ne prekidaj vezu dok ti dispečer ne kaže — vodi te korak po korak.
+
+Brojevi: 194 hitna, 193 vatrogasci, 192 policija. Broj 112 važi širom Evropske unije, a kod nas se još uvodi, pa u Srbiji pamti 194.`,
+pr:{p:'Osoba leži i ne reaguje na glas i dodir. Šta je prvo?', o:['Zoveš 194 na spikerfon, pa proveravaš disanje','Sipaš joj vodu na lice i čekaš','Prvo tražiš nekog ko zna prvu pomoć'], t:0, z:'Po smernicama iz 2025. poziv ide odmah, čim osoba ne reaguje. Disanje proveravaš dok čekaš vezu, a dispečer pomaže.'}},
+{n:'Srce je stalo — masaža srca', t:`Ne reaguje i NE DIŠE NORMALNO — računaj da je srce stalo. Pazi: retki, hropavi uzdasi NISU disanje. Ljude to najčešće prevari.
+
+MASAŽA SRCA:
+• Osoba leži na leđima, na tvrdom. Klekni pored.
+• Koren dlana na SREDINU GRUDI, druga ruka preko, laktovi pravi.
+• Pritiskaj 5 do 6 cm duboko, 100 do 120 puta u minuti — otprilike dva puta u sekundi, u ritmu pesme „Stayin' Alive".
+• Posle svakog pritiska pusti grudi da se vrate.
+• Ne staj dok ne stigne pomoć ili osoba ne počne normalno da diše. Ako vas ima više, menjajte se na oko dva minuta.
+
+Ako nemaš obuku, radi SAMO PRITISKE. Sa obukom: 30 pritisaka, pa 2 udaha. Kod dece i utopljenika udasi su važniji — slušaj dispečera.
+
+DEFIBRILATOR (AED) je kutija u nekim tržnim centrima, na aerodromima i u ustanovama. Sme svako da ga koristi: otvoriš, a on govori šta da radiš. Bez potrebe neće dati udar.
+
+Masaža i defibrilator povećavaju šansu za preživljavanje dva do četiri puta. Rebro može da pukne. Rebro zaraste.`,
+pr:{p:'Osoba ne reaguje, a na svakih desetak sekundi hropavo uzdahne. Šta to znači?', o:['Diše, samo sporo — okrećeš je na bok i čekaš','To nije normalno disanje — počinješ masažu srca','Spava dubokim snom'], t:1, z:'Retki, hropavi uzdasi su znak da je srce stalo, a ne da osoba diše. Masaža počinje odmah.'}},
+{n:'Gušenje i bočni položaj', t:`GUŠENJE. Neko jede i odjednom ne može da govori ni da kašlje, hvata se za vrat.
+
+1. Ako KAŠLJE — pusti ga da kašlje. Kašalj je jači od svega što ti možeš.
+2. Ako ne može: nagni ga napred i udari do 5 PUTA među lopatice, korenom dlana.
+3. Ne pomaže? Stani iza, pesnica iznad pupka, i do 5 PUTA naglo povuci ka sebi i nagore (Hajmlihov zahvat).
+4. Ne pomaže ni to? Zovi 194 i smenjuj 5 i 5. Ako izgubi svest — masaža srca.
+
+Posle pritisaka na stomak čovek treba da ode na pregled, i kad mu je dobro. Kod beba do godinu dana se NE pritiska stomak, nego grudi — dispečer te vodi.
+
+BEZ SVESTI, ALI DIŠE NORMALNO. Okreni osobu na BOK, glavu blago zabaci, usta nadole. Tako jezik i povraćeni sadržaj ne zatvaraju grlo. Zovi 194 i stalno gledaj da li i dalje diše. Posle teške povrede (pad, saobraćajna) ne pomeraj je bez potrebe.`,
+pr:{p:'Čovek se zagrcnuo za stolom, crven je, ali jako kašlje. Šta radiš?', o:['Odmah ga hvataš otpozadi i stiskaš stomak','Daješ mu vodu da progura zalogaj','Bodriš ga da kašlje i ostaješ uz njega'], t:2, z:'Dok kašlje, vazduh prolazi, a kašalj je najjači alat. Udarci i stisak idu tek kad kašalj prestane da pomaže.'}},
+{n:'Krvarenje', t:`Jako krvarenje može da ubije za nekoliko minuta, brže nego što hitna stigne. Zato je ovde najvažnije pravilo najprostije: PRITISNI.
+
+1. Zovi 194.
+2. Čistom gazom, peškirom ili majicom PRITISNI PRAVO NA RANU, jako i bez popuštanja. Ne diži svaki čas da vidiš da li je stalo.
+3. Ako natopi, dodaj još preko i pritiskaj jače.
+4. Kad se smiri, čvrsto previj.
+
+PODVEZA (Esmarh) je samo za krvarenje iz ruke ili noge koje preti životu i koje pritisak ne zaustavlja: 5–7 cm iznad rane, ne preko zgloba, steže se dok krv ne stane. Zapiši VREME. Ne popuštaj je — to radi lekar.
+
+PREDMET U RANI (nož, staklo) — NE VADI. On zatvara rupu. Pritiskaj oko njega.
+
+KRV IZ NOSA: glava NAPRED, ne nazad. Stisni meki deo nosa 10 do 15 minuta bez provere, diši na usta. Ako ne stane ni tada, ili je posle udarca u glavu — lekar.`,
+pr:{p:'Neko se duboko posekao i u ruci mu je ostalo veliko parče stakla. Šta sa staklom?', o:['Izvučeš ga da očistiš ranu','Ostaviš ga i pritiskaš oko njega','Gurneš ga dublje da zatvori krv'], t:1, z:'Predmet u rani često sam zatvara krvni sud. Kad ga izvadiš, krvarenje može naglo da krene — to je posao za bolnicu.'}},
+{n:'Opekotine, i mala torba', t:`OPEKOTINA. Koža se „kuva" i kad skloniš izvor toplote, zato je hlađenje najvažnije:
+
+1. Pod MLAKU DO HLADNU TEKUĆU VODU, 20 MINUTA. Zaista dvadeset — to je duže nego što zvuči.
+2. Skini prsten, sat i odeću pre nego što otekne. Ono što se zalepilo za kožu ne čupaj.
+3. Pokrij labavo čistom prozirnom folijom.
+
+NE IDE: led, puter, ulje, pasta za zube, jogurt. Led dodatno ošteti kožu, a mast zadrži toplotu. Plikove ne buši.
+
+Lekaru ako je veća od dlana povređenog, na licu, šakama, stopalima ili preponama, ako je bela ili ugljenisana, ako je od struje ili hemikalije, i kad je u pitanju dete.
+
+KUĆNA KUTIJA: gaza i zavoji, flasteri, rukavice, makaze, folija, toplomer, lek protiv bolova, spisak lekova i alergija ukućana.
+
+Kostur lekcije: bezbednost → odgovor → 194; ne diše — masaža; guši se — 5 i 5; krvari — pritisni; opeklo se — voda 20 minuta. A pravi kurs prve pomoći traje dan-dva i vredi više od ove lekcije, jer ruke pamte bolje od glave.
+
+Sledeće: kako da prepoznaš da je hitno kad niko nije pao.`,
+pr:{p:'Prelila ti se vrela kafa preko ruke. Šta je najbolje?', o:['Led iz zamrzivača','Pasta za zube ili puter','Tekuća mlaka do hladna voda, 20 minuta'], t:2, z:'Voda odvodi toplotu iz kože bez dodatne štete. Led i masnoća prave novu povredu ili zadržavaju toplotu.'}}
+],
+kljucno:['Bezbednost → da li reaguje → 194 na spikerfon; disanje proveravaš dok čekaš vezu.','Ne diše normalno (i hropavi uzdasi!): sredina grudi, 5–6 cm, 100–120 u minuti, bez prekida.','Gušenje: dok kašlje pusti ga; inače 5 udaraca među lopatice, pa 5 pritisaka na stomak.','Krvarenje: jako i stalno pritiskaj; predmet iz rane ne vadi.','Opekotina: tekuća mlaka do hladna voda 20 minuta; bez leda, putera i paste.'],
+kartice:[
+{p:'Koji je broj hitne pomoći u Srbiji i šta prvo kažeš?', o:'194. Tačna adresa, šta se desilo, koliko ljudi i u kakvom su stanju. Spikerfon.'},
+{p:'Koliko duboko i kojim ritmom ide masaža srca?', o:'5–6 cm, 100–120 pritisaka u minuti, na sredini grudi.'},
+{p:'Neko se guši i ne može da kašlje. Šta radiš?', o:'Do 5 udaraca među lopatice, pa do 5 pritisaka na stomak, i smenjuješ. Ne prolazi: 194.'},
+{p:'Šta radiš sa predmetom koji je ostao u rani?', o:'Ne vadiš ga. Pritiskaš oko njega i zoveš 194.'},
+{p:'Kako se hladi opekotina?', o:'Tekućom mlakom do hladnom vodom, 20 minuta. Bez leda, putera i paste za zube.'}
+],
+razgovor:['Zamisli da se neko sruši pred tobom na ulici. Prođi u glavi šta radiš, redom, prva dva minuta.','Šta ljude najviše koči da pomognu — neznanje, strah ili to što čekaju nekog drugog? A tebe?']},
+
+{id:'15-2', naslov:'Kad je hitno — moždani udar, infarkt i drugi znaci',
+kuka:{p:'Nekome za stolom se odjednom iskrivi jedna strana lica i govor postane nerazgovetan. Posle deset minuta sve prođe. Šta sad?', o:['Dobro je, prošlo je — javiti se lekaru kad stigne','Zvati 194 odmah, iako je prošlo','Dati mu aspirin i pustiti ga da odspava'], t:1},
+delovi:[
+{n:'Moždani udar — lice, ruka, govor, vreme', t:`MOŽDANI UDAR znači da deo mozga ostaje bez krvi: ugrušak je zapušio sud (češće) ili je sud pukao. Ne mora da boli, i baš zato ljudi čekaju.
+
+Test od deset sekundi:
+• LICE — neka se nasmeje. Visi li jedna strana?
+• RUKE — neka podigne obe. Pada li jedna?
+• GOVOR — neka ponovi prostu rečenicu. Plete li mu se jezik?
+• VREME — ako je JEDAN odgovor „da", zovi 194 odmah.
+
+Ima i drugih naglih znakova: gubitak vida, jaka vrtoglavica i nesigurnost u hodu, iznenadna najjača glavobolja u životu.
+
+Zašto trka: lek koji rastvara ugrušak uglavnom se daje u prvih 4,5 SATA, i svaki minut ranije čuva mozak. Zato zapamti KADA JE OSOBA POSLEDNJI PUT BILA DOBRO — to je prvo što će te lekar pitati.
+
+Prošlo je samo? I dalje 194. Prolazni napad je često najava pravog.
+
+Ne daji hranu, piće ni aspirin: gutanje može biti oslabljeno, a ako je krvarenje, aspirin ga pogoršava.`,
+pr:{p:'Koji podatak je lekarima najvažniji kod sumnje na moždani udar?', o:['Kada je osoba poslednji put bila dobro','Šta je tog dana jela','Koliko dugo je na poslu'], t:0, z:'Od tog trenutka se računa vreme za lek koji rastvara ugrušak — uglavnom prvih 4,5 sata.'}},
+{n:'Infarkt — ne izgleda uvek kao na filmu', t:`INFARKT: začepila se arterija koja hrani srce i deo mišića umire. Na filmu se čovek uhvati za grudi i padne. U životu često počne sporo.
+
+Znaci:
+• PRITISAK, stezanje ili pečenje na sredini grudi, duže od nekoliko minuta, ili ode pa se vrati;
+• bol koji se širi u ruku, vilicu, vrat, leđa ili gornji stomak;
+• hladan znoj, mučnina, kratak dah, slabost, osećaj da nešto strašno nije u redu.
+
+ŽENE najčešće isto osete grudi, ali češće uz to imaju kratak dah, mučninu, umor i bol u leđima ili vilici — pa se lakše pripiše živcima ili stomaku. I starijima i dijabetičarima bol može da bude slab.
+
+Šta radiš:
+1. Zovi 194. Ne sedaj za volan i ne čekaj jutro.
+2. Osoba neka sedi, naslonjena, bez napora. Olabavi odeću.
+3. Dispečer može da kaže da sažvaće aspirin — ne ako je alergična ili joj je lekar to zabranio.
+4. Ako izgubi svest i ne diše normalno: masaža srca.
+
+Infarkt i zastoj srca nisu isto. Infarkt je zapušena cev; zastoj je kad srce prestane da pumpa. Prvo može da dovede do drugog.`,
+pr:{p:'Ženi od 60 godina je već pola sata muka, hladno se znoji i boli je vilica i leđa. Šta je pametno?', o:['Sačekati do jutra, verovatno je stomak','Zvati 194 — ovako može da izgleda infarkt','Prošetati da prođe'], t:1, z:'Infarkt ne mora da bude oštar bol u grudima. Kod žena su mučnina, znoj, kratak dah i bol u vilici ili leđima česti pratioci.'}},
+{n:'Alergija, šećer, napad', t:`TEŠKA ALERGIJA (anafilaksa) — minuti posle uboda, hrane ili leka: osip, OTOK usana i jezika, promukao glas, šištanje, vrtoglavica. Ako ima teškoće sa disanjem ili klonulost: 194. Ako osoba ima svoj AUTOINJEKTOR sa adrenalinom, odmah ga upotrebi, u spoljnu stranu butine. Tableta protiv alergije je prespora da spase.
+
+PAO ŠEĆER kod dijabetičara — bledilo, znoj, drhtanje, zbunjenost, svađalaštvo; lako se pomeša sa pijanstvom. Ako je pri svesti i guta: 15–20 g šećera — sok (ne dijetalni), bombone, tablete glukoze. Ponovi posle 15 minuta ako nije bolje. Ako je BEZ SVESTI: ništa u usta, na bok, 194.
+
+EPILEPTIČNI NAPAD — skloni predmete, stavi nešto meko pod glavu, meri vreme. NE DRŽI ga i NE GURAJ NIŠTA U USTA; jezik ne može da se proguta. Kad grčevi stanu, na bok. 194 ako traje duže od 5 minuta, ako se ponovi, ako je prvi put ili ako se povredio.`,
+pr:{p:'Neko ima epileptični napad. Šta je tačno?', o:['Gurnuti kašiku među zube da ne proguta jezik','Čvrsto ga držati da se ne trese','Skloniti predmete, zaštititi glavu i meriti vreme'], t:2, z:'Jezik ne može da se proguta, a kašika lomi zube. Napad obično prođe sam; duže od 5 minuta je za 194.'}},
+{n:'Hitna, dežurni ili sutra lekar', t:`Kad nisi siguran koliko je ozbiljno — razmišljaj u tri kante.
+
+194, ODMAH:
+• ne diše normalno, ne reaguje, teško diše;
+• znaci moždanog udara ili infarkta;
+• krvarenje koje ne staje; teška alergija; teška povreda;
+• visoka temperatura uz ukočen vrat, zbunjenost ili osip koji ne bledi na pritisak;
+• napad duži od 5 minuta; misli o samoubistvu uz neposrednu opasnost.
+
+DANAS, dežurna služba ili urgentni:
+• jak bol u stomaku koji ne popušta;
+• povreda glave pa povraćanje, pospanost ili zbunjenost;
+• jedna noga naglo otekla i bolna.
+
+OVIH DANA, izabrani lekar: ono što traje, vraća se ili se polako menja — mršavljenje bez razloga, krv u stolici, mladež koji se menja, kašalj duži od tri nedelje.
+
+Pravilo za sumnju: NAGLO, NAJJAČE IKAD ili POGORŠAVA SE — ne čekaj. Dispečeru nije problem poziv „za svaki slučaj". Problem je poziv dva sata kasnije.`,
+pr:{p:'Koja reč najviše ukazuje da ne treba čekati?', o:['Naglo','Ponekad','Odavno'], t:0, z:'Ono što počne naglo, najjače je ikad ili se brzo pogoršava ne trpi čekanje. Ono što traje dugo i blago ide izabranom lekaru.'}},
+{n:'Spremi se dok je mirno', t:`U panici se ne pamti. Zato pripremi sad, za deset minuta:
+
+• U TELEFON upiši medicinske podatke i kontakt za hitne slučajeve. I Android i iPhone to mogu da pokažu sa zaključanog ekrana.
+• PAPIR NA FRIŽIDERU: ko u kući pije koje lekove i u kojoj dozi, na šta je alergičan, od čega boluje. Kad hitna pita, čitaš, ne sećaš se.
+• Adresa, sprat, interfon — i ko silazi da ih dočeka.
+• Znaš li gde je najbliži urgentni i gde je najbliži defibrilator?
+
+A najveći deo posla se radi godinama ranije. Moždani udar i infarkt imaju iste neprijatelje: visok PRITISAK, pušenje, šećer, masnoće, nekretanje. Pritisak ne boli — zato se meri. Visok je ako je u ordinaciji više puta 140/90 ili više.
+
+Kostur lekcije: lice–ruka–govor–vreme; pritisak u grudima duže od nekoliko minuta; ništa u usta onome ko nije pri svesti; naglo znači odmah; pripremi papir dok je mirno.
+
+Ova lekcija ti ne daje dijagnozu. Daje ti dozvolu da pozoveš na vreme.
+
+Sledeće: opasnost druge vrste — ona koju potpišeš.`,
+pr:{p:'Zašto spisak lekova treba da bude na papiru, a ne u glavi?', o:['Zato što to traži zakon','Zato što se u panici ne sećamo, a hitnoj treba odmah','Zato što lekari ne veruju ljudima'], t:1, z:'Stres suzi pažnju i pamćenje. Papir na vidnom mestu radi i kad ti ne možeš, i kad te nema kod kuće.'}}
+],
+kljucno:['Moždani udar: lice, ruka, govor — jedan znak je dovoljan za 194, i kad prođe sam.','Lek protiv ugruška uglavnom u prvih 4,5 sata; zapamti kad je osoba poslednji put bila dobro.','Infarkt: pritisak u grudima duže od nekoliko minuta; kod žena češće i mučnina, kratak dah, vilica, leđa.','Bez svesti — ništa u usta. Epileptični napad: ne drži, štiti glavu, meri vreme.','Naglo, najjače ikad ili sve gore — ne čekaj; spisak lekova drži na vidnom mestu.'],
+kartice:[
+{p:'Kako za deset sekundi proveriš moždani udar?', o:'Osmeh (lice), obe ruke gore, prosta rečenica. Jedan znak: 194.'},
+{p:'Koliko otprilike ima vremena za lek koji rastvara ugrušak?', o:'Uglavnom prvih 4,5 sata — zato je bitno kad je osoba poslednji put bila dobro.'},
+{p:'Koji znaci infarkta su kod žena češći uz bol u grudima?', o:'Kratak dah, mučnina, hladan znoj, umor, bol u leđima ili vilici.'},
+{p:'Dijabetičar je zbunjen i znoji se, ali guta. Šta radiš?', o:'15–20 g šećera (sok, bombone), ponoviti posle 15 minuta. Bez svesti: ništa u usta, na bok, 194.'},
+{p:'Šta se nikad ne radi kod epileptičnog napada?', o:'Ne gura se ništa u usta i ne drži se osoba silom.'}
+],
+razgovor:['Zašto ljudi sa bolom u grudima ili utrnulom rukom čekaju jutro? Šta bi tebe ubedilo da pozoveš odmah?','Sastavi u glavi papir za svoj frižider: ko, koji lekovi, koje alergije, koga zvati. Šta od toga ne znaš?']},
+
+{id:'15-3', naslov:'Kredit i dug — šta gledaš pre potpisa',
+kuka:{p:'Dve banke nude isti iznos na isti rok. Koji broj ti prvi kaže gde je kredit jeftiniji?', o:['Nominalna kamatna stopa (NKS)','Efektivna kamatna stopa (EKS)','Visina prve rate'], t:1},
+delovi:[
+{n:'NKS, EKS i ukupno za vraćanje', t:`Kredit je iznajmljen novac. Kamata je kirija.
+
+• NKS (nominalna kamatna stopa) — sama kirija. To je broj koji piše krupno.
+• EKS (efektivna kamatna stopa) — kirija plus obavezni troškovi: obrada, osiguranje koje moraš da uzmeš i ostalo. Zakon traži da je svi računaju NA ISTI NAČIN, baš da bi mogla da se poredi.
+
+Pravilo: poredi EKS sa EKS, za ISTI iznos, ISTI rok i ISTU valutu.
+
+A onda traži još jedan broj, najprostiji od svih: KOLIKO UKUPNO VRAĆAM. U dinarima, ne u procentima.
+
+„Kredit bez kamate" može da ima obradu i osiguranje. Tada je NKS 0%, a EKS nije. Zato oglas čitaš sitnim slovima unapred.`,
+pr:{p:'Piše „kamata 0%", ali postoji obavezna naknada za obradu. Šta važi?', o:['Kredit je besplatan jer je kamata nula','NKS je nula, ali EKS nije — kredit ima cenu','To je zabranjeno i ne postoji'], t:1, z:'EKS uračunava i obavezne troškove. Kad je kamata nula, a naknada postoji, cena se samo preselila u drugi red.'}},
+{n:'Duži rok — manja rata, veća cena', t:`Primer: 500.000 dinara, kamata 12% godišnje, jednake rate.
+
+• Na 3 GODINE: rata oko 16.600, ukupno oko 598.000. Kamata oko 98.000.
+• Na 5 GODINA: rata oko 11.100, ukupno oko 667.000. Kamata oko 167.000.
+
+Rata je manja za oko 5.500 dinara, a kredit skuplji za skoro 70.000. Zato prodavac pita „kolika rata vam odgovara", a ne „koliko biste ukupno platili".
+
+FIKSNA kamata se ne menja — znaš na čemu si. PROMENLJIVA prati tržište (kod evra EURIBOR, kod dinara BELIBOR): počne niže, pa može da poraste baš kad ti ne odgovara.
+
+VALUTA: uzmi kredit u onoj u kojoj primaš platu. Ko je pre 2008. uzeo švajcarski franak zbog niske kamate, plaćao je kurs godinama.
+
+Pre potpisa probaj BUDŽET NA SUVO: tri meseca odvajaj iznos buduće rate. Ako škripi sad, škripaće i posle — samo bez izlaza.`,
+pr:{p:'Šta se dešava kad isti kredit razvučeš na duži rok?', o:['Rata je manja, a ukupno plaćaš više','I rata i ukupna cena su manje','Ništa, samo se duže plaća'], t:0, z:'Duže držiš tuđ novac, pa duže plaćaš kiriju. Manja rata je udobnost koja se naplati u zbiru.'}},
+{n:'Minus, kartica i brzi zajmovi', t:`Najskuplji dug je obično onaj koji se najlakše dobije.
+
+• DOZVOLJENI MINUS — zgodan za par dana. Opasan kad postane stanje: plata ga pokrije, pa se do petnaestog opet uđe. Recimo, 50.000 stalnog minusa uz 30% godišnje je oko 15.000 dinara godišnje, a dug je i dalje 50.000.
+• KREDITNA KARTICA — bez kamate samo ako sve vratiš u roku. MINIMALNA UPLATA drži dug živim, jer uglavnom pokriva kamatu.
+• BRZI ZAJAM „bez papira" — što je brže i sa manje pitanja, to češće krije veliku cenu.
+• ODLOŽENO PLAĆANJE — svaka rata je mala, a pet malih je jedna velika.
+
+IZLAZ IZ DUGA: popiši sve dugove sa kamatama. Svuda plaćaj minimum, a sav višak na dug sa NAJVEĆOM kamatom — to je najjeftinije. Neki prvo gase najmanji dug, zbog osećaja da ide; malo skuplje, ali lakše izdrže.
+
+Ako ne možeš da platiš, javi se banci PRE kašnjenja. Zakon od nje traži da ponudi razumne olakšice — duži rok, odlaganje, promenu uslova. Ćutanje je najskuplji plan otplate.`,
+pr:{p:'Imaš više dugova i malo viška novca. Kojim redom je najjeftinije?', o:['Prvo onaj sa najvećom kamatom','Prvo najnoviji','Svima podjednako'], t:0, z:'Svaki dinar tu uštedi najviše buduće kamate. Gašenje najmanjeg duga prvo ima smisla kao podstrek, ali košta malo više.'}},
+{n:'Prava koja već imaš — i reč „žirant"', t:`Od jula 2025. važi nov zakon o zaštiti korisnika finansijskih usluga. Vredi znati:
+
+• PONUDA NA PAPIRU pre potpisa, i vreme da je pročitaš — odnesi je kući.
+• ODUSTANAK u roku od 14 DANA od potpisa, bez objašnjenja, pismeno. Vraćaš glavnicu i kamatu za dane korišćenja. Kod kredita sa hipotekom samo ako novac još nije iskorišćen.
+• PREVREMENA OTPLATA u svakom trenutku. Naknada banke je ograničena: najviše 1% vraćenog iznosa (0,5% ako je do kraja ostalo manje od godinu dana), i to tek kad prevremeno vratiš više od 1.200.000 dinara za 12 meseci.
+
+ŽIRANT (jemac). Ako u ugovoru piše JEMAC PLATAC — a kod banke obično piše — banka može tražiti novac OD TEBE isto kao od dužnika, i ne mora prvo da juri njega. Nisi svedok ni garancija časti. Dužnik si, samo bez para koje su podignute.
+
+Zato je pitanje pre potpisa samo jedno: da li mogu i hoću SAM da otplatim ceo ovaj kredit? Ako ne — „ne mogu" je potpuna rečenica.`,
+pr:{p:'Potpisao si se kao „jemac platac". Dužnik kasni. Šta banka može?', o:['Da traži ceo dug od tebe, bez čekanja da prvo tuži dužnika','Samo da te pita gde je dužnik','Da ti uzme najviše polovinu duga'], t:0, z:'Jemac platac odgovara kao glavni dužnik za celu obavezu. Poverilac bira od koga će tražiti.'}},
+{n:'Rezerva i spisak za potpis', t:`Najbolji kredit je onaj koji nisi morao da uzmeš. Zato REZERVA ide pre ulaganja: prvo jedna plata, pa troškovi za tri meseca, pa šest. Drži je odvojeno od računa sa kog trošiš, na mestu gde može brzo da se podigne.
+
+Trik koji radi: odvajanje na dan plate, automatski. Ono što ne vidiš, ne potrošiš.
+
+SPISAK PRE POTPISA:
+1. Koliki je EKS i koliko UKUPNO vraćam?
+2. Fiksna ili promenljiva? U kojoj valuti?
+3. Šta je obavezno uz kredit — osiguranje, račun, kartica?
+4. Šta se desi ako kasnim? A ako vratim ranije?
+5. Šta je obezbeđenje — menica, žirant, hipoteka?
+6. Da li bih ovo potpisao i sutra ujutru?
+
+Šesto pitanje najviše vredi. Ponuda koja ističe za sat vremena računa na to da ga ne postaviš.
+
+Kostur lekcije: EKS i ukupno → rok i kamata → skupi mali dugovi → prava i žirant → rezerva.
+
+Sledeće: ostali papiri koje potpisuješ — posao i kupovina.`,
+pr:{p:'Gde je najbolje da stoji novac za crne dane?', o:['Na istom računu sa kog plaćaš sve','Odvojeno, ali tako da može brzo da se podigne','U nečemu što ne može da se proda godinama'], t:1, z:'Mora da bude dostupan kad zatreba, ali dovoljno daleko da ne ode na sniženju.'}}
+],
+kljucno:['Poredi EKS, ne NKS, i uvek pitaj koliko ukupno vraćaš.','Duži rok: manja rata, veća ukupna cena; pozajmljuj u valuti u kojoj zarađuješ.','Minus, minimalna uplata i brzi zajmovi su najskuplji; prvo gasi najveću kamatu, a banci se javi pre kašnjenja.','14 dana za odustanak od kredita i pravo na prevremenu otplatu uz ograničenu naknadu.','Jemac platac duguje isto kao dužnik — potpiši samo ono što možeš i hoćeš da otplatiš.'],
+kartice:[
+{p:'Koja je razlika između NKS i EKS?', o:'NKS je samo kamata; EKS uključuje i obavezne troškove, pa se po njoj porede ponude.'},
+{p:'Šta duži rok otplate radi sa ratom i ukupnom cenom?', o:'Rata je manja, a ukupno se vraća više.'},
+{p:'Koliko dana imaš da odustaneš od ugovora o kreditu?', o:'14 dana od zaključenja, bez razloga, pismeno. Kod hipoteke samo ako kredit nije počeo da se koristi.'},
+{p:'Šta znači „jemac platac"?', o:'Banka može odmah da traži ceo dug od jemca, kao od glavnog dužnika.'},
+{p:'Koji dug je najjeftinije gasiti prvi?', o:'Onaj sa najvećom kamatom.'}
+],
+razgovor:['Da te blizak čovek zamoli da mu budeš žirant — šta bi mu odgovorio, i zašto?','Koja kupovina na rate ti je, kad pogledaš unazad, vredela, a koja nije? Po čemu se razlikuju?']},
+
+{id:'15-4', naslov:'Ugovori, posao i kupovina — tvoja prava na papiru',
+kuka:{p:'Radiš već mesec dana, a poslodavac ti nikad nije dao ugovor na potpis. Šta kaže zakon?', o:['Nemaš nikakva prava dok ne potpišeš','Smatra se da imaš radni odnos na neodređeno','Smatra se da radiš na probnom radu'], t:1},
+delovi:[
+{n:'Kako se čita ugovor', t:`Ugovor je dogovor koji pamti bolje od obe strane. Ne moraš da budeš pravnik — traži šest stvari:
+
+1. KO — tačno ime i podaci druge strane.
+2. ŠTA — šta tačno dobijam, a šta dajem.
+3. KOLIKO I KAD — cena, rokovi, način plaćanja.
+4. DOKLE — trajanje, i da li se SAMO PRODUŽAVA.
+5. KAKO SE IZLAZI — otkazni rok, penali.
+6. ŠTA AKO — kašnjenje, kvar, spor.
+
+I usmen dogovor uglavnom važi, ali ga je teško dokazati. Zato: šta god se obeća na reč, traži da se dopiše. „To vam je formalnost" i „to nikad ne naplaćujemo" su rečenice koje treba da stanu na papir.
+
+Pravila potpisa: ne potpisuj prazna polja; ne potpisuj isti dan ako te požuruju; uzmi SVOJ PRIMERAK; slikaj sve strane.
+
+Za stan, nasledstvo, veliki dug ili otkaz — sat kod advokata je jeftiniji od greške. Mnoge opštine imaju i besplatnu pravnu pomoć za one koji ispunjavaju uslove.`,
+pr:{p:'Prodavac kaže: „To piše, ali nikad ne naplaćujemo." Šta radiš?', o:['Veruješ mu, deluje pošteno','Tražiš da se ta stavka izbriše ili da obećanje uđe u ugovor','Potpišeš, pa se posle dogovaraš'], t:1, z:'U sporu važi ono što može da se dokaže. Ako zaista ne naplaćuju, nemaju razloga da to ne napišu.'}},
+{n:'Ugovor o radu', t:`Osnovno, po Zakonu o radu:
+
+• Ugovor se potpisuje PRE prvog radnog dana, a jedan primerak je tvoj. Ako ga nema, zakon smatra da radiš NA NEODREĐENO od dana kad je posao počeo.
+• U njemu moraju biti: posao, mesto, vrsta (određeno ili neodređeno), radno vreme i OSNOVNA ZARADA u dinarima.
+• PROBNI RAD najduže 6 meseci.
+• ODREĐENO VREME po pravilu najduže 24 meseca kod istog poslodavca, uz izuzetke.
+• GODIŠNJI najmanje 20 radnih dana za punu godinu. Ne možeš da ga se odrekneš, a novac umesto odmora ide samo kad radni odnos prestane.
+
+Pazi na razliku BRUTO i NETO: bruto je cela cena sa porezom i doprinosima na teret zaposlenog, neto je ono što legne. Na razgovoru uvek pitaj koje od ta dva.
+
+„Deo na račun, deo na ruke" znači manju penziju, manje bolovanje i manju otpremninu. Uštedi poslodavac, a račun stigne tebi.
+
+Staž i uplate proveri na portalu PIO fonda. Bolje danas nego pred penziju.
+
+NAPOMENA: ovo je stanje iz decembra 2026. Nov Zakon o radu se priprema, pa pre važne odluke proveri da li je nešto promenjeno.`,
+pr:{p:'Na razgovoru ti kažu „plata je 120.000". Šta prvo pitaš?', o:['Da li je to bruto ili neto','Da li ima kafe','Koliko zarađuje direktor'], t:0, z:'Razlika između bruto i neto je velika. Isti broj može da znači dve sasvim različite plate.'}},
+{n:'Otkaz — tvoj i njihov', t:`KAD TI ODLAZIŠ: otkaz ide PISMENO, najmanje 15 DANA unapred. Ugovor može tražiti više, ali najviše 30. Razlog ne moraš da navedeš.
+
+KAD TEBI DAJU: mora da postoji opravdan, zakonom predviđen razlog, i to REŠENJE NA PAPIRU sa obrazloženjem i poukom gde se žališ. „Ne dolazi sutra" nije otkaz.
+
+• Rok za tužbu je 60 DANA od prijema rešenja. To je kratko i ne čeka da se smiriš.
+• Kod VIŠKA zaposlenih ide OTPREMNINA: najmanje trećina zarade za svaku punu godinu kod tog poslodavca.
+
+NAJVAŽNIJE: „SPORAZUMNI RASKID". Zvuči uljudno, a znači da si i ti pristao. Po pravilu nema otpremnine osim one koju ispregovaraš i nema novčane naknade za nezaposlene na birou, a teško se osporava. Zakon traži da te poslodavac pre potpisa pismeno upozori na te posledice. Ako ti gurnu papir na sto: „Hvala, odneću ga da pročitam." Niko ne može da te natera da potpišeš odmah.
+
+Čuvaj ugovore, platne listiće, rešenja i poruke. Kad zatreba, u sporu pobeđuje fascikla, ne sećanje.`,
+pr:{p:'Šef ti daje „sporazumni raskid" i kaže da je hitno. Šta je pametno?', o:['Potpisati, da ne bude neprijatno','Ne potpisati na licu mesta, nego poneti i pitati nekog ko zna','Pocepati papir'], t:1, z:'Potpisom pristaješ i možeš da izgubiš otpremninu i naknadu za nezaposlene. Dan razmišljanja ne košta ništa.'}},
+{n:'Kupovina i reklamacija', t:`Nov Zakon o zaštiti potrošača primenjuje se od avgusta 2026.
+
+SAOBRAZNOST — roba mora da bude onakva kakva je obećana. Prodavac za to odgovara DVE GODINE od isporuke (kod polovne se može ugovoriti kraće, ali ne ispod jedne godine). To važi i bez garantnog lista: garancija je dodatak, ne zamena.
+
+• Kvar se pojavi u PRVIH 30 DANA: biraš — zamena, sniženje cene ili raskid i povraćaj novca.
+• Prodavac mora da odgovori na reklamaciju za 8 DANA, a da je reši za 15, odnosno 30 dana za tehniku i nameštaj.
+• „Nemate kutiju" NIJE razlog da te odbiju.
+• Uvek traži BROJ reklamacije ili potvrdu.
+
+KUPOVINA PREKO INTERNETA ili telefona: 14 DANA od prijema robe možeš da odustaneš bez razloga. Povratnu poštarinu često plaćaš ti. Ima izuzetaka, recimo roba pravljena po meri.
+
+U RADNJI to ne važi: ako ti se samo ne sviđa, zamena zavisi od dobre volje prodavnice.
+
+Račun čuvaj — slikaj ga, jer termo-papir izbledi. Kad zapne: udruženja potrošača i tržišna inspekcija.`,
+pr:{p:'Kupljene cipele iz radnje su ispravne, ali ti se kod kuće ne sviđaju. Da li radnja mora da vrati novac?', o:['Mora, u roku od 14 dana','Ne mora — 14 dana važi za kupovinu na daljinu','Mora, ako imaš kutiju'], t:1, z:'Pravo na odustanak bez razloga važi za kupovinu na daljinu. U radnji ti zakon pomaže kad roba ima manu.'}},
+{n:'Kapara, stan i prevare', t:`KAPARA potvrđuje dogovor i ima pravilo:
+• ako odustane ONAJ KO JU JE DAO — kapara može da ostane drugoj strani;
+• ako odustane ONAJ KO JU JE PRIMIO — može se tražiti DUPLO.
+AVANS je samo deo cene plaćen unapred i vraća se ako posla nema. Zato na papiru mora da piše koja je reč u pitanju.
+
+IZNAJMLJIVANJE STANA: ugovor na papiru, koliki je DEPOZIT i kad se vraća, ko plaća koje popravke, otkazni rok. Slikaj stan na dan useljenja i zapiši stanje brojila.
+
+PRE KUPOVINE STANA: list nepokretnosti iz katastra — ko je vlasnik i ima li hipoteke. Ugovor overava javni beležnik.
+
+PREVARE imaju isti kostur: ŽURI TI SE + NE GOVORI NIKOME + PLATI UNAPRED ili DAJ KOD. Banka nikad ne traži PIN, lozinku ni kod iz poruke. Za prijem uplate ne treba broj na poleđini kartice. Kad te zovu „iz banke" — spusti slušalicu i pozovi broj sa kartice.
+
+Kostur lekcije: šest pitanja za svaki ugovor → posao na papiru → otkaz i rokovi → dve godine i 14 dana → kapara i prevare.
+
+Sledeće: papiri koje niko ne voli da otvara, a svima zatrebaju.`,
+pr:{p:'Kupac tvoje polovne stvari traži sve podatke sa kartice „da ti uplati". Šta je to?', o:['Uobičajen postupak','Prevara — za uplatu je dovoljan broj računa','Bezbednije od gotovine'], t:1, z:'Za prijem novca ne treba ni datum isteka, ni broj sa poleđine, ni kod iz poruke. To služi da se novac uzme.'}}
+],
+kljucno:['Ugovor: ko, šta, koliko i kad, dokle, kako se izlazi, šta ako — i obećanja idu na papir.','Rad bez ugovora se računa kao neodređeno; najmanje 20 radnih dana odmora; pitaj bruto ili neto.','Svoj otkaz daješ pismeno 15–30 dana ranije; za tužbu imaš 60 dana; sporazumni raskid ne potpisuj na licu mesta.','Roba: prodavac odgovara dve godine; 14 dana bez razloga važi za kupovinu na daljinu.','Kapara nije avans; hitnost + tajna + kod iz poruke = prevara.'],
+kartice:[
+{p:'Šta važi ako radiš, a nisi dobio ugovor o radu?', o:'Zakon smatra da imaš radni odnos na neodređeno od dana početka rada.'},
+{p:'Koliki je rok za tužbu protiv rešenja o otkazu?', o:'60 dana od dostavljanja rešenja.'},
+{p:'Zašto je „sporazumni raskid" opasan?', o:'Potpisom pristaješ: po pravilu nema naknade na birou, otpremnina je samo ona koju ispregovaraš, i teško se osporava.'},
+{p:'Koliko dugo prodavac odgovara za neispravnu robu i kad mora da odgovori na reklamaciju?', o:'Dve godine od isporuke; odgovor na reklamaciju u roku od 8 dana.'},
+{p:'Koja je razlika između kapare i avansa?', o:'Kapara obavezuje: ko je dao pa odustane može da je izgubi, ko je primio pa odustane može da vraća duplo. Avans je deo cene i vraća se.'}
+],
+razgovor:['Koji si ugovor potpisao, a da ga nikad nisi stvarno pročitao? Šta bi danas prvo proverio?','Zašto nam je neprijatno da kažemo „poneću da pročitam"? Smisli rečenicu koja bi tebi legla.']},
+
+{id:'15-5', naslov:'Porodični papiri — nasledstvo, zaveštanje i red u fascikli',
+kuka:{p:'Dvoje žive zajedno dvadeset godina, bez venčanja. Jedno umre bez zaveštanja. Šta drugo nasleđuje po zakonu?', o:['Polovinu','Sve, ako nema dece','Ništa — vanbračni partner nije zakonski naslednik'], t:2},
+delovi:[
+{n:'Ko nasleđuje kad nema zaveštanja', t:`Kad neko umre, sve što je imao — i sve što je dugovao — zove se ZAOSTAVŠTINA. Ako nema zaveštanja, zakon deli po NASLEDNIM REDOVIMA. Bliži red isključuje dalji.
+
+• PRVI RED: deca i bračni drug, NA JEDNAKE DELOVE. Žena i dvoje dece — svakom trećina. Ako je dete umrlo ranije, njegov deo ide njegovoj deci.
+• DRUGI RED (nema dece): bračnom drugu polovina, roditeljima druga polovina. Ako nema roditelja, uskaču njihovi potomci — braća i sestre pokojnika.
+• TREĆI RED: babe i dede i njihovo potomstvo, pa dalje preci. Ako nema baš nikoga — država.
+
+Deca rođena u braku i van njega nasleđuju JEDNAKO.
+
+VANBRAČNI PARTNER nije na spisku. Može da nasledi samo ako je to ostavljeno zaveštanjem.
+
+I jedna stvar pre deobe: polovina onoga što su supružnici stekli u braku često već PRIPADA onom drugom, kao zajednička imovina. Deli se samo pokojnikov deo.`,
+pr:{p:'Čovek bez zaveštanja ostavlja ženu i dvoje dece. Kako se deli?', o:['Ženi polovina, deci po četvrtina','Svakom po trećina','Sve deci, žena samo stanuje'], t:1, z:'U prvom naslednom redu deca i bračni drug nasleđuju na jednake delove.'}},
+{n:'Zaveštanje', t:`ZAVEŠTANJE (testament) je način da ti odlučiš umesto zakona.
+
+Najprostiji oblik je SVOJERUČNO: CEO TEKST napisan tvojom rukom i potpisan. Otkucan pa potpisan ne važi kao svojeručno. Datum nije obavezan, ali ga stavi — kad ih ima više, gleda se poslednja volja.
+
+Postoji i pred dva svedoka, sudsko i kod javnog beležnika. Beležnik košta, ali smanjuje šansu da se papir ospori ili „izgubi". Svedok ne može da bude bliža rodbina ni supružnik.
+
+NUŽNI DEO: ne može baš sve da se ostavi komšiji. Deca i bračni drug imaju pravo na POLOVINU onoga što bi dobili po zakonu, ako to zatraže.
+
+Zaveštanje možeš da promeniš kad god hoćeš, dok si pri razumu. I ne prenosi ništa za života — zato se razlikuje od POKLONA, gde stvar odmah prelazi, i od UGOVORA O DOŽIVOTNOM IZDRŽAVANJU, gde imovina ide onome ko se brinuo, pošto je primalac nege umro.`,
+pr:{p:'Neko otkuca zaveštanje na računaru, odštampa ga i samo potpiše, bez svedoka. Da li je to svojeručno zaveštanje?', o:['Jeste, potpis je dovoljan','Nije — mora ceo tekst rukom','Jeste, ako ima datum'], t:1, z:'Svojeručno znači da je ceo tekst pisan rukom i potpisan. Otkucan tekst traži drugi oblik — svedoke, sud ili beležnika.'}},
+{n:'Ostavina i dugovi', t:`OSTAVINSKI POSTUPAK pokreće sud kad dobije smrtovnicu; često ga sprovodi javni beležnik. Popiše se imovina, pozovu naslednici i na kraju stigne REŠENJE O NASLEĐIVANJU — papir sa kojim se prepisuju stan, auto i račun u banci.
+
+DUGOVI SE NASLEĐUJU, ali sa granicom: odgovaraš samo DO VREDNOSTI onoga što si nasledio. Tuđ dug ne može da ti pojede tvoju platu preko toga.
+
+ODRICANJE: ako su dugovi veći od imovine ili prosto ne želiš, možeš se odreći izjavom u postupku, dok se on ne okonča. Tri stvari ljude iznenade:
+• ne možeš da uzmeš stan a odbiješ dug — sve ili ništa;
+• izjava se NE MOŽE POVUĆI;
+• odričeš se u svoje ime, pa red može doći na tvoju decu.
+
+Ako ništa ne izjaviš do kraja postupka, smatra se da si PRIHVATIO.
+
+„Odričem se u korist brata" je u stvari primanje pa poklanjanje, i može da povuče porez. Porez na nasleđe ne plaćaju deca i bračni drug. Pre potpisa pitaj beležnika šta tačno potpisuješ — to mu je posao.`,
+pr:{p:'Nasledio si stvari vredne 500.000, a pokojnik je dugovao 2.000.000. Koliko najviše odgovaraš?', o:['2.000.000','500.000','Ništa'], t:1, z:'Naslednik odgovara za dugove do visine vrednosti nasleđene imovine.'}},
+{n:'Dok smo svi tu: ovlašćenja', t:`Najviše muke ne pravi smrt, nego bolnica, putovanje ili starost — kad neko ne može da ode na šalter.
+
+PUNOMOĆJE: papir kojim nekoga ovlašćuješ da nešto uradi umesto tebe. Može da bude za jednu stvar (podigni ovo) ili šire. Za ozbiljne poslove, recimo prodaju stana, overava ga javni beležnik. Daješ ga samo onome kome bi dao i ključeve, i možeš da ga OPOZOVEŠ. Prestaje smrću onoga ko ga je dao.
+
+BANKA: ovlašćenje po računu se daje u ekspozituri. Pošto vlasnik umre, tuđom karticom se ne podiže novac, ni kad znaš PIN — čeka se rešenje. Zato porodica treba da ima nešto svoje za prve troškove.
+
+ZDRAVLJE: ko sme da pita lekara o tvom stanju? Pacijent može pismeno da odredi osobu. Dok je čovek pri svesti i razume, o svom lečenju odlučuje on, ne porodica.
+
+Punomoćje se pravi DOK ČOVEK ZNA ŠTA POTPISUJE. Kasnije ostaje samo sud, koji postavlja staratelja, sporije i teže.`,
+pr:{p:'Kada treba napraviti punomoćje za starijeg roditelja?', o:['Dok još jasno razume šta potpisuje','Kad više ne prepoznaje ljude','Posle smrti, u banci'], t:0, z:'Punomoćje važi samo ako ga da osoba koja razume šta radi, i prestaje njenom smrću. Posle ostaje sud.'}},
+{n:'Fascikla koja štedi mesece', t:`Jedno popodne, jedna fascikla. U nju ide:
+
+• LIČNO: izvodi iz matičnih knjiga, kopije ličnih dokumenata, venčani list, diplome;
+• IMOVINA: ugovor o stanu, list nepokretnosti, papiri auta;
+• NOVAC: spisak računa i banaka, krediti, osiguranja, ko kome šta duguje — BEZ lozinki i PIN-ova na istom mestu;
+• POSAO: ugovori, rešenja, potvrde o stažu;
+• ZDRAVLJE: izveštaji i spisak lekova;
+• ZA SVAKI SLUČAJ: gde je zaveštanje, koga zvati, šta ko želi.
+
+Lozinke idu u program za lozinke, a jedna osoba od poverenja zna kako da dođe do njih. Skeniraj važno i čuvaj kopiju na drugom mestu.
+
+I najteži deo: RAZGOVOR. „Da ne pričamo o tome" uglavnom znači da će neko drugi pričati, na hodniku, u najgorem trenutku. Lakše ide preko prostog pitanja: „Gde stoje papiri, ako zatreba?"
+
+Kostur oblasti „Život u praksi": znaš šta da uradiš prva dva minuta → znaš kad je hitno → znaš šta potpisuješ banci → znaš svoja prava na poslu i u radnji → i papiri su ti na jednom mestu. Ovo je snalaženje, ne pravni ni lekarski savet: zakoni se menjaju (ovo je stanje iz decembra 2026), a za velike odluke pitaj stručnog.
+
+Sledeće: vraćamo se velikoj priči, sa jednim alatom u ruci — brojevima koji varaju.`,
+pr:{p:'Šta NE ide u porodičnu fasciklu zajedno sa spiskom računa?', o:['Ugovor o kreditu','PIN-ovi i lozinke','Broj polise osiguranja'], t:1, z:'Ko nađe spisak računa i lozinke na istom mestu, našao je i novac. Lozinke se čuvaju odvojeno.'}}
+],
+kljucno:['Bez zaveštanja: deca i bračni drug na jednake delove; bez dece, bračnom drugu polovina.','Vanbračni partner nasleđuje samo zaveštanjem; svojeručno zaveštanje je celo rukom i potpisano.','Dugovi se nasleđuju do vrednosti nasleđenog; odricanje je sve ili ništa i ne povlači se.','Punomoćje se pravi dok čovek razume šta potpisuje, a prestaje njegovom smrću.','Jedna fascikla sa papirima, lozinke odvojeno, i jedan razgovor na vreme.'],
+kartice:[
+{p:'Ko nasleđuje u prvom naslednom redu i kako?', o:'Deca i bračni drug, na jednake delove.'},
+{p:'Šta je potrebno da svojeručno zaveštanje važi?', o:'Da je ceo tekst napisan rukom i potpisan. Datum je poželjan.'},
+{p:'Do kog iznosa naslednik odgovara za dugove pokojnika?', o:'Do vrednosti nasleđene imovine.'},
+{p:'Šta je nužni deo za decu i bračnog druga?', o:'Polovina onoga što bi im pripalo po zakonu.'},
+{p:'Kada prestaje punomoćje?', o:'Kad ga opozoveš ili smrću onoga ko ga je dao. Zato se račun posle smrti ne dira.'}
+],
+razgovor:['Koji papir bi tvojoj porodici najviše nedostajao kad bi zatrebao sutra? Gde je sada?','Zašto se o nasledstvu ćuti dok ne postane svađa? Kako bi počeo taj razgovor kod vas, a da niko ne ustane od stola?']}
+
 ]},
 {id:'5', naziv:'Um', ikona:'🧠', era:'ti, iznutra', lekcije:[
 {id:'5-1', naslov:'Šta je psihologija — mozak, um i svest',
@@ -4306,7 +4714,7 @@ razgovor:['Koja je poslednja stvar koju si kupio ili poverovao zbog neke od Čal
 export const RED = (() => {
   const o = id => OBLASTI.find(x => x.id === id).lekcije.map(l => l.id);
   const a = o('12');
-  return [...o('1'), ...o('2'), a[0], ...o('3'), ...o('4'), a[1], ...o('5'), ...o('6'), ...o('13'), a[2],
+  return [...o('1'), ...o('2'), a[0], ...o('3'), ...o('4'), ...o('15'), a[1], ...o('5'), ...o('6'), ...o('13'), a[2],
           ...o('7'), ...o('8'), a[3], ...o('14'), ...o('9'), ...o('10'), a[4], ...o('11')];
 })();
 
