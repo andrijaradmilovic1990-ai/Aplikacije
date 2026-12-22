@@ -12,18 +12,22 @@ await p.goto(U+'?proba');await p.click('#btn-nastavi');await p.click('.opc[data-
 await p.goto(U+'?proba&gost');await p.waitForSelector('#btn-nastavi');
 ok('gost: kreće od početka (Počni), ne vidi napredak vlasnika', (await p.textContent('#btn-nastavi'))==='Počni');
 await p.click('#btn-nastavi');await p.click('.opc[data-i="2"]');await p.click('#dalje');
-for(let i=0;i<30;i++){if(await p.$('.dn')){await p.click('#dalje');continue}
- if(await p.$('.opc')&&(await p.content()).includes('Brza provera')){await p.click('.opc[data-i="1"]');await p.click('#dalje');continue}break}
+let sale=0;for(let i=0;i<30;i++){if(await p.$('.dn')){await p.click('#dalje');continue}
+ if(await p.$('.opc')&&(await p.content()).includes('Brza provera')){await p.click('.opc[data-i="1"]');if(await p.$('.sala'))sale++;await p.click('#dalje');continue}break}
+ok('gost: šale posle provere ('+sale+')', sale>=2);
 await p.fill('#sec','nesto sto pamtim');await p.click('#dalje');
 ok('gost: ključne ideje bez pominjanja Helene', !(await p.textContent('.sub')).includes('Helen'));
 await p.click('#dalje');
 ok('gost: „Za razmišljanje" umesto Helene', (await p.innerText('#app')).includes('ZA RAZMIŠLJANJE')||(await p.innerText('#app')).includes('Za razmišljanje'));
 for(const t of await p.$$('textarea'))await t.fill('odgovor');await p.click('#dalje');await p.waitForSelector('#ponovo');
+ok('gost: ženski rod (sama napisala)', (await p.innerText('#app')).includes('koje si sama napisala'));
+ok('gost: poruka sove na kraju lekcije', !!(await p.$('.sala')));
 ok('gost: pregled bez dugmeta Helena', !(await p.$('#btn-helena'))&&(await p.content()).includes('Lekcija pređena'));
 const d=await p.evaluate(()=>({a:JSON.parse(localStorage.getItem('skola-proba')||'{}'),g:JSON.parse(localStorage.getItem('skola-proba-gost')||'{}')}));
 ok('gost: nema za_helenu', !d.g.za_helenu);
 ok('odvojene baze: gost završio 1-1, vlasnik nije', !!d.g.lekcije['1-1'].zavrseno&&!d.a.lekcije['1-1'].zavrseno);
 await p.goto(U+'?proba&gost');await p.click('#btn-metod');ok('gost: metod bez Helene', !(await p.innerText('#app')).includes('Helen'));
+await p.goto(U+'?proba');await p.waitForSelector('#btn-nastavi');await p.click('#btn-nastavi');await p.click('#dalje');await p.click('.opc[data-i="1"]');ok('vlasnik: bez šala', !(await p.$('.sala')));
 await p.goto(U+'?proba');await p.waitForSelector('#btn-nastavi');ok('vlasnik: i dalje na svom koraku (Nastavi)', (await p.textContent('#btn-nastavi'))==='Nastavi');
 ok('bez JS grešaka', err.length===0);if(err.length)console.log(err);
 console.log(`UKUPNO ${a}/${a+f}`);await b.close();})();
