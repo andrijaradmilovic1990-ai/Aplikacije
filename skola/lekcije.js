@@ -2235,7 +2235,7 @@ pr:{p:'Koja je promena iz tridesetih godina 19. veka najviše obeležila srpsko 
 
 Nasleđuje ga rođak MILAN, dečak od trinaest godina. Posle dva rata sa Osmanlijama, BERLINSKI KONGRES 1878. priznaje NEZAVISNOST i daje Niš, Pirot, Vranje i Toplicu.
 
-Oko jednog dela te priče istoričari se i danas spore. U ratu i posle njega iz novih krajeva odlaze muslimani, većinom Albanci, mnogi na Kosovo: deo beži pred vojskom, deo je proteran. U tim godinama i decenijama posle njih, zbog napada i nesigurnosti, sa Kosova odlaze i Srbi. Koliko ih je bilo, i jednih i drugih, ne slažu se: procene idu od desetina do stotina hiljada, zavisno od toga ko broji. Sigurnije je reći ovo: krivicu nose vlasti i naoružani ljudi koji su to činili, a ne ceo jedan narod.
+Oko jednog dela te priče istoričari se i danas spore. U ratu i posle njega iz novih krajeva odlaze muslimani, većinom Albanci, mnogi na Kosovo i Metohiju: deo beži pred vojskom, deo je proteran. U tim godinama i decenijama posle njih, zbog napada i nesigurnosti, sa Kosova i Metohije odlaze i Srbi. Koliko ih je bilo, i jednih i drugih, ne slažu se: procene idu od desetina do stotina hiljada, zavisno od toga ko broji. Sigurnije je reći ovo: krivicu nose vlasti i naoružani ljudi koji su to činili, a ne ceo jedan narod.
 
 Milanov sin ALEKSANDAR ženi se DRAGOM MAŠIN, udovicom starijom od sebe. Menja ustave kako mu treba. U noći 11. juna 1903. oficiri upadaju u dvor i ubijaju oboje. To je MAJSKI PREVRAT (po starom kalendaru maj). Obrenovića više nema. Na presto dolazi PETAR, Karađorđev unuk.`,
 pr:{p:'Šta je Srbija dobila na Berlinskom kongresu 1878?', o:['Autonomiju pod sultanom','Titulu kraljevine','Priznatu nezavisnost i nove krajeve na jugu'], t:2, z:'Autonomija je od 1830, a kraljevina od 1882. U Berlinu su priznati nezavisnost i proširenje na Niš, Pirot, Vranje i Toplicu.'}},
@@ -2458,22 +2458,22 @@ Od početka glavni sukob: CENTRALIZAM (jaka vlast iz Beograda, uglavnom stav srp
 
 1939. sporazum Cvetković–Maček stvara Banovinu Hrvatsku — kasni pokušaj dogovora. 25. marta 1941. vlada pristupa Trojnom paktu; 27. marta oficiri prave puč uz demonstracije („bolje rat nego pakt"); 6. aprila Hitler napada.`,
 pr:{p:'Koji je bio glavni unutrašnji spor prve Jugoslavije?', o:['Oko jezika','Centralizam (jaka vlast iz Beograda) protiv federalizma (samouprava)','Oko vere'], t:1, z:'Srpske stranke su uglavnom bile za centralizam, hrvatske za federalizam — spor koji je obeležio celu državu.'}},
-{n:'Druga Jugoslavija — Titova (1945–1980)', t:`Posle rata komunisti stvaraju FEDERATIVNU NARODNU REPUBLIKU JUGOSLAVIJU (kasnije SFRJ): šest republika (Srbija, Hrvatska, Slovenija, Bosna i Hercegovina, Crna Gora, Makedonija) i, u Srbiji, dve pokrajine (Vojvodina, Kosovo). Vlast ima jedna partija, a vrh — TITO, do smrti.
+{n:'Druga Jugoslavija — Titova (1945–1980)', t:`Posle rata komunisti stvaraju FEDERATIVNU NARODNU REPUBLIKU JUGOSLAVIJU (kasnije SFRJ): šest republika (Srbija, Hrvatska, Slovenija, Bosna i Hercegovina, Crna Gora, Makedonija) i, u Srbiji, dve pokrajine (Vojvodina i Kosovo i Metohija). Vlast ima jedna partija, a vrh — TITO, do smrti.
 
 Faze:
 • 1945–48 — po sovjetskom uzoru: nacionalizacija, obračun sa protivnicima, kolektivizacija;
 • 1948 — raskol sa Staljinom; Goli otok;
 • od 1950 — SAMOUPRAVLJANJE, otvaranje ka Zapadu, nesvrstani; od 1960-ih otvorene granice i odlazak radnika u Nemačku i dalje („gastarbajteri");
 • 1960-e i 70-e — rast standarda: stanovi, letovanja, fiće, crveni pasoš; ali i gušenje kritike (Đilas, „hrvatsko proleće" 1971, „liberali" u Srbiji 1972);
-• USTAV 1974 — republike i pokrajine dobijaju veliku samostalnost; Kosovo i Vojvodina skoro ravni republikama. Mnogi u Srbiji su to doživeli kao slabljenje Srbije; drugi kao jedini način da se država drži na okupu.
+• USTAV 1974 — republike i pokrajine dobijaju veliku samostalnost; Vojvodina i Kosovo i Metohija skoro ravne republikama. Mnogi u Srbiji su to doživeli kao slabljenje Srbije; drugi kao jedini način da se država drži na okupu.
 
 „Bratstvo i jedinstvo" je bilo i stvarno (mešoviti brakovi, zajednički život, sport, muzika) i nametnuto (o ratnim zločinima 1941–45 među narodima se javno malo govorilo).`,
-pr:{p:'Šta je doneo Ustav iz 1974?', o:['Ukidanje republika','Veliku samostalnost republikama i pokrajinama, Kosovu i Vojvodini skoro kao republikama','Višestranačje'], t:1, z:'Decentralizacija — jedni je vide kao razlog raspada, drugi kao pokušaj da se on spreči.'}},
+pr:{p:'Šta je doneo Ustav iz 1974?', o:['Ukidanje republika','Veliku samostalnost republikama i pokrajinama, koje su skoro ravne republikama','Višestranačje'], t:1, z:'Decentralizacija — jedni je vide kao razlog raspada, drugi kao pokušaj da se on spreči.'}},
 {n:'Kriza 1980-ih', t:`TITO umire 4. maja 1980. Ostaje kolektivno predsedništvo — i nerešeni problemi:
 • EKONOMIJA: ogroman spoljni dug (oko 20 milijardi dolara), inflacija, nezaposlenost, nestašice (benzin na bonove, redukcije struje);
-• KOSOVO: 1981. demonstracije Albanaca za status republike; srpsko stanovništvo se iseljava i oseća ugroženo;
+• KOSOVO I METOHIJA: 1981. demonstracije Albanaca za status republike; srpsko stanovništvo se iseljava i oseća ugroženo;
 • NACIONALIZMI rastu u svim republikama. Memorandum SANU (1986, nacrt) u Srbiji; u Sloveniji i Hrvatskoj pokreti za samostalnost;
-• SLOBODAN MILOŠEVIĆ (od 1987) u Srbiji preuzima vlast i, preko masovnih mitinga („antibirokratska revolucija"), smenjuje rukovodstva Vojvodine, Kosova i Crne Gore; 1989. pokrajinama se oduzima veći deo autonomije;
+• SLOBODAN MILOŠEVIĆ (od 1987) u Srbiji preuzima vlast i, preko masovnih mitinga („antibirokratska revolucija"), smenjuje rukovodstva Vojvodine, Kosova i Metohije i Crne Gore; 1989. pokrajinama se oduzima veći deo autonomije;
 • 1989–1990: pad komunizma u Evropi; prvi višestranački izbori 1990. u svim republikama pobeđuju uglavnom nacionalne stranke (u Hrvatskoj Tuđman, u Srbiji Milošević).
 
 Zašto se Jugoslavija raspala? Istoričari navode: ekonomski slom, nacionalizme svih strana, Ustav 1974 i neslaganje oko budućeg uređenja (savez država ili jača federacija), kraj Hladnog rata, Titovu smrt bez naslednika, uticaj stranih sila. Oko TEŽINE pojedinih uzroka i ODGOVORNOSTI vođa spor traje i različito se predaje u školama svake od bivših republika.`,
@@ -2483,7 +2483,7 @@ pr:{p:'Šta je, po istoričarima, uzrokovalo raspad Jugoslavije?', o:['Samo jeda
 • SLOVENIJA (jun–jul 1991) — kratak rat, oko 60 poginulih; JNA se povlači.
 • HRVATSKA (1991–1995) — Srbi u Krajini odbijaju da ostanu u nezavisnoj Hrvatskoj, uz podršku JNA i Beograda. Opsada i razaranje VUKOVARA (1991) i zločin na Ovčari (oko 200 ubijenih zarobljenika); granatiranje Dubrovnika; zločini nad Srbima u Gospiću, Medačkom džepu i drugde. Avgusta 1995. akcija OLUJA: Hrvatska vraća Krajinu, oko 200.000 Srba izbegne ili bude proterano, uz ubistva civila koji su ostali. U Hrvatskoj je to praznik pobede, u Srbiji dan sećanja na stradanje.
 • BOSNA I HERCEGOVINA (1992–1995) — najkrvaviji rat: oko 100.000 mrtvih, više od dva miliona raseljenih. Rat sve tri strane (Srbi, Bošnjaci, Hrvati; neko vreme i Bošnjaci i Hrvati jedni protiv drugih). OPSADA SARAJEVA skoro četiri godine. Logori (Omarska, Čelebići i drugi). U julu 1995. posle pada SREBRENICE snage Vojske Republike Srpske ubile su oko 8.000 bošnjačkih muškaraca i dečaka. Haški tribunal i Međunarodni sud pravde kvalifikovali su to kao genocid (MSP 2007: Srbija nije odgovorna za izvršenje, ali jeste za to što ga nije sprečila); u Srbiji i Republici Srpskoj zločin se uglavnom priznaje, ali se ta kvalifikacija osporava. Rat je završen DEJTONSKIM SPORAZUMOM (1995): BiH sa dva entiteta — Federacijom BiH i Republikom Srpskom.
-• KOSOVO (1998–1999) — sukob OVK i srpskih snaga, pa NATO bombardovanje 1999 (lekcija 9-5); proterivanje stotina hiljada Albanaca tokom rata, a posle juna 1999. odlazak oko 200.000 Srba i drugih nealbanaca sa Kosova.
+• KOSOVO I METOHIJA (1998–1999) — sukob OVK i srpskih snaga, pa NATO bombardovanje 1999 (lekcija 9-5); proterivanje stotina hiljada Albanaca tokom rata, a posle juna 1999. odlazak oko 200.000 Srba i drugih nealbanaca sa Kosova i Metohije.
 
 Haški tribunal (1993–2017) osudio je pripadnike svih strana, najviše srpske; mnogi u Srbiji ga vide kao pristrasan, mnogi drugde kao nedovoljno strog. Sve strane imaju svoje žrtve i svoje zločince — i sve strane najčešće pamte prvo svoje žrtve.`,
 pr:{p:'Kako je završen rat u Bosni i Hercegovini?', o:['Pobedom jedne strane','Dejtonskim sporazumom 1995 — BiH sa dva entiteta','Ulaskom u EU'], t:1, z:'Dejton je zaustavio rat i napravio složenu državu: Federaciju BiH i Republiku Srpsku.'}},
@@ -2493,16 +2493,16 @@ pr:{p:'Kako je završen rat u Bosni i Hercegovini?', o:['Pobedom jedne strane','
 • 5. OKTOBAR 2000 — masovni protesti i pad Miloševića, posle izbora; Milošević je 2001. izručen Hagu, umro 2006. pre presude;
 • 12. MART 2003 — ubijen premijer ZORAN ĐINĐIĆ; iste godine SRJ postaje Državna zajednica SRBIJA I CRNA GORA;
 • 2006 — Crna Gora na referendumu bira nezavisnost; Srbija je ponovo samostalna država, posle 88 godina.
-• 2008 — Kosovo proglašava nezavisnost (lekcija 9-5).
+• 2008 — privremene institucije u Prištini proglašavaju nezavisnost Kosova; Srbija je ne priznaje (lekcija 9-5).
 
 Zbirno: neka Jugoslavija je postojala 85–88 godina, zavisno od toga šta se broji. Sedam država danas stoji na njenom prostoru.
 
-Kostur lekcije: prva Jugoslavija (centralizam protiv federalizma, diktatura 1929, Marselj 1934, 27. mart) → Titova (samoupravljanje, nesvrstani, Ustav 1974) → kriza 1980-ih (dug, Kosovo, nacionalizmi, Milošević, 1990) → ratovi 1991–1999 → 5. oktobar, Đinđić, 2006.
+Kostur lekcije: prva Jugoslavija (centralizam protiv federalizma, diktatura 1929, Marselj 1934, 27. mart) → Titova (samoupravljanje, nesvrstani, Ustav 1974) → kriza 1980-ih (dug, Kosovo i Metohija, nacionalizmi, Milošević, 1990) → ratovi 1991–1999 → 5. oktobar, Đinđić, 2006.
 
 Pravilo za ovu lekciju više nego za ijednu drugu: kada neko priča o 1990-im, pitaj šta preskače.`,
 pr:{p:'Kada je Srbija ponovo postala samostalna država?', o:['1992.','2000.','2006, kad je Crna Gora izabrala nezavisnost'], t:2, z:'Posle referenduma u Crnoj Gori 2006. Srbija je ponovo samostalna, prvi put posle 1918.'}}
 ],
-kljucno:['Kraljevina SHS (1. 12. 1918): centralizam protiv federalizma; Radić 1928, diktatura 1929, Marselj 1934, 27. mart 1941.','Titova Jugoslavija: šest republika i dve pokrajine; raskol sa Staljinom 1948, samoupravljanje, nesvrstani, Ustav 1974.','Kriza 1980-ih: dug i inflacija, Kosovo 1981, nacionalizmi, Milošević, višestranački izbori 1990; uzroka raspada više, spor o težini i odgovornosti.','Ratovi 1991–1999: Slovenija, Hrvatska (Vukovar, Oluja), BiH (Sarajevo, Srebrenica, Dejton), Kosovo — žrtve i zločinci na svim stranama.','5. oktobar 2000, Đinđić 2003, Crna Gora 2006 → samostalna Srbija; Kosovo 2008.'],
+kljucno:['Kraljevina SHS (1. 12. 1918): centralizam protiv federalizma; Radić 1928, diktatura 1929, Marselj 1934, 27. mart 1941.','Titova Jugoslavija: šest republika i dve pokrajine; raskol sa Staljinom 1948, samoupravljanje, nesvrstani, Ustav 1974.','Kriza 1980-ih: dug i inflacija, Kosovo i Metohija 1981, nacionalizmi, Milošević, višestranački izbori 1990; uzroka raspada više, spor o težini i odgovornosti.','Ratovi 1991–1999: Slovenija, Hrvatska (Vukovar, Oluja), BiH (Sarajevo, Srebrenica, Dejton), Kosovo i Metohija — žrtve i zločinci na svim stranama.','5. oktobar 2000, Đinđić 2003, Crna Gora 2006 → samostalna Srbija; 2008. Priština proglašava nezavisnost Kosova, Srbija je ne priznaje.'],
 kartice:[
 {p:'Kada je kralj Aleksandar uveo diktaturu i promenio ime države?', o:'1929. — Kraljevina Jugoslavija.'},
 {p:'Šta je bio Ustav iz 1974?', o:'Ustav koji je republikama i pokrajinama dao veliku samostalnost.'},
@@ -3371,7 +3371,7 @@ razgovor:['Koliko ljudi iz tvog kraja ili generacije je otišlo u inostranstvo �
 {id:'14-4', naslov:'Svet po regionima — države i šta treba znati',
 kuka:{p:'Koja je država najveća po površini?', o:['Kanada','Kina','Rusija'], t:2},
 delovi:[
-{n:'Koliko ima država', t:`U UN je 193 države članice, plus dve posmatračice (Vatikan i Palestina) — zato se kaže da na svetu ima „oko 195 država". Tačan broj zavisi od priznanja: Tajvan, Kosovo i još nekoliko teritorija imaju svoju vlast, ali ih ne priznaju svi (lekcija 9-5).
+{n:'Koliko ima država', t:`U UN je 193 države članice, plus dve posmatračice (Vatikan i Palestina) — zato se kaže da na svetu ima „oko 195 država". Tačan broj zavisi od priznanja: Tajvan, Kosovo i Metohija i još nekoliko teritorija imaju svoju vlast, ali ih ne priznaju svi (lekcija 9-5).
 
 Najveće po površini: RUSIJA (oko 17 miliona km² — skoro dvostruko veća od sledeće), KANADA, SAD, KINA, BRAZIL, AUSTRALIJA, INDIJA.
 Najmanje: VATIKAN (manji od pola kvadratnog kilometra — manje od mnogih beogradskih naselja), Monako, San Marino.
@@ -3420,7 +3420,7 @@ Kostur lekcije: oko 195 država (spor oko priznanja); najveće, najmnogoljudnije
 Sledeće: naš kraj — Srbija i Balkan na karti.`,
 pr:{p:'Šta je dobra navika kad čuješ vest iz neke zemlje?', o:['Preskočiti je','Pogledati zemlju na karti — susede, more, reke, planine','Zapamtiti prestonicu'], t:1, z:'Položaj objašnjava mnogo: ko kome smeta, ko od koga zavisi, kuda idu putevi.'}}
 ],
-kljucno:['Oko 195 država (193 u UN + Vatikan i Palestina); spor oko Tajvana, Kosova i drugih.','Najveća: Rusija (~17 miliona km²), Kanada, SAD, Kina; najmanja: Vatikan; najveće privrede: SAD, Kina, Nemačka, Japan, Indija.','Evropa: zapad, jug, sever, istok i srednja, Balkan; Rusija preko dva kontinenta.','Azija: Kina, Japan, Indija, Indonezija (najviše muslimana); Bliski istok — nafta i žarišta.','Afrika 54 države (Nigerija najmnogoljudnija); Amerike; Australija — Kanbera; mnoge prestonice nisu najveći grad.'],
+kljucno:['Oko 195 država (193 u UN + Vatikan i Palestina); spor oko Tajvana, Kosova i Metohije i drugih.','Najveća: Rusija (~17 miliona km²), Kanada, SAD, Kina; najmanja: Vatikan; najveće privrede: SAD, Kina, Nemačka, Japan, Indija.','Evropa: zapad, jug, sever, istok i srednja, Balkan; Rusija preko dva kontinenta.','Azija: Kina, Japan, Indija, Indonezija (najviše muslimana); Bliski istok — nafta i žarišta.','Afrika 54 države (Nigerija najmnogoljudnija); Amerike; Australija — Kanbera; mnoge prestonice nisu najveći grad.'],
 kartice:[
 {p:'Koja je najveća država po površini?', o:'Rusija, oko 17 miliona km².'},
 {p:'Koliko država ima Afrika?', o:'54.'},
@@ -3431,31 +3431,31 @@ kartice:[
 razgovor:['Koju zemlju bi voleo da upoznaš bolje — i šta o njoj sad zapravo znaš, a šta su samo slike iz filmova?','Kad sledeći put čuješ vest iz sveta, probaj: pogledaj kartu pre nego što pročitaš tekst. Šta misliš da ćeš primetiti?']},
 
 {id:'14-5', naslov:'Srbija i Balkan na karti',
-kuka:{p:'Koji je najviši vrh Srbije van Kosova?', o:['Pančićev vrh na Kopaoniku','Midžor na Staroj planini','Zlatibor'], t:1},
+kuka:{p:'Koji je najviši vrh Srbije van Kosova i Metohije?', o:['Pančićev vrh na Kopaoniku','Midžor na Staroj planini','Zlatibor'], t:1},
 delovi:[
 {n:'Balkansko poluostrvo', t:`BALKANSKO POLUOSTRVO je na jugoistoku Evrope, između Jadranskog, Jonskog, Egejskog i Crnog mora. Ime dolazi od turske reči za planinu (balkan) — i zaista je pretežno planinsko. Severna granica nije oštra; najčešće se uzima linija Kupa–Sava–Dunav.
 
-Države koje su cele ili delom na Balkanu: Srbija, Crna Gora, BiH, Hrvatska (delom), Slovenija (mali deo), Severna Makedonija, Albanija, Grčka, Bugarska, Rumunija (mali deo), evropski deo Turske; i Kosovo, čiji je status sporan.
+Države koje su cele ili delom na Balkanu: Srbija, Crna Gora, BiH, Hrvatska (delom), Slovenija (mali deo), Severna Makedonija, Albanija, Grčka, Bugarska, Rumunija (mali deo), evropski deo Turske. KOSOVO I METOHIJA je po Ustavu Srbije njena autonomna pokrajina; nezavisnost proglašenu 2008. deo sveta priznaje, a deo ne (lekcija 9-5).
 
 „ZAPADNI BALKAN" je politički izraz EU: zemlje bivše Jugoslavije koje nisu u EU, plus Albanija.
 
 Najviši vrh Balkana je Musala (2.925 m) u Bugarskoj, a najveće reke Dunav, Sava, Morava i Marica.`,
 pr:{p:'Odakle potiče ime „Balkan"?', o:['Od imena jednog kralja','Od turske reči za planinu','Od latinske reči za more'], t:1, z:'Poluostrvo je pretežno planinsko — otud ime.'}},
-{n:'Srbija — osnovni podaci', t:`SRBIJA nema izlaz na more. Površina sa Kosovom i Metohijom je oko 88.500 km², bez njega oko 77.500 km². Sa Kosovom je malo veća od Austrije, a manja od Mađarske.
+{n:'Srbija — osnovni podaci', t:`SRBIJA nema izlaz na more. Površina sa Kosovom i Metohijom je oko 88.500 km², bez pokrajine oko 77.500 km². Sa Kosovom i Metohijom je malo veća od Austrije, a manja od Mađarske.
 
-Stanovnika je po popisu 2022. oko 6,6 miliona (bez Kosova, gde popis nije sproveden) — više od pola miliona manje nego 2011. Broj opada zbog niskog rađanja i iseljavanja (lekcija 14-3).
+Stanovnika je po popisu 2022. oko 6,6 miliona (bez Kosova i Metohije, gde popis nije sproveden) — više od pola miliona manje nego 2011. Broj opada zbog niskog rađanja i iseljavanja (lekcija 14-3).
 
 Najveći gradovi: BEOGRAD (oko 1,7 miliona u gradu), NOVI SAD, NIŠ, Kragujevac, Subotica.
 
-Susedi: Mađarska, Rumunija, Bugarska, Severna Makedonija, Crna Gora, Bosna i Hercegovina, Hrvatska — i, preko Kosova, Albanija. Srbija smatra granicu sa Albanijom svojom, a Priština tu teritoriju smatra kosovskom (lekcija 9-5).`,
-pr:{p:'Koliko je stanovnika imala Srbija na popisu 2022. (bez Kosova)?', o:['Oko 9 miliona','Oko 6,6 miliona','Oko 4 miliona'], t:1, z:'Više od pola miliona manje nego 2011. — zbog niskog rađanja i iseljavanja.'}},
+Susedi: Mađarska, Rumunija, Bugarska, Severna Makedonija, Crna Gora, Bosna i Hercegovina, Hrvatska — i, preko Kosova i Metohije, Albanija. Srbija smatra granicu sa Albanijom svojom, a Priština tu teritoriju smatra kosovskom (lekcija 9-5).`,
+pr:{p:'Koliko je stanovnika imala Srbija na popisu 2022. (bez Kosova i Metohije)?', o:['Oko 9 miliona','Oko 6,6 miliona','Oko 4 miliona'], t:1, z:'Više od pola miliona manje nego 2011. — zbog niskog rađanja i iseljavanja.'}},
 {n:'Reljef — sever ravan, jug planinski', t:`Srbija se grubo deli na ravan sever i brdovito-planinski centar i jug.
 
 • VOJVODINA — PANONSKA NIZIJA, dno nekadašnjeg PANONSKOG MORA, koje je isteklo pre nekoliko miliona godina. Najplodnija zemlja u državi — žitnica. Iz ravnice se dižu FRUŠKA GORA (nekad ostrvo u tom moru) i Vršački breg. Ima i peščara — Deliblatska peščara, „evropska Sahara" u malom.
 • CENTRALNA SRBIJA — ŠUMADIJA (brežuljci, voćnjaci, nekada guste šume — otud ime), POMORAVLJE.
 • ZAPAD — Dinarske planine: Zlatibor, Tara (nacionalni park, Drina i njen kanjon), Golija.
-• ISTOK — Karpatsko-balkanske planine: Stara planina sa MIDŽOROM (2.169 m, najviši vrh van Kosova), Rtanj.
-• JUG — KOPAONIK (Pančićev vrh 2.017 m, najveći ski-centar), Šar planina na Kosovu. Najviši vrh na celoj teritoriji koju Srbija smatra svojom je ĐERAVICA (2.656 m) na Kosovu.
+• ISTOK — Karpatsko-balkanske planine: Stara planina sa MIDŽOROM (2.169 m, najviši vrh van Kosova i Metohije), Rtanj.
+• JUG — KOPAONIK (Pančićev vrh 2.017 m, najveći ski-centar), Šar planina na Kosovu i Metohiji. Najviši vrh cele Srbije, sa pokrajinom, je ĐERAVICA (2.656 m), u Metohiji.
 
 ĐERDAP — klisura kojom se Dunav probija kroz Karpate, duga oko 100 km, jedna od najvećih u Evropi; tu je i Lepenski Vir (lekcija 6-1) i hidroelektrana Đerdap.`,
 pr:{p:'Šta je Vojvodina geološki?', o:['Bivši vulkan','Dno nekadašnjeg Panonskog mora — zato je ravna i plodna','Deo Alpa'], t:1, z:'Panonsko more je isteklo pre nekoliko miliona godina i ostavilo plodno ravno dno.'}},
@@ -3480,11 +3480,11 @@ Jedna vežba za kraj: zatvori oči i nacrtaj u glavi put od kuće do mora — ko
 Sledeće: vlast, pravo i svet — sad kad znaš gde je šta, lakše ćeš videti zašto se ko oko čega spori.`,
 pr:{p:'Šta je najbolji dokaz da imaš „mapu u glavi"?', o:['Da znaš sve prestonice napamet','Da možeš da zamisliš put — reke, planine, države — od jednog mesta do drugog','Da imaš atlas'], t:1, z:'Znanje geografije je slika odnosa: šta je pored čega i kuda se ide.'}}
 ],
-kljucno:['Balkan: ime od turske reči za planinu; severna granica Kupa–Sava–Dunav; „Zapadni Balkan" je politički izraz EU.','Srbija: bez mora; ~88.500 km² sa Kosovom (~77.500 bez); popis 2022 ~6,6 miliona; Beograd, Novi Sad, Niš.','Sever ravan (Panonska nizija, dno nekadašnjeg mora; Fruška gora), centar Šumadija, zapad Dinaridi, istok Stara planina (Midžor 2.169 m), jug Kopaonik; Đeravica 2.656 m na Kosovu.','Reke ka Dunavu: Dunav (~588 km), Sava (ušće u Beogradu), Tisa, Morava (Južna + Zapadna kod Stalaća), Drina; Đerdap.','Mapa u glavi = odnosi: šta je pored čega i kuda se ide.'],
+kljucno:['Balkan: ime od turske reči za planinu; severna granica Kupa–Sava–Dunav; „Zapadni Balkan" je politički izraz EU.','Srbija: bez mora; ~88.500 km² sa Kosovom i Metohijom (~77.500 bez); popis 2022 ~6,6 miliona; Beograd, Novi Sad, Niš.','Sever ravan (Panonska nizija, dno nekadašnjeg mora; Fruška gora), centar Šumadija, zapad Dinaridi, istok Stara planina (Midžor 2.169 m), jug Kopaonik; Đeravica 2.656 m u Metohiji.','Reke ka Dunavu: Dunav (~588 km), Sava (ušće u Beogradu), Tisa, Morava (Južna + Zapadna kod Stalaća), Drina; Đerdap.','Mapa u glavi = odnosi: šta je pored čega i kuda se ide.'],
 kartice:[
 {p:'Odakle ime Balkan?', o:'Od turske reči za planinu.'},
-{p:'Koliko stanovnika ima Srbija po popisu 2022?', o:'Oko 6,6 miliona (bez Kosova).'},
-{p:'Koji je najviši vrh Srbije van Kosova?', o:'Midžor na Staroj planini, 2.169 m.'},
+{p:'Koliko stanovnika ima Srbija po popisu 2022?', o:'Oko 6,6 miliona (bez Kosova i Metohije).'},
+{p:'Koji je najviši vrh Srbije van Kosova i Metohije?', o:'Midžor na Staroj planini, 2.169 m.'},
 {p:'Šta je Vojvodina geološki?', o:'Dno nekadašnjeg Panonskog mora.'},
 {p:'Gde nastaje Velika Morava?', o:'Kod Stalaća, spajanjem Južne i Zapadne Morave.'}
 ],
@@ -3771,7 +3771,7 @@ pr:{p:'Šta znači veto u Savetu bezbednosti?', o:['Sve članice moraju da se sl
 
 Posle 1991. NATO se širio na istok — prvo bivše članice Varšavskog pakta, pa baltičke države; Finska (2023) i Švedska (2024) su ušle posle ruskog napada na Ukrajinu. Danas ima 32 članice. U regionu su članice Hrvatska, Slovenija, Albanija, Crna Gora i Severna Makedonija.
 
-Za Srbiju je NATO posebno teška tema: 1999. NATO je, bez odobrenja Saveta bezbednosti UN, 78 dana bombardovao SR Jugoslaviju zbog sukoba na Kosovu. NATO i njegove članice su to obrazlagali humanitarnim razlozima — sprečavanjem progona Albanaca; Srbija, Rusija, Kina i mnogi pravnici smatraju to kršenjem međunarodnog prava i agresijom. Poginulo je i mnogo civila. Obe priče postoje i u Srbiji se pamte različito od zapada.
+Za Srbiju je NATO posebno teška tema: 1999. NATO je, bez odobrenja Saveta bezbednosti UN, 78 dana bombardovao SR Jugoslaviju zbog sukoba na Kosovu i Metohiji. NATO i njegove članice su to obrazlagali humanitarnim razlozima — sprečavanjem progona Albanaca; Srbija, Rusija, Kina i mnogi pravnici smatraju to kršenjem međunarodnog prava i agresijom. Poginulo je i mnogo civila. Obe priče postoje i u Srbiji se pamte različito od zapada.
 
 Srbija je 2007. skupštinskom rezolucijom proglasila VOJNU NEUTRALNOST: ne ulazi ni u NATO ni u druge vojne saveze, ali sa NATO-om sarađuje kroz program Partnerstvo za mir.`,
 pr:{p:'Šta je član 5 NATO-a?', o:['Pravo veta','Napad na jednu članicu smatra se napadom na sve','Obaveza da se kupuje američko oružje'], t:1, z:'Kolektivna odbrana — srž saveza; aktiviran samo posle 11. septembra 2001.'}},
@@ -3789,9 +3789,9 @@ Od 2024. BRICS se proširio (među novim članicama su Egipat, Etiopija, Iran, U
 
 Slabost: članice imaju vrlo različite interese — Indija i Kina su suparnice, a demokratije i autokratije sede za istim stolom. Pristalice vide BRICS kao početak pravednijeg, multipolarnog sveta; skeptici kao labav klub bez zajedničkog cilja.
 
-Srbija nije članica BRICS-a. Ima dobre odnose sa Kinom (velika ulaganja — Smederevo, Bor, Zrenjanin, putevi) i Rusijom (gas, podrška po pitanju Kosova u Savetu bezbednosti), dok joj je EU glavni ekonomski partner. Ta politika se često opisuje kao „sedenje na više stolica" — pristalice je zovu mudrom, kritičari neodrživom.`,
+Srbija nije članica BRICS-a. Ima dobre odnose sa Kinom (velika ulaganja — Smederevo, Bor, Zrenjanin, putevi) i Rusijom (gas, podrška po pitanju Kosova i Metohije u Savetu bezbednosti), dok joj je EU glavni ekonomski partner. Ta politika se često opisuje kao „sedenje na više stolica" — pristalice je zovu mudrom, kritičari neodrživom.`,
 pr:{p:'Šta je BRICS?', o:['Vojni savez kao NATO','Klub velikih zemalja izvan zapadnog kruga koje traže veći glas u svetu','Zajedničko tržište sa zajedničkim novcem'], t:1, z:'Nema zajedničku vojsku ni tržište — povezuje ih želja za drugačijom raspodelom moći.'}},
-{n:'Balkan danas — i kraj oblasti', t:`Kosovo je za Srbiju centralno pitanje spoljne politike. Posle rata 1999. Kosovo je bilo pod upravom UN (Rezolucija 1244). Kosovske institucije su 2008. proglasile nezavisnost. Srbija je ne priznaje i smatra Kosovo delom svoje teritorije po Ustavu; nezavisnost je priznalo oko polovine članica UN (tačan broj je sporan, jer su neke priznanja povukle), među njima SAD i većina država EU, a ne priznaju je, između ostalih, Rusija, Kina, Indija, Brazil i pet članica EU (Španija, Grčka, Kipar, Rumunija, Slovačka). Pregovori uz posredovanje EU traju od 2011.
+{n:'Balkan danas — i kraj oblasti', t:`KOSOVO I METOHIJA je po Ustavu Srbije njena autonomna pokrajina i centralno pitanje spoljne politike. Od rata 1999. je pod upravom UN (Rezolucija 1244, koja i dalje važi). Privremene institucije u Prištini proglasile su 2008. nezavisnost. Srbija je ne priznaje; priznalo ju je oko polovine članica UN (tačan broj je sporan, jer su neke priznanja povukle), među njima SAD i većina država EU, a ne priznaju je, između ostalih, Rusija, Kina, Indija, Brazil i pet članica EU (Španija, Grčka, Kipar, Rumunija, Slovačka). Pregovori uz posredovanje EU traju od 2011.
 
 Ostala otvorena pitanja regiona: unutrašnje uređenje BiH (Dejtonski sporazum, 1995), odnosi naroda posle ratova 1990-ih, odlazak mladih na zapad.
 
@@ -3805,9 +3805,9 @@ Kostur oblasti „Vlast, pravo i svet":
 Za ovakve teme jedno pravilo važi više nego igde: proveri izvor, saslušaj obe strane, i pitaj se ko ima interes da ti nešto kaže baš tako.
 
 Sledeće: umetnost i priče — od pećinskog crteža do Bukovskog.`,
-pr:{p:'Kakav je međunarodni status Kosova?', o:['Priznali su ga svi','Nezavisnost je priznalo oko polovine članica UN; Srbija, Rusija, Kina i pet članica EU je ne priznaju','Niko ga nije priznao'], t:1, z:'Pitanje je otvoreno: deo sveta priznaje nezavisnost, deo ne, a pregovori uz posredovanje EU traju od 2011.'}}
+pr:{p:'Kakav je međunarodni status Kosova i Metohije?', o:['Nezavisnost su priznali svi','Nezavisnost je priznalo oko polovine članica UN; Srbija, Rusija, Kina i pet članica EU je ne priznaju','Nezavisnost nije priznao niko'], t:1, z:'Pitanje je otvoreno: deo sveta priznaje nezavisnost, deo ne, a pregovori uz posredovanje EU traju od 2011.'}}
 ],
-kljucno:['UN (1945, 193 članice): Generalna skupština i Savet bezbednosti sa 5 stalnih članica i vetom.','NATO (1949): član 5; širenje na istok, 32 članice; bombardovanje 1999 različito se tumači; Srbija vojno neutralna od 2007.','EU: od uglja i čelika (1951) do 27 članica, zajedničko tržište i evro; Srbija kandidat od 2012, pregovori od 2014.','BRICS: klub velikih zemalja van Zapada, proširen od 2024; Srbija nije članica, sarađuje sa EU, Kinom i Rusijom.','Kosovo: nezavisnost 2008, priznata od oko polovine članica UN; Srbija ne priznaje; pregovori uz EU od 2011.'],
+kljucno:['UN (1945, 193 članice): Generalna skupština i Savet bezbednosti sa 5 stalnih članica i vetom.','NATO (1949): član 5; širenje na istok, 32 članice; bombardovanje 1999 različito se tumači; Srbija vojno neutralna od 2007.','EU: od uglja i čelika (1951) do 27 članica, zajedničko tržište i evro; Srbija kandidat od 2012, pregovori od 2014.','BRICS: klub velikih zemalja van Zapada, proširen od 2024; Srbija nije članica, sarađuje sa EU, Kinom i Rusijom.','Kosovo i Metohija: po Ustavu Srbije autonomna pokrajina; nezavisnost proglašena 2008, priznata od oko polovine članica UN; Srbija ne priznaje; pregovori uz EU od 2011.'],
 kartice:[
 {p:'Koje su stalne članice Saveta bezbednosti UN?', o:'SAD, Rusija, Kina, Velika Britanija, Francuska.'},
 {p:'Šta je član 5 NATO-a?', o:'Napad na jednu članicu je napad na sve.'},
