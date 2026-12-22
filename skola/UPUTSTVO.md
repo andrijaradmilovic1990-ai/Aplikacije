@@ -1,6 +1,6 @@
 # Škola — uputstvo
 
-**Šta je:** aplikacija za samoobrazovanje: 15 oblasti, 76 lekcija (spisak u `KURIKULUM.md`), učenje sa pogađanjem, proverom, prisećanjem i ponavljanjem kartica.
+**Šta je:** aplikacija za samoobrazovanje: 15 oblasti, 77 lekcija (spisak u `KURIKULUM.md`), učenje sa pogađanjem, proverom, prisećanjem i ponavljanjem kartica.
 
 **Adresa za telefon:** https://skola-app.andrija-radmilovic1990.workers.dev (worker `skola-app` prenosi `/Aplikacije/skola/` sa Pages). Proba bez prijave i sa lokalnom bazom: dodati `?proba`.
 
