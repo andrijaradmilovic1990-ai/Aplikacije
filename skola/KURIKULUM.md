@@ -2,7 +2,7 @@
 
 **Cilj:** osnove svega bitnog u svetu i oko njega, nivo obrazovanog odraslog čoveka; kostur, ne detalji. Dublje samo gde se traži („Hoću više o ovome").
 
-**Struktura:** jedna priča od nastanka sveta do danas (po uzoru na Big History, D. Christian — https://www.oerproject.com/topics/thresholds-of-increasing-complexity) + posebna linija „Alati mišljenja". 15 oblasti × 5 lekcija = 75, sve napisane (poslednja oblast 22.12.2026). Sadržaj je u `lekcije.js`.
+**Struktura:** jedna priča od nastanka sveta do danas (po uzoru na Big History, D. Christian — https://www.oerproject.com/topics/thresholds-of-increasing-complexity) + posebna linija „Alati mišljenja". 15 oblasti, 76 lekcija (po pet, oblast 6 ima šest), sve napisane (22.12.2026). Sadržaj je u `lekcije.js`.
 
 **Živ:** primedbe stižu preko dugmeta „Imam primedbu" u aplikaciji (`skola/primedbe` u bazi); izmena se upiše ovde i u `lekcije.js` (postupak u `UPUTSTVO.md`).
 
@@ -49,6 +49,7 @@
 3. Antika — Grčka, Rim, Persija, Indija, Kina
 4. Srednji vek — Vizantija, islamski svet, Mongoli, Evropa (i gde su Srbi)
 5. Otkrića, naučna i industrijska revolucija — rađanje modernog sveta
+6. Srbija u 19. veku — ustanci, dve dinastije i država (dodato 22.12.2026)
 
 ## 7. Religije i velike ideje
 1. Šta je religija; Istok — hinduizam, budizam, kineska tradicija
@@ -120,6 +121,6 @@ Filozofija → 7 i 12 · ekonomija → 8 · evolutivna biologija → 3 · lingvi
 
 Izvori (provereno 22.12.2026; pri izmeni zakona proveriti ponovo): smernice ERC/RCUK 2025 (masaža srca, gušenje, krvarenje, aspirin, šećer), NHS (opekotine, napad, krv iz nosa); Zakon o radu čl. 32, 36, 37, 69, 158, 177, 178, 185, 195 (nov zakon u pripremi!); Zakon o zaštiti korisnika finansijskih usluga 19/2025 čl. 13 i 48; Zakon o zaštiti potrošača 35/2026; Zakon o obligacionim odnosima čl. 80 i 1004; Zakon o nasleđivanju čl. 9, 12, 40, 84, 213, 214, 219, 222.
 
-Predloženo, nije odlučeno: osnovna matematika, Srbija u 19. veku, hemija u kući.
+Predloženo, nije odlučeno: hemija u kući. Matematika kao predmet: odlučeno 22.12.2026 da ne ulazi (osećaj za brojeve je u „Alatima mišljenja“).
 
-Poznata rupa: matematika i hemija same po sebi (nije odlučeno da li ulaze).
+Poznata rupa: hemija sama po sebi (nije odlučeno da li ulazi).

@@ -2,6 +2,7 @@
 // Oblast '13' (20. vek, dodata 09.10.) stoji posle oblasti 6; id 13 da se ne pomere id-jevi i napredak.
 // Oblast '14' (Geografija sveta, dodata 09.10.) stoji pre oblasti 9, iz istog razloga.
 // Oblast '15' (Život u praksi, dodata 22.12.2026) stoji posle oblasti 4. Zakoni i brojevi u njoj: stanje decembar 2026, izvori u KURIKULUM.md.
+// Lekcija '6-6' (Srbija u 19. veku, dodata 22.12.2026) je šesta u oblasti 6; ostale oblasti imaju po pet.
 // Napredak, odgovori i kartice su u bazi (skola/...), ne ovde.
 //
 // Lekcija: kuka (pogodi pre čitanja) → delovi (svaki sa proverom odmah) →
@@ -2120,7 +2121,7 @@ NEMANJIĆI (oko 200 godina): STEFAN NEMANJA ujedinjuje srpske zemlje; njegov sin
 
 Posle Dušanove smrti država se rasparčala. KOSOVSKA BITKA 1389: poginuli su i knez Lazar i sultan Murat. Vojno je bila nerešena ili teška za obe strane, a dugoročno je Srbiju oslabila; vremenom je postala središnja priča srpskog pamćenja (kosovski zavet) — istoričari razlikuju samu bitku od kasnijeg mita. Srbija je kao despotovina trajala do pada Smedereva 1459.
 
-Kraj oblasti je blizu: sledeće je kako je mali deo sveta — Zapadna Evropa — za četiri veka stigao do vrha.`,
+Sledeće: kako je mali deo sveta — Zapadna Evropa — za četiri veka stigao do vrha.`,
 pr:{p:'Šta je Sava Nemanjić postigao 1219?', o:['Krunisan je za kralja','Dobio samostalnu srpsku crkvu i postao prvi arhiepiskop','Napisao zakonik'], t:1, z:'Autokefalnost 1219. — Stefan Prvovenčani je krunisan 1217., a Dušanov zakonik je iz 1349.'}}
 ],
 kljucno:['Vizantija = istočno Rimsko carstvo do 1453; Justinijan, Aja Sofija, zbornik prava; raskol 1054; krstaši opljačkali Carigrad 1204.','Islam od 7. veka; Bagdad i Kuća mudrosti; algebra; preko islamskog sveta Evropa dobija Aristotela i indijske brojeve.','Mongoli (Džingis-kan, 1206): najveće kopneno carstvo; putevima stiže i Crna smrt (1347–1351), umire trećina do polovina Evrope.','Zapad: Karlo Veliki (800), feudalizam, Crkva; ali i univerziteti, katedrale, Magna karta — „mračni vek" je mit.','Srbi: ćirilica (učenici Ćirila i Metodija), Nemanjići, Sava 1219, Dušanov zakonik 1349, Kosovo 1389, pad Smedereva 1459.'],
@@ -2174,7 +2175,7 @@ Posledice:
 
 Krajem 19. veka DRUGA industrijska revolucija: čelik, hemija, nafta i — STRUJA. Tu je i NIKOLA TESLA: naizmenična struja kojom se danas napajaju kuće širom sveta.`,
 pr:{p:'Šta je pokretalo prvu industrijsku revoluciju?', o:['Struja i nafta','Parna mašina na ugalj','Vetrenjače'], t:1, z:'Ugalj i para pokreću fabrike, vozove i brodove; struja i nafta dolaze u drugoj revoluciji, krajem 19. veka.'}},
-{n:'Zašto Evropa — i kraj oblasti', t:`Pitanje koje muči istoričare: zašto je baš Zapadna Evropa, koja je 1000. godine bila periferija, do 1900. zavladala većim delom sveta? Kina je imala papir, barut, kompas i štampu pre nje.
+{n:'Zašto baš Evropa', t:`Pitanje koje muči istoričare: zašto je baš Zapadna Evropa, koja je 1000. godine bila periferija, do 1900. zavladala većim delom sveta? Kina je imala papir, barut, kompas i štampu pre nje.
 
 Glavni odgovori (verovatno svi delimično tačni):
 • GEOGRAFIJA i podeljenost — mnogo manjih država koje se takmiče; kad jedan vladar zabrani, drugi dozvoli (Kolumbo je dobio brodove tek u Španiji);
@@ -2182,9 +2183,9 @@ Glavni odgovori (verovatno svi delimično tačni):
 • NAUKA kao sistem — otkrića se objavljuju i proveravaju;
 • SREĆA I NASILJE — ugalj blizu površine, i bogatstvo iz kolonija i ropstva.
 
-Kostur oblasti: lovci-sakupljači → njiva, gradovi, pismo → antika i velike ideje → srednji vek tri sveta → štampa, otkrića, nauka, mašine. Za 300.000 godina od vatre do struje.
+Kostur dosad: lovci-sakupljači → njiva, gradovi, pismo → antika i velike ideje → srednji vek tri sveta → štampa, otkrića, nauka, mašine. Za 300.000 godina od vatre do struje.
 
-Sledeće: 20. vek — dva svetska rata, Hladni rat i naša zemlja od 1918. do danas.`,
+Sledeće: isti taj 19. vek, ali kod nas — Srbija od ustanka do kraljevine.`,
 pr:{p:'Šta je, po jednom od objašnjenja, pomoglo Evropi što je bila podeljena na mnoge države?', o:['Ništa, podela je samo smetala','Takmičenje — kad jedan vladar zabrani, drugi dozvoli','Zbog jednog jezika'], t:1, z:'Kolumbo je odbijen u Portugaliji, a dobio brodove u Španiji; ideje su imale gde da pobegnu.'}}
 ],
 kljucno:['Gutenbergova štampa (oko 1450) širi znanje; renesansa; reformacija 1517 (Luter). Kod nas Oktoih 1494, Cetinje.','Otkrića: Kolumbo 1492, Vasko da Gama 1498, Magelan 1519–22; kolumbovska razmena — krompir i kukuruz, ali i bolesti, kolonije i ropstvo (~12 miliona Afrikanaca).','Naučna revolucija: Kopernik, Galilej, Njutn — metod merenja i ogleda; prosvetiteljstvo → revolucije 1776 i 1789.','Srbija: ustanci 1804 i 1815, puna nezavisnost 1878 (Berlinski kongres), Vukova reforma.','Industrijska revolucija od oko 1760, Engleska: para i ugalj, fabrike, gradovi, rast stanovništva; kasnije struja (i Tesla).'],
@@ -2195,7 +2196,76 @@ kartice:[
 {p:'Kada je Srbija dobila punu međunarodno priznatu nezavisnost?', o:'1878, na Berlinskom kongresu.'},
 {p:'Gde i kada počinje industrijska revolucija i šta je pokreće?', o:'Engleska, oko 1760; parna mašina na ugalj.'}
 ],
-razgovor:['Da si živeo 1850. u Engleskoj — selo ili fabrika? I kako bi o tome pisao?','Bogatstvo Evrope ima i ružnu stranu: kolonije i ropstvo. Kako se, po tebi, pošteno priča o ponosu i o sramoti u istoj istoriji?']}
+razgovor:['Da si živeo 1850. u Engleskoj — selo ili fabrika? I kako bi o tome pisao?','Bogatstvo Evrope ima i ružnu stranu: kolonije i ropstvo. Kako se, po tebi, pošteno priča o ponosu i o sramoti u istoj istoriji?']},
+
+{id:'6-6', naslov:'Srbija u 19. veku — ustanci, dve dinastije i država',
+kuka:{p:'Od 1804. do 1903. Srbijom su vladale dve porodice, Karađorđevići i Obrenovići. Kako se vlast između njih najčešće menjala?', o:['Izborima, na četiri godine','Prevratom, progonstvom ili ubistvom','Dogovorom — smenjivali su se po redu'], t:1},
+delovi:[
+{n:'Prvi ustanak — od sečenja glava do države', t:`Početkom 19. veka Srbija je pogranični kraj Osmanskog carstva, Beogradski pašaluk. Vlast otimaju DAHIJE, odmetnuti janičarski zapovednici: ubijaju sultanovog vezira, dižu poreze i otimaju zemlju.
+
+Početkom 1804. pobiju desetine narodnih starešina, da nema ko da povede bunu. To je SEČA KNEZOVA. Ispadne obrnuto: ko preživi, nema više šta da čeka. Na SRETENJE, u ORAŠCU, za vođu biraju ĐORĐA PETROVIĆA — KARAĐORĐA, trgovca stokom koji je već ratovao protiv Turaka.
+
+U početku se bune protiv dahija, ne protiv sultana. Posle pobeda (Mišar 1806, pa oslobođen Beograd) traže više. Nastaju prva vlada, sudovi i škole; DOSITEJ OBRADOVIĆ učestvuje u otvaranju Velike škole u Beogradu 1808.
+
+Cena: na ČEGRU 1809. STEVAN SINĐELIĆ puca u barut da ne padne živ u ruke. Od lobanja poginulih Osmanlije u Nišu zidaju ĆELE-KULU.
+
+Ustanak se oslanjao na Rusiju. Kad Napoleon krene na nju 1812, Rusija se miri sa Osmanlijama, a Srbija ostaje sama. 1813. ustanak je slomljen, i Karađorđe beži preko Save.`,
+pr:{p:'Protiv koga je ustanak 1804. u početku bio dignut?', o:['Protiv dahija, koji su se odmetnuli i od sultana','Protiv Austrije','Protiv Obrenovića'], t:0, z:'Dahije su otele vlast i pobile knezove. Tek sa pobedama buna protiv nasilnika prerasta u borbu za državu.'}},
+{n:'Miloš, kum i sekira', t:`1815. diže se DRUGI USTANAK, sa MILOŠEM OBRENOVIĆEM na čelu, u TAKOVU. Traje nekoliko meseci. Onda Miloš radi ono što Karađorđe nije: PREGOVARA. Sa novim vezirom, Marašli Ali-pašom, dogovori podelu vlasti i počne da je širi mitom, strpljenjem i lukavstvom.
+
+U leto 1817. Karađorđe se tajno vraća i hoće nov ustanak. Miloš se plaši da će izgubiti sve što je izgovorio, a možda i vlast. Karađorđa skriva njegov KUM, Vujica Vulićević, u RADOVANJSKOM LUGU kod Velike Plane. Po Miloševom nalogu, i uz kumovo znanje, ubijen je NA SPAVANJU. O tome ko je tačno zamahnuo, izvori se ne slažu. Glava je poslata veziru u Beograd, pa sultanu.
+
+Vujica je sledeće godine podigao crkvu. Zove se POKAJNICA i još stoji.
+
+Miloš je posle toga dobio ono što je hteo: sultanovim ukazima (HATIŠERIFIMA) 1830. i 1833. Srbija je autonomna, on NASLEDNI KNEZ, a 1833. joj pripada još šest nahija.
+
+Tu je dilema za ceo vek: jedan je počeo oslobođenje i izgubio, drugi je ubio prvog i dobio državu. Ko je „otac"? Srbija se oko toga delila skoro devedeset godina.`,
+pr:{p:'Po čemu se Milošev put najviše razlikovao od Karađorđevog?', o:['Imao je mnogo veću vojsku','Kratko je ratovao, a dugo pregovarao','Odrekao se vlasti'], t:1, z:'Drugi ustanak traje nekoliko meseci. Autonomiju 1830. i 1833. donose pregovori, novac i ruski pritisak na sultana.'}},
+{n:'Seljak na svom, i zakon na papiru', t:`Miloš vlada kao gazda: trguje, bije i sudi. Posle jedne bune pristaje na SRETENJSKI USTAV (1835), koji piše novinar DIMITRIJE DAVIDOVIĆ. Prava građana, podela vlasti — previše slobodno za Rusiju, Austriju i sultana, a i Milošu. Trajao je nekoliko nedelja. Zato je SRETENJE danas Dan državnosti, dva puta: 1804. i 1835.
+
+Jedno je ostalo: ukinut je FEUDALIZAM. Osmanske spahije odlaze, a seljak postaje vlasnik SVOJE ZEMLJE. Srbija postaje zemlja sitnih seljaka, bez plemstva — a to se oseća i danas.
+
+1839. Miloša teraju USTAVOBRANITELJI, a 1842. i njegovog sina Mihaila. Dovode ALEKSANDRA, Karađorđevog sina. Vladaju činovnici i zakon: GRAĐANSKI ZAKONIK 1844, sudovi, škole. Iste godine ILIJA GARAŠANIN piše NAČERTANIJE, tajni plan spoljne politike: okupiti Srbe iz oba carstva. Jedni u njemu vide običan nacionalni program tog doba, drugi koren velikosrpske politike.
+
+U isto vreme VUK KARADŽIĆ vodi rat oko jezika: Srpski rječnik 1818, „piši kao što govoriš". Crkveni vrh i deo učenih ljudi su protiv njega. Država je njegov pravopis zvanično prihvatila 1868, četiri godine POSLE njegove smrti.`,
+pr:{p:'Koja je promena iz tridesetih godina 19. veka najviše obeležila srpsko društvo?', o:['Seljak je postao vlasnik svoje zemlje','Nastalo je domaće plemstvo','Većina ljudi se preselila u grad'], t:0, z:'Kad je feudalizam ukinut, Srbija postaje zemlja sitnih slobodnih seljaka, bez plemstva i velikih imanja.'}},
+{n:'Dve dinastije — i cena nezavisnosti', t:`1858. skupština zbaci Aleksandra i vrati ostarelog MILOŠA. Posle njega vlada sin MIHAILO, drugi put.
+
+1862. kod ČUKUR-ČESME u Beogradu strada srpski dečak u svađi sa osmanskim vojnicima. Izbije borba, i tvrđava gađa grad topovima. Mihailo to koristi u diplomatiji: 1867. na KALEMEGDANU prima KLJUČEVE GRADOVA, i osmanska vojska odlazi. Sledeće godine ubijen je u KOŠUTNJAKU. Ubice su poznate, a o tome ko je stajao iza njih spori se i danas.
+
+Nasleđuje ga rođak MILAN, dečak od trinaest godina. Posle dva rata sa Osmanlijama, BERLINSKI KONGRES 1878. priznaje NEZAVISNOST i daje Niš, Pirot, Vranje i Toplicu.
+
+I tu istorija ima dve strane. Iz tih krajeva je u ratu i posle njega proterano ili izbeglo 30.000 do 70.000 muslimana, većinom Albanaca, mnogi na Kosovo. Tamo su onda na udaru bili Srbi, pa su i oni bežali. Za jedne je to oslobođenje, za druge izgon — i oba sećanja su živa.
+
+Milanov sin ALEKSANDAR ženi se DRAGOM MAŠIN, udovicom starijom od sebe. Menja ustave kako mu treba. U noći 11. juna 1903. oficiri upadaju u dvor i ubijaju oboje. To je MAJSKI PREVRAT (po starom kalendaru maj). Obrenovića više nema. Na presto dolazi PETAR, Karađorđev unuk.`,
+pr:{p:'Šta je Srbija dobila na Berlinskom kongresu 1878?', o:['Autonomiju pod sultanom','Titulu kraljevine','Priznatu nezavisnost i nove krajeve na jugu'], t:2, z:'Autonomija je od 1830, a kraljevina od 1882. U Berlinu su priznati nezavisnost i proširenje na Niš, Pirot, Vranje i Toplicu.'}},
+{n:'Kakva je to zemlja bila 1900.', t:`Od 1882. Srbija je KRALJEVINA. 1884. kreće voz od Beograda do Niša. Tu su telegraf, banke, Akademija nauka, pa i struja u Beogradu.
+
+Tu je i politika. Oko 1881. nastaju prve moderne STRANKE. Najjača je RADIKALNA, seljačka, sa NIKOLOM PAŠIĆEM. Kad država 1883. krene da oduzima narodu oružje, diže se TIMOČKA BUNA; vojska je uguši. 1885. kralj Milan napadne Bugarsku i izgubi na SLIVNICI. Ustav iz 1888. bio je među slobodnijim u Evropi, a trajao je šest godina.
+
+Ali van varoši:
+• 1834. ima oko 678.000 ljudi, a 1900. oko dva i po miliona;
+• većina živi na selu, na malim posedima;
+• 1866. čita i piše oko 4% ljudi, a 1900. tek svaki šesti. Kod žena 6%.
+
+Država je, dakle, trčala, a narod je često ostajao iza nje. Najbolji đaci odlazili su o državnom trošku u Beč, Pariz i Berlin, i vraćali se da prave ustanove.
+
+Kostur lekcije: dahije i Orašac → Miloš i autonomija → zakon i svoja zemlja → gradovi i nezavisnost → kraljevina i 1903.
+
+A kostur oblasti: lovci-sakupljači → njiva, gradovi, pismo → antika → srednji vek → mašine → i mala država koja je u jednom veku pokušala da stigne sve to.
+
+Sledeće: 20. vek — dva svetska rata, Hladni rat i naša zemlja od 1918. do danas.`,
+pr:{p:'Koliko je ljudi u Srbiji 1900. umelo da čita i piše?', o:['Otprilike svaki šesti','Otprilike polovina','Skoro svi, škola je bila obavezna'], t:0, z:'Oko 17 odsto, a kod žena oko 6. Osnovna škola je već bila obavezna, ali škole i navike stižu sporije od zakona.'}}
+],
+kljucno:['Prvi ustanak 1804–1813: seča knezova, Orašac na Sretenje, Karađorđe, slom kad Rusija ode.','Drugi ustanak 1815: Miloš pregovara; 1817. ubistvo Karađorđa; autonomija 1830. i 1833.','Sretenjski ustav 1835. traje nekoliko nedelja, ali feudalizam je ukinut: seljak na svojoj zemlji. Vukov pravopis zvaničan 1868.','Ključevi gradova 1867, nezavisnost 1878 (i proterivanje muslimana sa juga), kraljevina 1882.','Dve dinastije se smenjuju prevratima do 1903, kad Obrenovići nestaju, a dolazi Petar Karađorđević.'],
+kartice:[
+{p:'Šta je bila seča knezova i šta je izazvala?', o:'Dahije su početkom 1804. pobile desetine narodnih starešina; to je pokrenulo Prvi srpski ustanak.'},
+{p:'Ko je naredio ubistvo Karađorđa 1817. i ko ga je izdao?', o:'Miloš Obrenović; izdao ga je kum Vujica Vulićević, u Radovanjskom lugu.'},
+{p:'Koja dva događaja slavi Sretenje kao Dan državnosti?', o:'Početak Prvog ustanka u Orašcu 1804. i Sretenjski ustav 1835.'},
+{p:'Šta se desilo 1867, a šta 1878?', o:'1867. Mihailo prima ključeve gradova i osmanska vojska odlazi; 1878. Berlinski kongres priznaje nezavisnost.'},
+{p:'Šta je bio Majski prevrat?', o:'U junu 1903. (maj po starom kalendaru) oficiri su ubili kralja Aleksandra Obrenovića i kraljicu Dragu; na presto dolazi Petar Karađorđević.'}
+],
+razgovor:['Karađorđe ili Miloš: ustanik koji je izgubio ili lukavi knez koji je dobio državu i ubio takmaca? Koga bi ti stavio na spomenik, i zašto?','Koja današnja srpska svađa ti liči na nešto iz ove lekcije?']}
 ]},
 
 {id:'13', naziv:'20. vek', ikona:'📻', era:'1900 → danas', lekcije:[
