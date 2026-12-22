@@ -26,16 +26,7 @@
 | `skola/komentari/<id>` | asistent | `{datum, tekst}` — vidi se u aplikaciji |
 | `skola_gost/<uid>/…` | aplikacija | svaki drugi nalog: svoj napredak, bez asistenta; `rod` = 'z' ili 'm' |
 
-**Nov član (npr. drug, rođak):** isti link, ali pravila baze ga prvo moraju pustiti. Mejl se NE dodaje u korenski spisak pravila, jer taj spisak daje pristup celoj bazi (i Budžetu). Umesto toga, u Firebase konzoli (Realtime Database → Rules), pored postojećih `.read` i `.write`, ide poseban čvor koji mu otvara samo njegov napredak:
-
-```
-"skola_gost": { "$uid": {
-  ".read": "auth != null && auth.uid === $uid && auth.token.email_verified == true && auth.token.email == 'NJEGOV_MEJL'",
-  ".write": "auth != null && auth.uid === $uid && auth.token.email_verified == true && auth.token.email == 'NJEGOV_MEJL'"
-} }
-```
-
-Još jedan član: `(auth.token.email == 'PRVI' || auth.token.email == 'DRUGI')`. Pravi mejlovi stoje samo u konzoli, nikad ovde.
+**Gosti:** svako ko dobije link može „Uđi kao gost", bez naloga. Gost ne dodiruje bazu: napredak je u `localStorage` njegovog uređaja (`skola-gost`, `skola-rod-gost`, `skola-ulaz`). Prijava Google nalogom je samo za naloge koje pravila baze već puštaju. Nov mejl se NE dodaje u korenski spisak pravila, jer taj spisak otvara celu bazu (i Budžet).
 
 ## Primedba ili nova lekcija
 
@@ -47,5 +38,6 @@ Još jedan član: `(auth.token.email == 'PRVI' || auth.token.email == 'DRUGI')`.
    - `python3 -m http.server 8766 &` pa `U=http://localhost:8766/skola/?proba PW=$(npm root -g)/playwright node skola/testovi/test-skola.js` → sve PROŠLO
    - `node skola/testovi/test-ona.mjs` → SVE PROŠLO (javi ako izmena u `lekcije.js` pokvari zamenu u `ona.js`)
    - gost: isto na 8767 sa `skola/testovi/test-gost.js`
+   - ulaz bez naloga (lažni Firebase, prava baza se ne dira): isto na 8767 sa `skola/testovi/test-ulaz.js`
    - vlasnik (prepoznavanje po SHA-256 otisku mejla; mejl ne stoji u repou): `VLASNIK_EMAIL=<Andrijin mejl> node skola/testovi/test-vlasnik.mjs` → SVE PROŠLO
 5. Push na `main`; posle par minuta isti test uživo: `U='https://skola-app.andrija-radmilovic1990.workers.dev/?proba'`.

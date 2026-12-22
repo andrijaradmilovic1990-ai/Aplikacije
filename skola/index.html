@@ -85,7 +85,8 @@ textarea:focus{outline:none;border-color:var(--accent)}
 <div class="logo">🦉</div>
 <h1>Škola</h1>
 <p id="gate-sub">Učitavanje…</p>
-<button class="btn skriven" id="btn-google">Prijavi se Google nalogom</button>
+<button class="btn skriven" id="btn-gost">Uđi kao gost</button>
+<button class="btn sec skriven" id="btn-google" style="margin-top:.7rem">Prijavi se Google nalogom</button>
 <div class="poruka err" id="gate-err"></div>
 </div>
 </div>
@@ -99,6 +100,9 @@ const PROBA = new URLSearchParams(location.search).has('proba');
 const VLASNIK_SHA = '2bbbca646f9821412aae27d7a58fbdf5e95bc9ab6797e96d5ad5c9b357f9037b';
 async function sha256(t){const b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(t));return [...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('')}
 let SA_HELENOM = !(PROBA && new URLSearchParams(location.search).has('gost'));
+// gost bez naloga: ne dodiruje bazu, napredak je samo na ovom uređaju
+const ULAZ='skola-ulaz';
+let BEZ_NALOGA=false;try{BEZ_NALOGA=!PROBA&&localStorage.getItem(ULAZ)==='gost'}catch(e){}
 let GOST = null; // svaki drugi nalog: rod i šale (ona.js); vlasnik ga ne učitava
 let ONA = false; // gost je izabrao ženski rod
 const $app = document.getElementById('app');
@@ -111,10 +115,28 @@ const napisana = l => !!(l&&l.delovi);
 let baza;
 let ROD_KLJUC='skola-rod-proba'; // rezerva na uređaju ako upis u bazu ne prođe
 async function napraviBazu(){
-if(PROBA){
-const k=SA_HELENOM?'skola-proba':'skola-proba-gost';
-const ucitaj=()=>{try{return JSON.parse(localStorage.getItem(k))||{}}catch(e){return {}}};
-const sacuvaj=d=>{try{localStorage.setItem(k,JSON.stringify(d))}catch(e){}};
+if(PROBA)return lokalnaBaza(SA_HELENOM?'skola-proba':'skola-proba-gost');
+if(BEZ_NALOGA)return gostBaza();
+const btnGost=document.getElementById('btn-gost');
+const kaoGost=new Promise(res=>{btnGost.onclick=()=>{try{localStorage.setItem(ULAZ,'gost')}catch(e){}BEZ_NALOGA=true;res('gost')}});
+let bz;
+try{bz=await Promise.race([kaoGost,prijava()])}
+catch(e){ // Google/baza nedostupni ili nalog nema pristup: gost i dalje može da uđe
+document.getElementById('gate-sub').textContent=/permission|denied/i.test(String(e&&(e.code||e.message)))?'Ovaj nalog nema pristup. Uđi kao gost, nalog ti ne treba.':'Prijava trenutno ne radi. Možeš da uđeš kao gost.';
+btnGost.classList.remove('skriven');
+bz=await kaoGost;
+}
+return bz==='gost'?gostBaza():bz;
+}
+function gostBaza(){
+SA_HELENOM=false;ROD_KLJUC='skola-rod-gost';
+try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist().catch(()=>{})}catch(e){}
+return lokalnaBaza('skola-gost');
+}
+function lokalnaBaza(k){
+let mem={}; // ako pregledač ne da čuvanje, bar traje dok je otvoreno
+const ucitaj=()=>{try{const t=localStorage.getItem(k);return t?JSON.parse(t)||{}:mem}catch(e){return mem}};
+const sacuvaj=d=>{mem=d;try{localStorage.setItem(k,JSON.stringify(d))}catch(e){}};
 let slusalac=null;
 return {
 async citaj(){return ucitaj()},
@@ -122,6 +144,7 @@ async pisi(put,v){const d=ucitaj();const p=put.split('/');let o=d;p.slice(0,-1).
 slusaj(cb){slusalac=cb;cb(ucitaj())}
 };
 }
+async function prijava(){
 const {initializeApp}=await import('https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js');
 const {getDatabase,ref,set,get,onValue}=await import('https://www.gstatic.com/firebasejs/10.12.0/firebase-database.js');
 const A=await import('https://www.gstatic.com/firebasejs/10.12.0/firebase-auth.js');
@@ -152,13 +175,14 @@ A.getRedirectResult(auth).catch(e=>greska(e.message||e));
 const korisnik=await new Promise(res=>{
 A.onAuthStateChanged(auth,u=>{
 if(u){res(u)}
-else{document.getElementById('gate-sub').textContent='Prijavi se svojim Google nalogom.';document.getElementById('btn-google').classList.remove('skriven')}
+else{document.getElementById('gate-sub').textContent='Uđi i uči. Nalog ti ne treba.';['btn-gost','btn-google'].forEach(i=>document.getElementById(i).classList.remove('skriven'))}
 });
 });
 onValue(ref(db,'.info/connected'),s=>{const e=document.getElementById('sync');if(e)e.textContent=s.val()?'● povezano':'○ nije povezano'});
 SA_HELENOM = (await sha256(String(korisnik.email||'').trim().toLowerCase()))===VLASNIK_SHA;
 const koren = SA_HELENOM ? 'skola' : 'skola_gost/'+korisnik.uid;
 ROD_KLJUC='skola-rod-'+korisnik.uid;
+try{await get(ref(db,koren+'/stanje'))}catch(e){if(/permission|denied/i.test(String(e&&(e.code||e.message))))await A.signOut(auth).catch(()=>{});throw e}
 return {
 async citaj(){return (await get(ref(db,koren))).val()||{}},
 async pisi(put,v){await set(ref(db,koren+'/'+put),v)},
@@ -218,7 +242,7 @@ if(t==='metod')return metod();
 function pocetna(){
 const n=sledeca(),pon=zaPonavljanje();
 const gotovo=SVE.filter(l=>zavrsena(l.id)).length;
-let h=`<div class="top"><h1>🦉 Škola</h1><span class="sync" id="sync">${PROBA?'proba (lokalno)':''}</span></div>`;
+let h=`<div class="top"><h1>🦉 Škola</h1><span class="sync" id="sync">${PROBA?'proba (lokalno)':BEZ_NALOGA?'čuva se na ovom uređaju':''}</span></div>`;
 if(pon.length)h+=`<div class="card istaknuto"><div class="lbl">Prvo ponavljanje</div><div class="nas">${pon.length} ${pon.length===1?'kartica':'kartica'} čeka</div><div class="sub">Oko ${Math.max(1,Math.round(pon.length/2))} min. Ovo je deo koji čini da zapamtiš.</div><button class="btn" id="btn-pon">Ponovi</button></div>`;
 if(n){
 if(napisana(n.l)){
@@ -277,7 +301,7 @@ else if(s.t==='deo'){
 const d=l.delovi[s.i];
 h+=`<div class="dn">${esc(d.n)}</div><div class="tekst">${esc(d.t)}</div>
 <div class="dugmad"><button class="btn sec" id="pre">Nazad</button><button class="btn" id="dalje">Proveri se</button></div>
-<div style="display:flex;gap:1.2rem"><button class="link" id="dublje">Hoću više o ovome kasnije</button><button class="link" id="primedba">Imam primedbu</button></div><div class="poruka" id="por"></div>`;
+${BEZ_NALOGA?'':'<div style="display:flex;gap:1.2rem"><button class="link" id="dublje">Hoću više o ovome kasnije</button><button class="link" id="primedba">Imam primedbu</button></div>'}<div class="poruka" id="por"></div>`;
 }
 else if(s.t==='pr'){
 const d=l.delovi[s.i],pr=d.pr,odg=(z.provere||{})[s.i];
@@ -321,8 +345,8 @@ da.onclick=()=>korak(l,k+1);
 }
 if(s.t==='deo'){
 da.onclick=()=>korak(l,k+1);
-document.getElementById('primedba').onclick=async()=>{const t=prompt('Šta fali, šta je višak ili šta nije tačno? (ide u plan za doradu)');if(!t||!t.trim())return;await baza.pisi('primedbe/'+Date.now(),{lekcija:l.id,deo:l.delovi[s.i].n,tekst:t.trim(),datum:sad()});poruka('Primedba zapisana.');zaHelenu()};
-document.getElementById('dublje').onclick=async()=>{await baza.pisi('dublje/'+l.id+'_'+s.i,{lekcija:l.id,deo:l.delovi[s.i].n,datum:sad()});poruka(SA_HELENOM?'Zapisano — Helena će videti.':'Zapisano.');zaHelenu()};
+if(!BEZ_NALOGA)document.getElementById('primedba').onclick=async()=>{const t=prompt('Šta fali, šta je višak ili šta nije tačno? (ide u plan za doradu)');if(!t||!t.trim())return;await baza.pisi('primedbe/'+Date.now(),{lekcija:l.id,deo:l.delovi[s.i].n,tekst:t.trim(),datum:sad()});poruka('Primedba zapisana.');zaHelenu()};
+if(!BEZ_NALOGA)document.getElementById('dublje').onclick=async()=>{await baza.pisi('dublje/'+l.id+'_'+s.i,{lekcija:l.id,deo:l.delovi[s.i].n,datum:sad()});poruka(SA_HELENOM?'Zapisano — Helena će videti.':'Zapisano.');zaHelenu()};
 }
 if(s.t==='pr'){
 $app.querySelectorAll('.opc').forEach(b=>b.onclick=async()=>{const i=+b.dataset.i;ekran.izbor=i;
@@ -488,7 +512,8 @@ $app.innerHTML=`<button class="nazad" id="nazad">← Mapa</button><div class="to
 <p><b>Prisećanje bez gledanja.</b> Najjači poznati način učenja: izvlačenje iz glave, a ne ponovno čitanje.</p>
 ${SA_HELENOM?'<p><b>Razgovor sa Helenom.</b> Ona proverava da li si stvarno razumeo, pita „zašto" i povezuje sa tvojim životom.</p>':'<p><b>Razgovor.</b> Pitanja za razmišljanje su tu da o lekciji pričaš sa nekim — tek kad objasniš drugome, znaš da si '+(ONA?'razumela':'razumeo')+'.</p>'}
 <p><b>Ponavljanje sa razmakom.</b> Kartice se vraćaju posle 1, 3, 7, 21 i 60 dana. Bez toga se većina zaboravi za nedelju dana.</p>
-</div>${SA_HELENOM?'':`<button class="link" id="promeni-rod">Obraćaj mi se u ${ONA?'muškom':'ženskom'} rodu</button>`}`;
+</div>${SA_HELENOM?'':`<button class="link" id="promeni-rod">Obraćaj mi se u ${ONA?'muškom':'ženskom'} rodu</button>${BEZ_NALOGA?'<br><button class="link" id="na-prijavu">Imam nalog — prijavi se</button>':''}`}`;
+const np=document.getElementById('na-prijavu');if(np)np.onclick=()=>{try{localStorage.removeItem(ULAZ)}catch(e){}location.reload()};
 const pr=document.getElementById('promeni-rod');if(pr)pr.onclick=async()=>{await upisiRod(ONA?'m':'z');location.reload()};
 document.getElementById('nazad').onclick=()=>idi({tip:'pocetna'});
 }
@@ -501,13 +526,19 @@ async function upisiRod(rod){
 S.rod=rod;try{localStorage.setItem(ROD_KLJUC,rod)}catch(e){}
 try{await Promise.race([baza.pisi('rod',rod),new Promise(r=>setTimeout(r,3000))])}catch(e){}
 }
+function savetGostu(){
+const ua=navigator.userAgent,ios=/iPhone|iPad|iPod/.test(ua),app=matchMedia('(display-mode: standalone)').matches||navigator.standalone;
+if(/FBAN|FBAV|Instagram|Viber|; wv\)/.test(ua))return 'Ovo je otvoreno unutar druge aplikacije. Otvori link u pregledaču (Chrome ili Safari), da ti se napredak ne izgubi.';
+if(ios&&!app)return 'Na iPhone-u prvo dodaj Školu na početni ekran (Podeli → Dodaj na početni ekran) i kreni odatle. Safari ume da obriše napredak posle nedelju dana pauze.';
+return 'Napredak se čuva samo na ovom uređaju, u ovom pregledaču.';
+}
 async function rodGosta(){
 let lok=null;try{lok=localStorage.getItem(ROD_KLJUC)}catch(e){}
 if(S.rod==='m'||S.rod==='z')return S.rod;
 if(lok==='m'||lok==='z')return lok;
 if(S.lekcije||S.stanje)return 'z'; // nalog koji je počeo pre ovog pitanja (do tada je sve bilo u ženskom rodu)
 document.getElementById('gate').classList.add('skriven');
-$app.innerHTML=`<div class="top"><h1>🦉 Škola</h1></div><div class="card istaknuto"><div class="nas">Dobro došli!</div><div class="sub">Samo jedno pitanje pre početka: kako da ti se obraćam?</div><div class="dugmad"><button class="btn" id="rod-z">Ženski rod</button><button class="btn" id="rod-m">Muški rod</button></div></div>`;
+$app.innerHTML=`<div class="top"><h1>🦉 Škola</h1></div><div class="card istaknuto"><div class="nas">Dobro došli!</div><div class="sub">Samo jedno pitanje pre početka: kako da ti se obraćam?</div><div class="dugmad"><button class="btn" id="rod-z">Ženski rod</button><button class="btn" id="rod-m">Muški rod</button></div></div>${BEZ_NALOGA?`<div class="sub" id="savet" style="margin-top:.9rem">${savetGostu()}</div>`:''}`;
 const rod=await new Promise(res=>{document.getElementById('rod-z').onclick=()=>res('z');document.getElementById('rod-m').onclick=()=>res('m')});
 await upisiRod(rod);return rod;
 }
