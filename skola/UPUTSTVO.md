@@ -4,7 +4,7 @@
 
 **Adresa za telefon:** https://skola-app.andrija-radmilovic1990.workers.dev (worker `skola-app` prenosi `/Aplikacije/skola/` sa Pages). Proba bez prijave i sa lokalnom bazom: dodati `?proba`.
 
-**Fajlovi:** `index.html` (aplikacija), `lekcije.js` (sav sadržaj + `RED`, redosled učenja), `manifest.json` (id/scope/start_url `/Aplikacije/skola/`), `sw.js`, `KURIKULUM.md` (spisak oblasti i lekcija), `testovi/`.
+**Fajlovi:** `index.html` (aplikacija), `lekcije.js` (sav sadržaj + `RED`, redosled učenja), `manifest.json` (id/scope/start_url `/Aplikacije/skola/`), `sw.js`, `KURIKULUM.md` (spisak oblasti i lekcija), `ona.js` (samo drugi nalog: ženski rod, neutralna pitanja, šale posle provera; `TIHO` = delovi bez šale), `testovi/`.
 
 ## Kako uči (ne menjati bez razloga)
 
@@ -34,6 +34,7 @@
 4. Testovi (iz korena repoa):
    - `node skola/testovi/struktura.mjs` → „struktura OK"
    - `python3 -m http.server 8766 &` pa `U=http://localhost:8766/skola/?proba PW=$(npm root -g)/playwright node skola/testovi/test-skola.js` → sve PROŠLO
+   - `node skola/testovi/test-ona.mjs` → SVE PROŠLO (javi ako izmena u `lekcije.js` pokvari zamenu u `ona.js`)
    - gost: isto na 8767 sa `skola/testovi/test-gost.js`
    - vlasnik (prepoznavanje po SHA-256 otisku mejla; mejl ne stoji u repou): `VLASNIK_EMAIL=<Andrijin mejl> node skola/testovi/test-vlasnik.mjs` → SVE PROŠLO
 5. Push na `main`; posle par minuta isti test uživo: `U='https://skola-app.andrija-radmilovic1990.workers.dev/?proba'`.

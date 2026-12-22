@@ -55,6 +55,7 @@ h1{font-size:22px;font-weight:700;background:linear-gradient(135deg,var(--accent
 .opc.tacno{border-color:var(--green);background:rgba(74,222,128,.12)}
 .opc.netacno{border-color:var(--red);background:rgba(248,113,113,.12)}
 .opc:disabled{cursor:default}
+.sala{font-size:15px;line-height:1.5;padding:.7rem .8rem;border-radius:var(--radius-sm);border:1px dashed var(--accent2);margin-top:.55rem}
 .zasto{font-size:15px;line-height:1.5;padding:.8rem;border-radius:var(--radius-sm);background:var(--surface);border:1px solid var(--border);margin-top:.4rem}
 .pitanje{font-size:18px;line-height:1.45;font-weight:600;margin-bottom:1rem}
 textarea{width:100%;min-height:110px;background:var(--surface2);border:1px solid var(--border);border-radius:var(--radius-sm);padding:.75rem;color:var(--text);font-size:16px;font-family:inherit;resize:vertical}
@@ -98,6 +99,7 @@ const PROBA = new URLSearchParams(location.search).has('proba');
 const VLASNIK_SHA = '2bbbca646f9821412aae27d7a58fbdf5e95bc9ab6797e96d5ad5c9b357f9037b';
 async function sha256(t){const b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(t));return [...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('')}
 let SA_HELENOM = !(PROBA && new URLSearchParams(location.search).has('gost'));
+let ONA = null; // drugi nalog: ženski rod i šale (ona.js); vlasnik ga ne učitava
 const $app = document.getElementById('app');
 const SVE = [];
 OBLASTI.forEach(o=>o.lekcije.forEach((l,i)=>SVE.push({...l, oblast:o, redni:i+1})));
@@ -283,6 +285,8 @@ let c='';if(izabrano!=null){if(i===pr.t)c=' tacno';else if(i===izabrano)c=' neta
 h+=`<button class="opc${c}" data-i="${i}"${izabrano!=null?' disabled':''}>${esc(o)}</button>`;
 });
 if(izabrano!=null)h+=`<div class="zasto">${izabrano===pr.t?'✅ Tačno. ':'❌ Nije. '}${esc(pr.z)}</div>`;
+const sala=ONA&&izabrano!=null?ONA.posleProvere(l.id,s.i,izabrano===pr.t):'';
+if(sala)h+=`<div class="sala">😄 ${esc(sala)}</div>`;
 h+=`<div class="dugmad"><button class="btn sec" id="pre">Nazad</button><button class="btn" id="dalje"${izabrano==null?' disabled':''}>Dalje</button></div>`;
 }
 else if(s.t==='secanje'){
@@ -293,7 +297,7 @@ h+=`<div class="lbl">Bez gledanja u tekst</div><div class="pitanje">Napiši sve 
 }
 else if(s.t==='kljucno'){
 const imao=z.imao||{};
-h+=`<div class="lbl">Ključne ideje</div><div class="sub">Označi one koje si i sam napisao (ili skoro). Iskreno — ovo je samo za tebe${SA_HELENOM?' i Helenu':''}.</div>`;
+h+=`<div class="lbl">Ključne ideje</div><div class="sub">Označi one koje si i ${ONA?'sama napisala':'sam napisao'} (ili skoro). Iskreno — ovo je samo za tebe${SA_HELENOM?' i Helenu':''}.</div>`;
 l.kljucno.forEach((q,i)=>h+=`<div class="kljuc${imao[i]?' da':''}" data-i="${i}"><span class="cb">${imao[i]?'✓':''}</span><span>${esc(q)}</span></div>`);
 h+=`<div class="dugmad"><button class="btn sec" id="pre">Nazad</button><button class="btn" id="dalje">Dalje</button></div>`;
 }
@@ -422,13 +426,13 @@ const z=L(l.id),k=komentar(l.id),pr=z.provere||{};
 const tacnih=Object.values(pr).filter(x=>x&&x.tacno).length;
 const imao=Object.values(z.imao||{}).filter(Boolean).length;
 let h=`<button class="nazad" id="nazad">← ${esc(l.oblast.naziv)}</button><div class="top" style="margin-top:.6rem"><h1>${esc(l.naslov)}</h1></div>`;
-if(ekran.novo&&!SA_HELENOM)h+=`<div class="card istaknuto"><div class="nas">Lekcija pređena ✓</div><div class="sub">${l.kartice.length} kartica ide u ponavljanje, prvo sutra. Pitanja za razmišljanje su sačuvana — vredi o njima pričati sa nekim.</div></div>`;
+if(ekran.novo&&!SA_HELENOM)h+=`<div class="card istaknuto"><div class="nas">Lekcija pređena ✓</div><div class="sub">${l.kartice.length} kartica ide u ponavljanje, prvo sutra. Pitanja za razmišljanje su sačuvana — vredi o njima pričati sa nekim.</div>${ONA&&ONA.naKraju(l.id)?`<div class="sala">🦉 ${esc(ONA.naKraju(l.id))}</div>`:''}</div>`;
 if(ekran.novo&&SA_HELENOM)h+=`<div class="card istaknuto"><div class="nas">Lekcija pređena ✓</div><div class="sub">Sad razgovor sa Helenom — tu se proverava da li si stvarno razumeo. ${l.kartice.length} kartica ide u ponavljanje, prvo sutra.</div><button class="btn" id="btn-helena">💬 Razgovaraj sa Helenom</button><div class="sub" id="helena-nap" style="margin:.5rem 0 0">Otvara Claude Duet — tamo reci Heleni „završio sam lekciju“.</div></div>`;
 if(k)h+=`<div class="card helena"><div class="lbl">💬 Helena · ${esc(k.datum||'')}</div><div class="tekst">${esc(k.tekst||k)}</div></div>`;
 h+=`<div class="card"><div class="lbl">Kako je prošlo</div>
 <p class="sub" style="margin-bottom:.4rem">Pogodak na početku: ${z.pogodak===l.kuka.t?'✅ tačno':'❌ „'+esc(l.kuka.o[z.pogodak]||'—')+'"'} — tačno je „${esc(l.kuka.o[l.kuka.t])}".</p>
 <p class="sub" style="margin-bottom:.4rem">Brze provere: ${tacnih}/${l.delovi.length} iz prve.</p>
-<p class="sub" style="margin-bottom:0">Ključne ideje koje si sam napisao: ${imao}/${l.kljucno.length}.</p></div>`;
+<p class="sub" style="margin-bottom:0">Ključne ideje koje si ${ONA?'sama napisala':'sam napisao'}: ${imao}/${l.kljucno.length}.</p></div>`;
 h+=`<div class="card"><div class="lbl">Tvoje sećanje</div><div class="odg">${esc(z.secanje||'—')}</div>`;
 l.razgovor.forEach((p,i)=>{h+=`<p class="sub" style="margin-bottom:.3rem">${i+1}. ${esc(p)}</p><div class="odg">${esc((z.odgovori||{})[i]||'—')}</div>`});
 h+=`</div><div class="dugmad"><button class="btn sec" id="ponovo">Pročitaj ponovo</button><button class="btn" id="dom">Mapa</button></div>`;
@@ -445,7 +449,7 @@ const bh=document.getElementById('btn-helena');if(bh)bh.onclick=()=>kaHeleni(l);
 function ponavljanje(){
 const e=ekran;
 if(!e.red.length){
-$app.innerHTML=`<div class="top"><h1>🦉 Ponavljanje</h1></div><div class="card istaknuto"><div class="nas">Gotovo za danas ✓</div><div class="sub">Sledeće kartice stižu same, kad dođe njihov dan.</div><button class="btn" id="dom">Mapa</button></div>`;
+$app.innerHTML=`<div class="top"><h1>🦉 Ponavljanje</h1></div><div class="card istaknuto"><div class="nas">Gotovo za danas ✓</div><div class="sub">Sledeće kartice stižu same, kad dođe njihov dan.</div>${ONA?`<div class="sala" style="margin-bottom:.9rem">🦉 ${esc(ONA.posleKartica(danas()))}</div>`:''}<button class="btn" id="dom">Mapa</button></div>`;
 document.getElementById('dom').onclick=()=>idi({tip:'pocetna'});return;
 }
 const id=e.red[0],kk=kartica(id);
@@ -453,7 +457,7 @@ if(!kk){e.red.shift();return ponavljanje()}
 const ukupno=Object.keys(e.prvi).length+e.red.filter(x=>!(x in e.prvi)).length;
 let h=`<button class="nazad" id="nazad">← Mapa</button><div class="lbl" style="margin-top:.6rem">Ponavljanje · ${Object.keys(e.prvi).length}/${ukupno} · ${kk.l.oblast.ikona} ${esc(kk.l.naslov)}</div>
 <div class="card kartica"><div>${esc(kk.p)}</div>${e.okrenuto?`<div class="o">${esc(kk.o)}</div>`:''}</div>`;
-h+=e.okrenuto?`<div class="dugmad"><button class="btn sec" id="ne">Nisam znao</button><button class="btn" id="da">Znao sam</button></div>`
+h+=e.okrenuto?`<div class="dugmad"><button class="btn sec" id="ne">${ONA?'Nisam znala':'Nisam znao'}</button><button class="btn" id="da">${ONA?'Znala sam':'Znao sam'}</button></div>`
 :`<p class="sub">Prvo odgovori u glavi (ili naglas), pa okreni.</p><button class="btn" id="okreni">Pokaži odgovor</button>`;
 $app.innerHTML=h;
 document.getElementById('nazad').onclick=()=>idi({tip:'pocetna'});
@@ -479,7 +483,7 @@ $app.innerHTML=`<button class="nazad" id="nazad">← Mapa</button><div class="to
 <p><b>Pogodi pre čitanja.</b> Pokušaj odgovora, i pogrešan, pripremi mozak da upamti tačan.</p>
 <p><b>Kratki delovi, provera odmah.</b> Posle svakog dela jedno pitanje i objašnjenje zašto.</p>
 <p><b>Prisećanje bez gledanja.</b> Najjači poznati način učenja: izvlačenje iz glave, a ne ponovno čitanje.</p>
-${SA_HELENOM?'<p><b>Razgovor sa Helenom.</b> Ona proverava da li si stvarno razumeo, pita „zašto" i povezuje sa tvojim životom.</p>':'<p><b>Razgovor.</b> Pitanja za razmišljanje su tu da o lekciji pričaš sa nekim — tek kad objasniš drugome, znaš da si razumeo.</p>'}
+${SA_HELENOM?'<p><b>Razgovor sa Helenom.</b> Ona proverava da li si stvarno razumeo, pita „zašto" i povezuje sa tvojim životom.</p>':'<p><b>Razgovor.</b> Pitanja za razmišljanje su tu da o lekciji pričaš sa nekim — tek kad objasniš drugome, znaš da si razumela.</p>'}
 <p><b>Ponavljanje sa razmakom.</b> Kartice se vraćaju posle 1, 3, 7, 21 i 60 dana. Bez toga se većina zaboravi za nedelju dana.</p>
 </div>`;
 document.getElementById('nazad').onclick=()=>idi({tip:'pocetna'});
@@ -491,6 +495,7 @@ function idi(e){ekran=e;crtaj()}
 // ---------- start ----------
 try{
 baza=await napraviBazu();
+if(!SA_HELENOM){ONA=await import('./ona.js');ONA.primeni(SVE)}
 S=await baza.citaj();
 zaHelenu();
 document.getElementById('gate').classList.add('skriven');
