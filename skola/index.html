@@ -41,6 +41,7 @@ h1{font-size:22px;font-weight:700;background:linear-gradient(135deg,var(--accent
 .les .st{width:26px;text-align:center}
 .les .n{flex:1}
 .les .dat{font-size:12px;color:var(--text2)}
+.les .prov{flex-shrink:0;background:var(--surface2);border:1px solid var(--accent);border-radius:var(--radius-sm);color:var(--text);font-size:13px;font-weight:600;padding:.6rem .7rem;cursor:pointer}
 .les.pise{opacity:.45;cursor:default}
 .nazad{background:none;border:none;color:var(--text2);font-size:14px;cursor:pointer;padding:.3rem 0}
 .traka{height:5px;background:var(--surface2);border-radius:3px;overflow:hidden;margin:.4rem 0 1rem}
@@ -235,6 +236,7 @@ if(t==='pocetna')return pocetna();
 if(t==='oblast')return oblast(OBLASTI.find(o=>o.id===ekran.oblast));
 if(t==='lekcija')return lekcija(nadji(ekran.id),ekran.korak);
 if(t==='pregled')return pregled(nadji(ekran.id));
+if(t==='provera')return provera(nadji(ekran.id));
 if(t==='ponavljanje')return ponavljanje();
 if(t==='metod')return metod();
 }
@@ -273,12 +275,54 @@ let h=`<button class="nazad" id="nazad">← Mapa</button><div class="top"><h1>${
 o.lekcije.forEach((l,i)=>{
 const z=zavrsena(l.id),w=napisana(l);
 h+=`<div class="les${w?'':' pise'}" data-id="${l.id}"><span class="st">${z?'✅':i+1}</span><div class="n">${esc(l.naslov)}
-<div class="dat">${z?`završeno ${esc(L(l.id).zavrseno)}${komentar(l.id)?' · 💬 Helena':''}`:(w?'':'piše se')}</div></div></div>`;
+<div class="dat">${z?`završeno ${esc(L(l.id).zavrseno)}${komentar(l.id)?' · 💬 Helena':''}${rezultat(l.id)}`:(w?'':'piše se')}</div></div>${z&&w?`<button class="prov" data-id="${l.id}">Proveri se</button>`:''}</div>`;
 });
 $app.innerHTML=h+'</div>';
 document.getElementById('nazad').onclick=()=>idi({tip:'pocetna'});
+$app.querySelectorAll('.prov').forEach(b=>b.onclick=ev=>{ev.stopPropagation();pokreniProveru(nadji(b.dataset.id))});
 $app.querySelectorAll('.les').forEach(e=>{const l=nadji(e.dataset.id);if(!napisana(l))return;
 e.onclick=()=>idi(zavrsena(l.id)?{tip:'pregled',id:l.id}:{tip:'lekcija',id:l.id,korak:(S.stanje&&S.stanje.lekcija===l.id&&S.stanje.korak)||0})});
+}
+
+// ---------- „Proveri se": samo pitanja iz već završene lekcije, kad god hoće i koliko god puta ----------
+// Ne dira prvi prolaz (provere, pogodak), kartice ni mesto gde se stalo; pamti se samo poslednji rezultat.
+function rezultat(id){const r=L(id).samoprovera;return r?` · provera ${r.tacno}/${r.od}`:''}
+function pitanjaZa(l){return [{p:l.kuka.p,o:l.kuka.o,t:l.kuka.t},...l.delovi.map((d,deo)=>({...d.pr,deo}))]}
+function pokreniProveru(l){
+const kljuc=l.id+'s'+Date.now();
+idi({tip:'provera',id:l.id,kljuc,red:redosled(l.delovi.length+1,kljuc),i:0,izbori:[]});
+}
+function provera(l){
+const e=ekran,P=pitanjaZa(l),uk=e.red.length;
+if(e.i>=uk){
+const lose=e.red.filter((q,n)=>e.izbori[n]!==P[q].t);
+let h=`<button class="nazad" id="nazad">← ${esc(l.oblast.naziv)}</button><div class="lbl" style="margin-top:.6rem">${esc(l.naslov)}</div>
+<div class="card istaknuto" style="margin-top:.6rem"><div class="nas" id="rez">Tačno ${uk-lose.length}/${uk}</div><div class="sub" style="margin-bottom:0">${lose.length?'Ovo vredi pogledati još jednom:':'Sve tačno. Lekcija stoji.'}</div></div>`;
+lose.forEach(q=>h+=`<div class="card greska"><p style="font-size:16px;line-height:1.45;margin-bottom:.45rem">${esc(P[q].p)}</p><div class="odg" style="margin-bottom:0">✅ ${esc(P[q].o[P[q].t])}</div></div>`);
+h+=`<div class="dugmad"><button class="btn sec" id="opet">Još jednom</button><button class="btn" id="gotovo">Gotovo</button></div>`;
+$app.innerHTML=h;window.scrollTo(0,0);
+document.getElementById('nazad').onclick=document.getElementById('gotovo').onclick=()=>idi({tip:'oblast',oblast:l.oblast.id});
+document.getElementById('opet').onclick=()=>pokreniProveru(l);
+return;
+}
+const q=P[e.red[e.i]],iz=e.izbori[e.i],ima=iz!=null;
+let h=zaglavlje(l,e.i,uk)+`<div class="lbl">Provera · pitanje ${e.i+1}/${uk}</div><div class="pitanje">${esc(q.p)}</div>`;
+redosled(q.o.length,e.kljuc+e.i).forEach(i=>{
+const c=!ima?'':i===q.t?' tacno':i===iz?' netacno':'';
+h+=`<button class="opc${c}" data-i="${i}"${ima?' disabled':''}>${esc(q.o[i])}</button>`;
+});
+if(ima)h+=`<div class="zasto">${iz===q.t?'✅ Tačno. ':'❌ Nije. '}${esc(q.z||(iz===q.t?'':`Tačno je: ${q.o[q.t]}.`))}</div>`;
+const sala=GOST&&ima&&q.deo!=null?GOST.posleProvere(l.id,q.deo,iz===q.t):'';
+if(sala)h+=`<div class="sala">😄 ${esc(sala)}</div>`;
+h+=`<div class="dugmad"><button class="btn" id="dalje"${ima?'':' disabled'}>${e.i+1<uk?'Dalje':'Rezultat'}</button></div>`;
+$app.innerHTML=h;if(!ima)window.scrollTo(0,0);
+document.getElementById('nazad').onclick=()=>idi({tip:'oblast',oblast:l.oblast.id});
+$app.querySelectorAll('.opc').forEach(b=>b.onclick=()=>{e.izbori[e.i]=+b.dataset.i;crtaj()});
+document.getElementById('dalje').onclick=()=>{
+e.i++;
+if(e.i===uk)baza.pisi(`lekcije/${l.id}/samoprovera`,{datum:sad(),tacno:e.red.filter((x,n)=>e.izbori[n]===P[x].t).length,od:uk}).catch(()=>{});
+crtaj();
+};
 }
 
 function zaglavlje(l,k,uk){
@@ -462,10 +506,11 @@ h+=`<div class="card"><div class="lbl">Kako je prošlo</div>
 <p class="sub" style="margin-bottom:0">Ključne ideje koje si ${ONA?'sama napisala':'sam napisao'}: ${imao}/${l.kljucno.length}.</p></div>`;
 h+=`<div class="card"><div class="lbl">Tvoje sećanje</div><div class="odg">${esc(z.secanje||'—')}</div>`;
 l.razgovor.forEach((p,i)=>{h+=`<p class="sub" style="margin-bottom:.3rem">${i+1}. ${esc(p)}</p><div class="odg">${esc((z.odgovori||{})[i]||'—')}</div>`});
-h+=`</div><div class="dugmad"><button class="btn sec" id="ponovo">Pročitaj ponovo</button><button class="btn" id="dom">Mapa</button></div>`;
+h+=`</div><button class="btn${ekran.novo?' sec':''}" id="proveri">Proveri se — samo pitanja</button><div class="dugmad" style="margin-top:.6rem"><button class="btn sec" id="ponovo">Pročitaj ponovo</button><button class="btn sec" id="dom">Mapa</button></div>`;
 if(!ekran.novo&&SA_HELENOM)h+=`<button class="link" id="btn-helena">💬 Razgovaraj sa Helenom o ovoj lekciji</button><div class="sub" id="helena-nap"></div>`;
 $app.innerHTML=h;window.scrollTo(0,0);
 document.getElementById('nazad').onclick=()=>idi({tip:'oblast',oblast:l.oblast.id});
+document.getElementById('proveri').onclick=()=>pokreniProveru(l);
 document.getElementById('ponovo').onclick=()=>idi({tip:'lekcija',id:l.id,korak:1});
 document.getElementById('dom').onclick=()=>idi({tip:'pocetna'});
 const bh=document.getElementById('btn-helena');if(bh)bh.onclick=()=>kaHeleni(l);

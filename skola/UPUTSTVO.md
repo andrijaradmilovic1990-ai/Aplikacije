@@ -10,6 +10,7 @@
 
 - Lekcija: pogodi pre čitanja → delovi sa proverom odmah (odgovori izmešani) → prisećanje bez gledanja → ključne ideje → 2 pitanja za razgovor → 5 kartica u ponavljanje.
 - Ponavljanje: kutije 0–5, razmaci 1, 3, 7, 21, 60, 120 dana; promašena kartica se vraća na kraj reda; prvo ponavljanje sutra.
+- „Proveri se": svaka završena lekcija, bilo kad i koliko god puta (dugme u spisku oblasti i u pregledu lekcije) — samo pitanja (kuka + provere delova, izmešano), pa rezultat. Ne menja prvi prolaz, kartice ni mesto gde se stalo.
 - Početna: prvo ponavljanje, pa sledeća lekcija po `RED`.
 - Izvori metoda: probni test pre učenja (Kornell, Hays i Bjork 2009), prisećanje i razmak (Dunlosky i dr. 2013; Roediger i Karpicke), uzastopno ponovno učenje (Rawson i Dunlosky).
 
@@ -18,7 +19,7 @@
 | putanja | ko piše | šta |
 |---|---|---|
 | `skola/stanje` | aplikacija | gde je stao `{lekcija, korak}` |
-| `skola/lekcije/<id>` | aplikacija | pogodak, provere, prisećanje, odgovori, `zavrseno` |
+| `skola/lekcije/<id>` | aplikacija | pogodak, provere, prisećanje, odgovori, `zavrseno`, `samoprovera` `{datum, tacno, od}` (poslednja) |
 | `skola/kartice/<lekcija>_<i>` | aplikacija | `{kutija, sledece, poslednje, znao}` |
 | `skola/dublje/<lekcija>_<deo>` | aplikacija | „Hoću više o ovome" — jedan zapis po delu lekcije (stari zapisi imaju ključ po vremenu; `za_helenu` ih spaja) |
 | `skola/primedbe/<ts>` | aplikacija | „Imam primedbu" `{lekcija, deo, tekst, datum}` |

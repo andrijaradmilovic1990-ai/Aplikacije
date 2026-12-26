@@ -134,6 +134,30 @@ for(const id of ids){
  await p.click('#dalje');await p.waitForSelector('#btn-helena');
  ok(`${id} prođena do kraja (${n} delova)`, true);
 }
+// „Proveri se": prva lekcija i kad su završene i druge; samo pitanja, prvi prolaz se ne dira
+{const pre=await db();const T=await p.evaluate(async()=>{const m=await import(new URL('lekcije.js',location.href).href);const l=m.OBLASTI[0].lekcije[0];return Object.fromEntries([l.kuka,...l.delovi.map(x=>x.pr)].map(x=>[x.p,x.t]))});
+const uk=Object.keys(T).length;
+const prodji=async gresi=>{let n=0;while(await p.$('.pitanje')){const t=T[await p.textContent('.pitanje')];if(!(await p.isDisabled('#dalje')))return -1;await p.click(`.opc[data-i="${n<gresi?(t?0:1):t}"]`);await p.click('#dalje');n++}return n};
+await p.goto(U);await p.click('.obl[data-o="1"]');
+ok('proveri se: dugme na svakoj završenoj lekciji', (await p.$$('.prov')).length===(await p.$$('.les')).length);
+await p.screenshot({path:'/tmp/skola-oblast.png'});
+await p.click('.prov[data-id="1-1"]');
+ok('proveri se: odmah pitanje, bez teksta lekcije', !!(await p.$('.pitanje'))&&!(await p.$('.dn')));
+ok(`proveri se: ${uk} pitanja`, await prodji(2)===uk);
+ok('proveri se: rezultat i 2 greške sa tačnim odgovorom', (await p.textContent('#rez')).includes(`${uk-2}/${uk}`)&&(await p.$$('.greska')).length===2);
+await p.screenshot({path:'/tmp/skola-rezultat.png'});
+await p.click('#opet');await prodji(0);
+ok('proveri se: još jednom, sve tačno', (await p.textContent('#rez')).includes(`${uk}/${uk}`)&&!(await p.$('.greska')));
+await p.click('#gotovo');
+ok('oblast: vidi se rezultat', (await p.textContent('.les[data-id="1-1"]')).includes(`provera ${uk}/${uk}`));
+await p.click('.les[data-id="1-1"] .n');await p.click('#proveri');ok('proveri se i iz pregleda lekcije', !!(await p.$('.pitanje')));
+const po=await db();const bez=d=>JSON.stringify(d,(k,v)=>k==='samoprovera'||k==='za_helenu'?undefined:v);
+ok('proveri se: prvi prolaz, kartice i stanje netaknuti', bez(po)===bez(pre));
+// nezavršena lekcija nema dugme (privremeno, pa vrati)
+const ceo=await p.evaluate(()=>localStorage.getItem('skola-proba'));
+await p.evaluate(()=>{const d=JSON.parse(localStorage.getItem('skola-proba'));d.lekcije['1-2'].zavrseno='';localStorage.setItem('skola-proba',JSON.stringify(d))});
+await p.goto(U);await p.click('.obl[data-o="1"]');ok('proveri se: nezavršena lekcija nema dugme, ostale imaju', !(await p.$('.prov[data-id="1-2"]'))&&!!(await p.$('.prov[data-id="1-1"]')));
+await p.evaluate(t=>localStorage.setItem('skola-proba',t),ceo);}
 d=await db();
 ok(`baza: ${SP.red.length} završenih, ${SP.kart} kartica`, Object.values(d.lekcije).filter(x=>x.zavrseno).length===SP.red.length&&Object.keys(d.kartice).length===SP.kart);
 await p.goto(U);await p.waitForSelector('.card');
